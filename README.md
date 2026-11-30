@@ -1,1 +1,48 @@
-# mycar
+# MyCar
+
+MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
+
+## Estado verificado el 30 de noviembre de 2026
+
+La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express actual atiende **solo el chat**; puede conectarse a Gemini mediante variables de entorno. Sin credenciales, el chat ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
+
+Todavía no hay base SQL aplicada, bcrypt/JWT, autorización de servidor, API completa del taller, consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local. El repositorio se está organizando desde una rama `develop` basada en `main`.
+
+## Ejecutar
+
+Requiere Node.js 22.12 o superior.
+
+```powershell
+npm ci
+npm run dev
+```
+
+Abre `http://127.0.0.1:5173/`. El servidor de desarrollo queda activo y muestra cambios de código en vivo.
+
+Para activar la pasarela de chat en otra terminal:
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+npm run api
+```
+
+Configura `GEMINI_API_KEY` y `GEMINI_MODEL` en `backend/.env` si dispones de acceso al proveedor. Nunca subas ese archivo al repositorio. El estado se consulta en `GET /api/chat/status`. La API escucha en `127.0.0.1:3009` y Vite redirige `/api` hacia ella.
+
+## Verificar
+
+```powershell
+npm test
+npm run build
+```
+
+El 30/11/2026 pasaron 17 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria, no permisos ni persistencia de servidor.
+
+## Fuentes y plan
+
+- [Línea de base y trazabilidad](docs/FASE_0_AUDITORIA_2026-11-30.md)
+- [Requisitos MyCar](docs/MYCAR_REQUISITOS.md)
+- [Fases y seguimiento](docs/PROMPT_MAESTRO_Y_PLAN_MYCAR.md)
+- [Anteproyecto FWD en PDF](docs/MyCar_Anteproyecto_FWD_2026.pdf)
+- [Créditos visuales](docs/CREDITOS_VISUALES.md)
+
+El plan distingue interfaz local, trabajo parcial y funciones pendientes. Las decisiones de moneda, impuestos, reprogramación, retención y métricas deben cerrarse antes de afirmar que el flujo del taller está listo para producción. OBD-II es una extensión experimental de solo lectura que necesita un adaptador para datos reales.

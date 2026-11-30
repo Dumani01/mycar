@@ -1,0 +1,47 @@
+.main-shell { margin-left: 0!important; }
+.navbar2-shell { position: sticky; top: 0; z-index: 32; padding: 16px clamp(12px,2.2vw,32px) 0; }
+.navbar2-card { max-width: 1280px; margin: 0 auto; overflow: visible; border: 1px solid var(--border); border-radius: 24px; background: var(--card); box-shadow: 0 12px 32px -8px rgb(0 0 0 / .35); }
+.navbar2-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 80px; padding: 16px 28px; }
+.navbar2-brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--foreground); font-size: 23px; font-weight: 650; }
+.navbar2-brand > svg,.navbar2-brand > span > span { color: var(--ring); }
+.navbar2-desktop-nav { display: flex; align-items: center; gap: 4px; }
+.navbar2-desktop-nav > button { display: flex; align-items: center; gap: 7px; padding: 10px 16px; border: 0; border-radius: 50px; background: transparent; color: var(--muted-foreground); font-size: 15px; font-weight: 500; }
+.navbar2-desktop-nav > button:hover,.navbar2-desktop-nav > button[aria-expanded=true] { background: var(--accent); color: var(--foreground); }
+.navbar2-desktop-nav > button[aria-expanded=true] svg,.navbar2-mobile-group > button[aria-expanded=true] svg { transform: rotate(180deg); }
+.navbar2-desktop-nav > button svg { transition: transform .3s ease; }
+.navbar2-actions { display: flex; align-items: center; flex-shrink: 0; gap: 16px; }
+.navbar2-actions .topbar-right { gap: 16px; }
+.navbar2-cta { display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: 11px 20px; border: 0; border-radius: 50px; background: var(--ring); color: var(--background); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.navbar2-cta:hover { background: #f0c35c; }
+.navbar2-actions .navbar2-mobile-toggle { display: none; }
+.navbar2-mega { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr) minmax(220px,1fr); gap: 36px; padding: 10px 32px 28px; animation: navbar2-reveal .35s cubic-bezier(.22,1,.36,1); max-height: min(590px,calc(100dvh - 125px)); overflow-y: auto; }
+.navbar2-mega h2 { margin: 0 0 20px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); }
+.navbar2-mega-secondary > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: transparent; color: var(--foreground); font-size: 18px; font-weight: 600; text-align: left; }
+.navbar2-mega-secondary > button:hover { color: var(--ring); }
+.navbar2-preview { min-width: 0; align-self: start; border-radius: 16px; overflow: hidden; background: var(--background); }
+.navbar2-preview .vehicle-photo { margin: 0; }
+.navbar2-preview .vehicle-photo img { max-height: 220px; border-radius: 0; }
+.navbar2-preview .vehicle-photo figcaption { padding: 12px; }
+.navbar2-links .rail-links { display: flex; flex-direction: column; gap: 4px; }
+.navbar2-links .rail-links > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--foreground); text-align: left; font-size: 15px; line-height: 1.5; }
+.navbar2-links .rail-links > button:hover,.navbar2-links .rail-links > button[aria-current=page] { color: var(--ring); background: var(--accent); }
+.navbar2-links .rail-links > button > svg { flex-shrink: 0; }
+.navbar2-links .rail-links > button > span:not(.rail-count) { flex: 1; }
+.rail-count { padding: 1px 6px; border-radius: 5px; background: var(--ring); color: var(--background); font-size: 11px; }
+.navbar2-links .demo-switch { padding: 18px 10px 8px; }
+.navbar2-mobile-panel { display: none; }
+@keyframes navbar2-reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@media(max-width:980px) {
+  .navbar2-row { min-height: 68px; padding: 12px 18px; gap: 12px; }
+  .navbar2-brand { font-size: 21px; }
+  .navbar2-desktop-nav,.navbar2-mega,.navbar2-actions > .navbar2-cta { display: none; }
+  .navbar2-actions { gap: 12px; }
+  .navbar2-actions .navbar2-mobile-toggle { display: grid; }
+  .navbar2-mobile-panel { display: flex; flex-direction: column; gap: 16px; padding: 0 20px 24px; max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; animation: navbar2-reveal .3s ease; }
+  .navbar2-mobile-group > button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 8px; border: 0; border-radius: 12px; background: transparent; color: var(--foreground); font-size: 16px; font-weight: 500; }
+  .navbar2-mobile-group > button[aria-expanded=true] { background: var(--accent); }
+  .navbar2-mobile-group .navbar2-links { padding: 6px 0 8px 8px; }
+  .navbar2-mobile-panel .navbar2-close { display: inline-flex; align-items: center; align-self: flex-end; gap: 6px; padding: 6px; border: 0; background: none; color: var(--muted-foreground); font-size: 12px; }
+}
+@media(max-width:400px) { .navbar2-actions .topbar-right { gap: 9px; } .navbar2-row { padding-inline: 14px; } .navbar2-actions { gap: 6px; } }
+@media(prefers-reduced-motion:reduce) { .navbar2-mega,.navbar2-mobile-panel { animation: none; } .navbar2-desktop-nav > button svg { transition: none; } }

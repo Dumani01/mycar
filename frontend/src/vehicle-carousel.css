@@ -1,0 +1,23 @@
+.interfaces-carousel { position: relative; min-width: 0; }
+.carousel-viewport { overflow: hidden; touch-action: pan-y pinch-zoom; }
+.carousel-track { display: flex; align-items: stretch; }
+.carousel-slide { flex: 0 0 100%; min-width: 0; padding: 0 1px; }
+.vehicle-carousel .panel-title > select { max-width: 60%; font-size: 12px; }
+.vehicle-carousel .vehicle-heading { margin-top: 16px; }
+.vehicle-specifications { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 20px; margin: 8px 0 20px; }
+.vehicle-specifications > div { min-width: 0; }
+.vehicle-specifications dt { margin-bottom: 5px; color: var(--muted-foreground); font-size: 12px; }
+.vehicle-specifications dd { margin: 0; color: var(--foreground); font-size: 14px; overflow-wrap: anywhere; }
+.vehicle-carousel-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+.vehicle-carousel-position { display: flex; align-items: center; gap: 14px; }
+.vehicle-carousel-position > span { color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
+.carousel-arrow { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 50%; padding: 0; background: var(--accent); color: var(--foreground); }
+.carousel-arrow:not(:disabled):hover { color: var(--ring); border-color: var(--ring); }
+.carousel-arrow:disabled { opacity: .35; cursor: not-allowed; }
+.vehicle-carousel-controls { justify-content: flex-end; }
+.vehicle-photo-navigation { position: relative; }
+.vehicle-photo-arrows { position: absolute; top: 0; left: 0; right: 0; height: min(275px, calc((100cqw - 2px) * .552)); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+.vehicle-carousel { container-type: inline-size; }
+.vehicle-photo-arrows .carousel-arrow { pointer-events: auto; background: rgb(9 9 11 / .82); color: var(--foreground); border-color: rgb(255 255 255 / .22); box-shadow: 0 4px 12px rgb(0 0 0 / .25); }
+.vehicle-photo-arrows .carousel-arrow:disabled { opacity: .4; }
+.vehicle-photo-navigation:has(.vehicle-photo-empty) .vehicle-photo-arrows { height: 210px; }

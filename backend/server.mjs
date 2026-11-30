@@ -1,0 +1,33 @@
+import express from 'express';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {replyToCarQuestion} from './chat-service.mjs';
+
+export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch}={}){
+  const app=express();
+  app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
+  app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
+  const limits=new Map();
+  app.post('/api/chat',async(req,res)=>{
+    const ip=req.ip||'local',now=Date.now();
+    if(limits.size>1000)for(const[key,value]of limits){if(now-value.start>60000)limits.delete(key);}
+    const previous=limits.get(ip);const bucket=previous&&now-previous.start<60000?previous:{start:now,count:0};
+    bucket.count++;limits.set(ip,bucket);
+    if(bucket.count>20)return res.status(429).json({error:'Has enviado muchas consultas. Espera un minuto y vuelve a intentar.'});
+    const {message,history=[]}=req.body||{};
+    if(typeof message!=='string'||!message.trim()||message.length>2000||!Array.isArray(history)||history.length>20||history.some(turn=>!turn||!['user','assistant'].includes(turn.role)||typeof turn.text!=='string'||turn.text.length>12000))return res.status(400).json({error:'Escribe una consulta de hasta 2000 caracteres y un historial válido.'});
+    try{const result=await replyToCarQuestion({message:message.trim(),history},{apiKey,model,fetchImpl});return res.json(result);}
+    catch{return res.status(502).json({error:'No pude responder ahora. Reintenta en unos momentos; si continúa, revisa la configuración de IA del servidor.'});}
+  });
+  const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+  app.use(express.static(resolve(root,'dist')));
+  app.use((error,_req,res,_next)=>{res.status(error.status===413?413:400).json({error:error.status===413?'La consulta es demasiado grande. Reduce el texto e intenta de nuevo.':'La solicitud no tiene un formato válido.'});});
+  return app;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+  const port=Number(process.env.PORT||3009);
+  createApp().listen(port,'127.0.0.1',error=>{
+    if(error){console.error(`No se pudo iniciar MyCar API en el puerto ${port}: ${error.code||'error de conexión'}`);process.exitCode=1;return;}
+    console.log(`MyCar API local: http://127.0.0.1:${port} · IA ${process.env.GEMINI_API_KEY&&process.env.GEMINI_MODEL?'configurada':'en demostración'}`);
+  });
+}

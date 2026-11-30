@@ -1,0 +1,15 @@
+.animated-card.animated-card { position: relative; isolation: isolate; min-width: 0; border: 1px solid var(--border); border-radius: 20px; background-color: var(--card); transition: transform .3s ease; }
+.animated-card::before { content: none; display: none; }
+.animated-card::after { content: ''; display: block; position: absolute; inset: 0; padding: 1px; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(200px circle at var(--animated-card-x,50%) var(--animated-card-y,50%),#fff4b0,var(--ring) 30%,transparent 75%); mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude; transition: opacity .5s ease; }
+.animated-card:focus-within::after { opacity: 1; }
+.animated-card-copy { position: relative; padding: 20px; }
+.animated-card-copy h3 { font-size: 18px; font-weight: 600; color: var(--foreground); }
+.animated-card-copy p { margin-top: 8px; color: var(--muted-foreground); }
+@media(hover:hover) and (pointer:fine) {
+  .animated-card.animated-card:hover { transform: scale(1.01); }
+  .animated-card:hover::after { opacity: 1; }
+  button.animated-card.animated-card:active { transform: scale(.99); }
+}
+@media(prefers-reduced-motion:reduce) { .animated-card,.animated-card::before,.animated-card::after { transition: none; } .animated-card:hover,button.animated-card.animated-card:active { transform: none; } }
+
+\n

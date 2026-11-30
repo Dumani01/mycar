@@ -1,0 +1,38 @@
+.main-shell { margin-left: 0!important; }
+.mycar-navbar { position: sticky; top: 0; z-index: 32; background: var(--background); border-bottom: 1px solid var(--border); }
+.navbar-main { min-height: 72px; padding: 12px clamp(16px,3.5vw,48px); display: flex; align-items: center; gap: 32px; }
+.navbar-brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; background: none; border: 0; color: var(--foreground); padding: 0; font-size: 23px; font-weight: 650; }
+.navbar-brand > svg,.brand-dot { color: var(--ring); }
+.navbar-desktop { display: flex; align-items: center; gap: 12px; }
+.navbar-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.navbar-group { position: relative; }
+.navbar-group > summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; list-style: none; cursor: pointer; font-size: 14px; color: var(--muted-foreground); }
+.navbar-group > summary::-webkit-details-marker { display: none; }
+.navbar-group[open] > summary,.navbar-group > summary:hover { background: var(--muted); color: var(--foreground); }
+.navbar-group[open] > summary > svg { transform: rotate(180deg); }
+.navbar-group > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.navbar-group-panel { position: absolute; top: calc(100% + 12px); left: 0; width: 285px; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 30px rgb(0 0 0 / .4); }
+.rail-links { display: flex; flex-direction: column; gap: 4px; }
+.rail-links > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted-foreground); text-align: left; font-size: 14px; }
+.rail-links > button > span:not(.rail-count) { flex: 1; }
+.rail-links > button > svg { flex-shrink: 0; }
+.rail-links > button:hover,.rail-links > button[aria-current=page] { background: var(--muted); color: var(--ring); }
+.rail-count { padding: 2px 7px; border-radius: 5px; background: var(--ring); color: var(--background); font-size: 11px; }
+.navbar-group-panel .demo-switch { padding: 18px 10px 10px; }
+.navbar-quick-row { padding: 0 clamp(16px,3.5vw,48px) 12px; overflow-x: auto; scrollbar-width: thin; }
+.mycar-icon-bar { display: flex; align-items: center; gap: 8px; width: max-content; min-width: 100%; }
+.mycar-icon-item { display: inline-flex; align-items: center; flex-shrink: 0; height: 36px; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--muted); color: var(--muted-foreground); transition: background .3s,color .3s; }
+.icon-cell { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; }
+.icon-expanding-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .48s cubic-bezier(.16,1,.3,1); }
+.icon-expanding-label > span { overflow: hidden; white-space: nowrap; font-size: 14px; font-weight: 500; }
+.mycar-icon-item:is(:hover,:focus-visible,[aria-pressed=true]) .icon-expanding-label { grid-template-columns: 1fr; transition-duration: .62s; }
+.mycar-icon-item:is(:hover,:focus-visible,[aria-pressed=true]) .icon-expanding-label > span { padding-right: 12px; }
+.mycar-icon-item[aria-pressed=true],.mycar-icon-item:hover { background: var(--accent); color: var(--ring); }
+.mycar-navbar .navbar-menu-toggle { display: none; }
+.navbar-overlay { position: fixed; inset: 0; border: 0; background: rgb(0 0 0 / .65); z-index: 40; }
+.navbar-mobile-sheet { position: fixed; top: 0; right: 0; height: 100dvh; width: min(340px,calc(100% - 24px)); overflow-y: auto; background: var(--card); border-left: 1px solid var(--border); padding: 20px; z-index: 41; box-shadow: -12px 0 35px rgb(0 0 0 / .35); }
+.navbar-sheet-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.navbar-mobile-sheet .navbar-group { border-bottom: 1px solid var(--border); padding: 7px 0; }
+.navbar-mobile-sheet .navbar-group-panel { position: static; width: 100%; padding: 8px 0; border: 0; box-shadow: none; }
+@media(max-width:980px) { .navbar-desktop { display: none; } .mycar-navbar .navbar-menu-toggle { display: grid; } .navbar-main { min-height: 64px; gap: 12px; } .navbar-brand { font-size: 20px; } .navbar-quick-row { padding-bottom: 10px; } }
+@media(prefers-reduced-motion:reduce) { .mycar-icon-item,.icon-expanding-label { transition: none!important; } }

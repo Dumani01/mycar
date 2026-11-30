@@ -1,0 +1,53 @@
+/* Native CSS for the supplied RailPanelSidebar; scoped to MyCar navigation. */
+.mycar-navigation { position: relative; min-height: 100vh; color: var(--foreground); }
+.mycar-navigation > aside { position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; height: 100dvh; min-height: 0; }
+.mycar-navigation [data-rail] { position: relative; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; height: 100%; padding: 16px 0; border-right: 1px solid var(--border); background: var(--card); }
+.mycar-navigation [data-brand] { display: flex; align-items: center; justify-content: center; height: 32px; margin-bottom: 24px; }
+.rail-brand { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--ring); }
+.mycar-navigation [role=list] { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 8px; }
+.mycar-navigation [role=listitem] { display: flex; }
+.mycar-navigation [data-section-button] { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted-foreground); }
+.mycar-navigation [data-section-button] svg { width: 20px; height: 20px; }
+.mycar-navigation [data-section-button][data-state=active] { color: var(--ring); }
+.mycar-navigation [data-section-button]:hover { color: var(--foreground); background: var(--muted); }
+.mycar-navigation [data-indicator] { position: absolute; top: 0; left: 0; width: 100%; height: 40px; pointer-events: none; }
+.mycar-navigation [data-indicator] > span:last-child { position: absolute; inset: 0 8px; border-radius: 8px; background: var(--muted); }
+.mycar-navigation [data-footer] { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px; }
+.rail-avatar { border: 1px solid var(--border); width: 34px; height: 34px; font-size: 11px; }
+.mycar-navigation [data-spacer] { height: 100%; flex-shrink: 0; }
+.mycar-navigation [data-panel] { isolation: isolate; border-right: 1px solid var(--border); background: var(--background); }
+.mycar-navigation [data-panel][data-docked=true] { position: relative; height: 100%; flex-shrink: 0; overflow: hidden; }
+.mycar-navigation [data-panel][data-docked=false] { position: absolute; top: 0; bottom: 0; }
+.mycar-navigation [data-shadow] { position: absolute; inset: 0; z-index: -1; pointer-events: none; box-shadow: 12px 0 35px rgb(0 0 0 / .5); }
+.mycar-navigation [data-panel] > div:last-child { display: flex; flex-direction: column; height: 100%; }
+.mycar-navigation [data-panel] header { display: flex; align-items: center; justify-content: space-between; height: 64px; flex-shrink: 0; padding: 0 12px 0 18px; }
+.mycar-navigation [data-title] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
+.mycar-navigation [data-pin] { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted-foreground); }
+.mycar-navigation [data-pin] svg { width: 16px; height: 16px; }
+.mycar-navigation [data-pin]:hover { background: var(--muted); color: var(--foreground); }
+.mycar-navigation [data-panel] header + div { flex-shrink: 0; padding: 0 12px 12px; }
+.mycar-navigation [data-panel] label:has([data-search]) { position: relative; display: block; }
+.mycar-navigation [data-panel] label:has([data-search]) > svg { position: absolute; left: 10px; top: 11px; width: 15px; height: 15px; color: var(--muted-foreground); pointer-events: none; }
+.mycar-navigation [data-search] { width: 100%; height: 38px; min-height: 38px; padding: 8px 10px 8px 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); color: var(--foreground); font-size: 13px; }
+.mycar-navigation [data-panel] > div:last-child > div:last-child { position: relative; min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; }
+.mycar-navigation [data-entering] { padding: 0 10px 18px; }
+.mycar-navigation [data-leaving] { position: absolute; inset: 0; padding: 0 10px 18px; pointer-events: none; }
+.rail-links { display: flex; flex-direction: column; gap: 4px; }
+.rail-description, .rail-empty { padding: 10px 8px 14px; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.rail-links > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--muted-foreground); text-align: left; font-size: 13px; line-height: 1.5; }
+.rail-links > button > svg { flex-shrink: 0; }
+.rail-links > button > span:not(.rail-count) { flex: 1; }
+.rail-links > button:hover { background: var(--muted); color: var(--foreground); }
+.rail-links > button[aria-current=page] { background: var(--muted); color: var(--ring); }
+.rail-count { border-radius: 5px; padding: 1px 6px; background: var(--ring); color: var(--background); font-size: 11px; }
+.rail-role { padding: 22px 8px; }
+.mycar-navigation > [data-content] { min-width: 0; margin-left: 304px; }
+.mycar-navigation[data-pinned=false] > [data-content] { margin-left: 56px; }
+.mycar-navigation .main-shell { margin-left: 0; }
+@media(max-width:760px) {
+  .mycar-navigation > aside { visibility: hidden; transform: translateX(-100%); }
+  .mycar-navigation.is-open > aside { visibility: visible; transform: translateX(0); }
+  .mycar-navigation > [data-content], .mycar-navigation[data-pinned=false] > [data-content] { margin-left: 0; }
+  .mycar-navigation [data-pin] { display: none; }
+}
+@media(prefers-reduced-motion:reduce) { .mycar-navigation *, .mycar-navigation *::before { transition: none!important; animation: none!important; } }

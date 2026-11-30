@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+docs/anteproyecto_render/
+docs/anteproyecto_render.pdf
+docs/qa/
+.agents/
+MyCar.html
+MANIFEST.json
