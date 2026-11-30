@@ -17,7 +17,7 @@ Fecha: 30 de noviembre de 2026. Esta auditoría describe el checkout local `outp
 | Conversación con el jefe de curso | Archivo correcto aún no proporcionado | Bernny aclaró que `WhatsApp Video 2026-11-29 at 5.23.49 PM.mp4` no es esa conversación | Pendiente; no atribuir decisiones al profesor a partir de ese archivo |
 | Mockups originales | Citados en el contexto de migración | No encontrados en este checkout | Pendientes de recuperar o rehacer; las capturas del navegador son referencia actual |
 
-El documento antiguo `MYCAR_REQUISITOS.md` afirma que las guías FWD no se habían inspeccionado y describe azul/cian. Esas frases corresponden a su versión del 26/11: las dos guías ya fueron leídas y la paleta aprobada actualmente es negro/dorado. `ESTADO_ENTREGA.md` y `README.md` también contienen variantes de interfaz sustituidas. Las decisiones visuales vigentes se comprueban contra el código y la página en vivo.
+El documento `MYCAR_REQUISITOS.md` conserva su matriz original del 26/11 y ahora incluye una nota de revisión del 30/11: las dos guías FWD ya fueron leídas y la paleta aprobada es negro/dorado. Las decisiones visuales vigentes se comprueban contra el código y la página en vivo; los documentos de estado históricos pueden describir variantes sustituidas.
 
 ### Contraste con el enunciado FWD
 

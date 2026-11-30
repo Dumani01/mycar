@@ -1,6 +1,6 @@
 # MyCar requisitos y criterios de aceptación
 
-Fecha: 26 de noviembre de 2026. Versión 0.1, base documental pendiente de contrastar con las guías FWD originales y con el video del jefe de curso.
+Fecha original: 26 de noviembre de 2026. Revisión de estado: 30 de noviembre de 2026. Esta matriz conserva el origen de sus 23 RF y 11 RNF; el estado actualizado de implementación está en `FASE_0_AUDITORIA_2026-11-30.md` y `PROMPT_MAESTRO_Y_PLAN_MYCAR.md`.
 
 MyCar centraliza la gestión de un único taller y la relación con los propietarios de vehículos. El resultado principal es un flujo trazable desde la solicitud de servicio hasta el cierre de la orden y la consulta del historial. Esta versión consolida lo registrado en los dos archivos de continuidad; no constituye una nueva aprobación del usuario ni acredita funciones implementadas.
 
@@ -9,11 +9,11 @@ MyCar centraliza la gestión de un único taller y la relación con los propieta
 - S1: `CONTEXTO_MAESTRO_MYCAR (1).md`, facilitado por el usuario, secciones 1–15.
 - S2: `PROMPT_CONTINUIDAD_MYCAR (1).md`, facilitado por el usuario.
 - S3: solicitud actual de comenzar la página desde los mockups y preparar el ZIP.
-- Guías oficiales FWD: mencionadas en S1, pendientes de inspección directa. Las obligaciones académicas de este documento son las que S1 atribuye a esas guías.
+- Guías oficiales FWD: enunciado y plan de producción leídos directamente el 30/11. El contraste se documenta en `FASE_0_AUDITORIA_2026-11-30.md`; la numeración RF/RNF de esta matriz es propia de MyCar.
 - Mockups PNG y componentes TSX: descritos en S1, no disponibles en los archivos revisados. La dirección visual puede reconstruirse a partir de la descripción, pero no compararse todavía con los originales.
-- Video del jefe de curso: anunciado por el usuario, pendiente de recibir y analizar.
+- Video de la conversación con el jefe de curso: el archivo correcto sigue pendiente. El video del 29/11 disponible no es esa conversación, según aclaración de Bernny.
 
-Estado de implementación: no verificado. Ningún criterio de esta matriz debe marcarse como cumplido sin evidencia del sistema o del entregable correspondiente.
+Estado de implementación: consultar el plan y la auditoría fechados el 30/11. La interfaz local, la migración SQL y los primeros endpoints de identidad y vehículos no acreditan todavía el recorrido completo de producción. Ningún criterio debe marcarse cumplido sin evidencia del sistema o del entregable correspondiente.
 
 ## Alcance y actores
 
@@ -77,7 +77,7 @@ Fuente: S1 §7. Un asistente técnico o de diagnóstico adicional requiere defin
 | RNF-01 | Seguridad | Contraseñas con bcrypt, JWT con expiración y autorización por rol y titularidad en servidor; las pruebas rechazan accesos de otro propietario o mecánico no asignado | S1 §3,9 |
 | RNF-02 | Protección de secretos | Credenciales fuera del frontend y repositorio; `.env.example` contiene nombres y ejemplos inocuos; el ZIP no contiene secretos | S1 §3,9 |
 | RNF-03 | Integridad | SQL relacional, DER y diccionario hasta 3FN; claves y transacciones protegen relaciones, decisiones, totales y cierre de órdenes | S1 §9,10 |
-| RNF-04 | Usabilidad | Interfaz responsive azul noche/cian, navegación glass y panel de propietario simplificado; formularios y errores comprensibles en móvil y escritorio | S1 §11 |
+| RNF-04 | Usabilidad | Interfaz responsive con paleta negro/dorado aprobada posteriormente, navegación superior y panel de propietario simplificado; formularios y errores comprensibles en móvil y escritorio | S1 §11 y decisiones visuales posteriores de Bernny |
 | RNF-05 | Accesibilidad | Controles con nombre accesible, teclado y foco visible; animaciones respetan reducción de movimiento y existe alternativa sin WebGL | S1 §11; detalle de teclado propuesto |
 | RNF-06 | Resiliencia | API externa y agentes tienen timeout y errores controlados; un fallo de VIN permite completar manualmente el vehículo | S1 §7–9 |
 | RNF-07 | Mantenibilidad | React/Vite/TypeScript y Express por capas; servicios de IA e integración separados y migraciones versionadas | S1 §9 |
