@@ -6,7 +6,7 @@ MyCar es una aplicación para un taller mecánico y tres roles: propietario, mec
 
 La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
-La API inicial de identidad usa bcrypt y JWT y requiere MySQL y un secreto configurados localmente. Todavía no está conectada a la interfaz; faltan políticas y consentimientos, recuperación de cuenta, autorización de titularidad y la API completa del taller. Tampoco hay consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
+La API inicial de identidad usa bcrypt y JWT y requiere MySQL y un secreto configurados localmente. Permite consultar y registrar vehículos de la cuenta autenticada. Todavía no está conectada a la interfaz; faltan políticas y consentimientos, recuperación de cuenta, autorización del resto del flujo y la API completa del taller. Tampoco hay consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
 
 La migración SQL inicial, el DER y el diccionario ya se probaron en una base MySQL temporal. La interfaz aún no consulta esa base. El código local está publicado en la rama `develop` del repositorio remoto; `main` conserva el README inicial.
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-El 30/11/2026 pasaron 18 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria; la prueba de identidad ejercita la API con una base simulada, no sustituye la prueba integrada con MySQL.
+El 30/11/2026 pasaron 19 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria. Registro, acceso y separación de vehículos de dos propietarios se verificaron también en MySQL 8 temporal; ese recorrido aún no está conectado a la interfaz.
 
 ## Fuentes y plan
 

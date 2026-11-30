@@ -5,6 +5,7 @@ import {createApp} from '../backend/server.mjs';
 function fakeDatabase(){
   const users=new Map();
   const roles=new Map();
+  const vehicles=[];
   const connection={
     beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},release:()=>{},
     execute:async(sql,params)=>{
@@ -22,6 +23,11 @@ function fakeDatabase(){
       if(sql.includes('GROUP_CONCAT')){const row=[...users.values()].find(user=>user.email===params[0]);return [row?[{...row,role_codes:roles.get(row.id)?.join(',')}]:[],[]];}
       if(sql.startsWith('SELECT id,email'))return [[users.get(params[0])].filter(Boolean),[]];
       if(sql.startsWith('SELECT role_code'))return [(roles.get(params[0])||[]).map(role_code=>({role_code})),[]];
+      if(sql.startsWith('INSERT INTO vehicles')){
+        if(vehicles.some(vehicle=>vehicle.ownerId===params[1]&&vehicle.plate===params[5]))throw Object.assign(new Error('duplicate'),{code:'ER_DUP_ENTRY'});
+        vehicles.push({id:params[0],ownerId:params[1],make:params[2],model:params[3],modelYear:params[4],plate:params[5],vin:params[6]});return [[],[]];
+      }
+      if(sql.startsWith('SELECT id,make,model'))return [vehicles.filter(vehicle=>vehicle.ownerId===params[0]).map(({ownerId,...vehicle})=>vehicle),[]];
       throw new Error(`Unexpected SQL: ${sql}`);
     },
     deactivate(id){users.get(id).is_active=0;},
@@ -51,5 +57,32 @@ test('registro, sesión y rechazo de token alterado o usuario desactivado',async
     assert.equal((await response.json()).user.id,user.id);
     db.deactivate(user.id);
     assert.equal((await fetch(base+'/api/auth/me',{headers:{authorization:`Bearer ${token}`}})).status,401);
+  }finally{server.close();}
+});
+
+test('cada propietario consulta sus vehículos y la API rechaza identidades y datos ajenos',async()=>{
+  const db=fakeDatabase();
+  const server=createApp({db,jwtSecret:'mycar-test-secret-with-at-least-32-chars'}).listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const post=(path,body,token)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body)});
+  try{
+    const tokens=[];
+    for(const name of ['ana','bea']){
+      assert.equal((await post('/api/auth/register',{email:`${name}@example.test`,password:'long-password-123',fullName:name})).status,201);
+      const response=await post('/api/auth/login',{email:`${name}@example.test`,password:'long-password-123'});
+      tokens.push((await response.json()).token);
+    }
+    const vehicle={make:'Toyota',model:'Corolla',modelYear:2022,plate:'ABC-123',ownerId:'someone-else'};
+    assert.equal((await post('/api/vehicles',vehicle)).status,401);
+    assert.equal((await post('/api/vehicles',{...vehicle,modelYear:'2022'},tokens[0])).status,400);
+    let response=await post('/api/vehicles',vehicle,tokens[0]);
+    assert.equal(response.status,201);
+    assert.equal((await response.json()).vehicle.plate,'ABC-123');
+    assert.equal((await post('/api/vehicles',vehicle,tokens[0])).status,409);
+    response=await fetch(base+'/api/vehicles',{headers:{authorization:`Bearer ${tokens[1]}`}});
+    assert.deepEqual((await response.json()).vehicles,[]);
+    response=await fetch(base+'/api/vehicles',{headers:{authorization:`Bearer ${tokens[0]}`}});
+    assert.equal((await response.json()).vehicles.length,1);
   }finally{server.close();}
 });

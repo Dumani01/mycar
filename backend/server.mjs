@@ -3,11 +3,13 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {replyToCarQuestion} from './chat-service.mjs';
 import {createDatabase,installAuthRoutes} from './auth.mjs';
+import {installVehicleRoutes} from './vehicles.mjs';
 
 export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET}={}){
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
-  installAuthRoutes(app,{db,secret:jwtSecret});
+  const auth=installAuthRoutes(app,{db,secret:jwtSecret});
+  installVehicleRoutes(app,{db,authenticate:auth.authenticate});
   app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
   const limits=new Map();
   app.post('/api/chat',async(req,res)=>{
