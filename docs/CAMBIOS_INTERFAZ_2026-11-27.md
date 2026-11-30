@@ -21,5 +21,3 @@ Verificado en un origen local separado del garaje principal con Toyota Corolla 2
 ## Últimos ajustes
 
 Navbar2 sustituye la navegación anterior, con tarjeta superior redondeada, mega menú y menú móvil. Flechas del carrusel superpuestas a la foto; retirados el contador inferior y Garaje MyCar. Todas las tarjetas usan AnimatedCard. Por petición del usuario se conserva únicamente el reflejo de los bordes: interior sin resplandor. Se verificaron navegación, Escape y cambio de vehículo, además de las capas CSS del borde y el interior.
-
-\n

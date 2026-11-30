@@ -22,5 +22,3 @@ export function Car({ compact = false }: { compact?: boolean }) {
     <path d="M636 209h59l-10 13h-45Z" fill="#17171b"/><path d="M646 212h37m-34 5h30" stroke="#6b899b"/><path d="M137 156l54-9" stroke="#e8f4fa" strokeWidth="2"/>
   </svg>;
 }
-
-\n

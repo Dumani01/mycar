@@ -87,6 +87,3 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
     </footer>
   </section>;
 }
-
-
-\n

@@ -55,7 +55,7 @@ La interfaz actual codifica transiciones `solicitada → confirmada → presupue
 | Compilación | `npm run build` completó TypeScript y Vite; JS principal 409.36 kB antes de gzip |
 | Pruebas | `npm test`: 17 aprobadas, 0 fallidas; cubren chat local y transiciones del dominio |
 | Git local | Inicializado y conectado al remoto el 30/11; rama `develop` basada en `origin/main`, aún sin publicar código |
-| GitHub | `main` contiene README solamente; app local aún no versionada allí |
+| GitHub | `main` contiene README solamente; la app y la línea de base se publicaron en `develop` el 30/11, commit `f8b5972` |
 | Backend | Express para chat; sin API completa del taller |
 | Persistencia | `localStorage` con clave `mycar-demo-v1`; conservar los datos del navegador, incluido el segundo vehículo registrado por el usuario |
 | Vehículos | En el navegador se verificó un Corolla 2022 y un Mitsubishi Mirage 2014; el botón siguiente cambia selección, foto acreditada y especificaciones juntas |
@@ -63,7 +63,7 @@ La interfaz actual codifica transiciones `solicitada → confirmada → presupue
 
 ### Defectos y riesgos ordenados
 
-1. **Bloqueante académico:** el código local aún no está publicado en GitHub; la rama local `develop` ya parte del commit remoto y debe recibir una versión revisada antes de publicarse.
+1. **Control de versiones:** la rama `develop` ya publica la línea de base. Conservar `main` estable y registrar los incrementos posteriores en commits descriptivos.
 2. **Bloqueante funcional:** la API del taller, SQL, autenticación y permisos no existen; no introducir datos personales reales en la interfaz local.
 3. **Dependencia de diseño de datos:** reglas de agenda, dinero y retención abiertas; resolverlas o modelarlas configurables antes de cerrar migraciones.
 4. **Entrega del anteproyecto:** el PDF carece de los mockups completos exigidos por FWD y el logo final aprobado.
@@ -72,4 +72,4 @@ La interfaz actual codifica transiciones `solicitada → confirmada → presupue
 
 ### Próximo paso
 
-Actualizar el README a la implementación real, revisar los archivos antes de publicar la rama `develop` y conservar `main` intacta. Después cerrar las decisiones de 0.2 necesarias para SQL y crear el modelo relacional y la API. Mantener Vite en vivo durante las ediciones y verificar cada incremento con compilación, pruebas y recorrido de navegador.
+El README ya describe el estado real y la rama `develop` quedó publicada sin modificar `main`. Registrar las decisiones de 0.2 necesarias para SQL y crear el modelo relacional y la API. Mantener Vite en vivo durante las ediciones y verificar cada incremento con compilación, pruebas y recorrido de navegador.

@@ -27,8 +27,8 @@ Actualizado: 30 de noviembre de 2026. Estado basado en inspección del checkout 
 ### 0.1 Inventario y trazabilidad — Parcial
 Las dos guías oficiales FWD, los documentos de continuidad y el código ya se contrastaron en `docs/FASE_0_AUDITORIA_2026-11-30.md`. Falta extraer el contenido del video del jefe de curso y recuperar o rehacer todos los mockups originales. **Cierre:** matriz actualizada con fuente y estado de cada requisito, sin archivos supuestos.
 
-### 0.2 Decisiones funcionales — Por validar
-Definir estados de cita, presupuesto y orden; reprogramación, cancelación y rechazo; moneda, impuestos, vigencia y cambios de presupuestos; duración de servicios, disponibilidad, canales de avisos, métricas y retención. **Cierre:** decisiones aprobadas con ejemplos y casos límite.
+### 0.2 Decisiones funcionales — Parcial
+Bernny confirmó CRC y USD con IVA del 13 % el 30/11. Las reglas y asuntos abiertos están en `docs/DECISIONES_FUNCIONALES.md`. Falta definir reprogramación, cancelación, rechazo y versiones; conversión, vigencia, duración, disponibilidad, métricas y retención. **Cierre:** decisiones aprobadas con ejemplos y casos límite.
 
 ### 0.3 Estado del repositorio y baseline — Completa para la versión local del 30/11
 `npm run build` y 17 pruebas pasaron. La UI se verificó a 390 y 1440 px sin desbordamiento; el carrusel actualiza vehículo, fotografía y datos juntos. La carpeta local quedó vinculada a `Dumani01/mycar` en una rama `develop` que parte de `origin/main`. Evidencia y prioridades en `docs/FASE_0_AUDITORIA_2026-11-30.md`. La publicación en GitHub se verifica por separado; un nuevo incremento requiere nueva línea de base.
@@ -49,8 +49,8 @@ MyCar AI para consultas automotrices, campo con HandoffBeam, micrófono solo si 
 
 ## Fase 2 — Datos y seguridad del taller
 
-### 2.1 Modelo relacional — Pendiente
-Crear DER, diccionario y migraciones SQL para usuarios, roles, vehículos, lecturas declaradas, citas, catálogo, presupuestos y versiones, órdenes, eventos, checklist, historial, consentimientos, notificaciones y logs. **Cierre:** esquema normalizado, claves, restricciones y transacciones probadas. RF-04–15; RNF-03.
+### 2.1 Modelo relacional — Parcial
+La migración MySQL 8 de 24 tablas, el DER y el diccionario de 163 campos ya existen. Se probó creación en base vacía, CRC/USD, IVA 13 %, claves foráneas, versión única y rollback de presupuesto con partidas. Falta conectar el servidor y probar transacciones de negocio, autorización y cierre de orden; por ello la subfase sigue parcial. Véanse `database/README.md` y `docs/DER_DICCIONARIO.md`. RF-04–15; RNF-03.
 
 ### 2.2 Identidad y permisos — Pendiente
 Registro de propietario, acceso, recuperación, perfiles y alta de empleados por administrador. Aplicar autenticación, autorización por rol y titularidad en cada endpoint. **Cierre:** pruebas negativas de acceso cruzado y credenciales; sesión segura. RF-01–03; RNF-01–02.

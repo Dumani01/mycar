@@ -6,7 +6,9 @@ MyCar es una aplicación para un taller mecánico y tres roles: propietario, mec
 
 La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express actual atiende **solo el chat**; puede conectarse a Gemini mediante variables de entorno. Sin credenciales, el chat ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
-Todavía no hay base SQL aplicada, bcrypt/JWT, autorización de servidor, API completa del taller, consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local. El repositorio se está organizando desde una rama `develop` basada en `main`.
+Todavía no hay base SQL conectada a la app, bcrypt/JWT, autorización de servidor, API completa del taller, consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
+
+La migración SQL inicial, el DER y el diccionario ya se probaron en una base MySQL temporal. La interfaz aún no consulta esa base. El código local está publicado en la rama `develop` del repositorio remoto; `main` conserva el README inicial.
 
 ## Ejecutar
 
@@ -40,6 +42,8 @@ El 30/11/2026 pasaron 17 pruebas y la compilación. Se revisaron los anchos 390 
 ## Fuentes y plan
 
 - [Línea de base y trazabilidad](docs/FASE_0_AUDITORIA_2026-11-30.md)
+- [Modelo relacional y diccionario](docs/DER_DICCIONARIO.md)
+- [Decisiones funcionales](docs/DECISIONES_FUNCIONALES.md)
 - [Requisitos MyCar](docs/MYCAR_REQUISITOS.md)
 - [Fases y seguimiento](docs/PROMPT_MAESTRO_Y_PLAN_MYCAR.md)
 - [Anteproyecto FWD en PDF](docs/MyCar_Anteproyecto_FWD_2026.pdf)

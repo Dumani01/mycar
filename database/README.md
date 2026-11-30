@@ -1,0 +1,14 @@
+# Base de datos MyCar
+
+La migración `migrations/001_initial.sql` crea 24 tablas en MySQL 8.0 sobre una **base vacía ya seleccionada**. Define roles, CRC y USD; no crea cuentas ni vehículos reales. El presupuesto almacena una moneda y cada partida conserva el IVA inicial de 13 %. Los importes del catálogo se registran de forma independiente en cada moneda. No hay conversión automática.
+
+## Aplicar en MySQL
+
+1. Crear una base `mycar` con `utf8mb4` y un usuario con los permisos necesarios mediante la administración local de MySQL o Workbench. No guardar contraseñas en el repositorio.
+2. Abrir el cliente MySQL con ese usuario y seleccionar la base.
+3. Ejecutar `SOURCE C:/ruta/al/proyecto/database/migrations/001_initial.sql;` dentro del cliente, cambiando la ruta por la real.
+4. Confirmar con `SHOW TABLES;` y `SELECT code FROM currencies;`.
+
+La migración se probó el 30/11/2026 en MySQL 8.0.46: creó 24 tablas y las dos monedas. `tests/001_schema_smoke.sql` usa cuentas `example.test` y un vehículo ficticio; ejecutarlo **solo en una base de pruebas recién migrada**. El caso positivo produjo subtotal 2000.00 CRC, IVA 260.00 CRC y total 2260.00 CRC. También se comprobaron los rechazos de vehículo inexistente, IVA fuera de 0–100 % y versión duplicada de presupuesto.
+
+El [DER y diccionario](../docs/DER_DICCIONARIO.md) enumeran los 163 campos de la versión inicial y sus relaciones. La autorización de titularidad, estados, cálculo de totales y prevención de dos órdenes por solicitud deberán implementarse en transacciones de la API. Las reglas de agenda, retención y revisión de presupuestos siguen abiertas en [decisiones funcionales](../docs/DECISIONES_FUNCIONALES.md).

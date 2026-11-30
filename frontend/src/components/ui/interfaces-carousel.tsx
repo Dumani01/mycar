@@ -16,5 +16,3 @@ export function CarouselContent({children,...props}:ComponentProps<'div'>){const
 export function CarouselItem(props:ComponentProps<'div'>){return <div {...props} className={`carousel-slide ${props.className??''}`} role="group" aria-roledescription="diapositiva"/>;}
 export function CarouselPrevious(props:ComponentProps<'button'>){const {previous,canPrevious}=useCarousel();return <button {...props} type="button" className="carousel-arrow" onClick={previous} disabled={!canPrevious} aria-label="Vehículo anterior"><ChevronLeft size={19}/></button>;}
 export function CarouselNext(props:ComponentProps<'button'>){const {next,canNext}=useCarousel();return <button {...props} type="button" className="carousel-arrow" onClick={next} disabled={!canNext} aria-label="Vehículo siguiente"><ChevronRight size={19}/></button>;}
-
-\n

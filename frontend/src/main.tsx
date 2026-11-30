@@ -238,16 +238,3 @@ function JobDetail({ job, vehicle, role, onStage, onUpdate }: { job: Job; vehicl
 }
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><AnimatedCards/><App/></React.StrictMode>);
-
-
-
-
-
-
-
-
-
-
-
-
-\n

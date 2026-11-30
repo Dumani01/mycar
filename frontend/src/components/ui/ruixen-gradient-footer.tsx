@@ -185,6 +185,3 @@ export function RuixenGradientFooter({
     </footer>
   );
 }
-
-
-\n

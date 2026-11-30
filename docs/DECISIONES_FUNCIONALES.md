@@ -1,0 +1,25 @@
+# MyCar — decisiones funcionales
+
+Actualizado: 30 de noviembre de 2026. Una decisión solo se marca confirmada si procede de una indicación explícita de Bernny o de una regla oficial del curso.
+
+| Tema | Decisión o estado | Procedencia | Consecuencia técnica |
+| --- | --- | --- | --- |
+| Alcance | Un solo taller; roles propietario, mecánico y administrador | Contexto maestro y conversación | No diseñar marketplace ni sucursales |
+| Monedas | Colones costarricenses (CRC) y dólares estadounidenses (USD) | Bernny, 30/11/2026 | Catálogo con precio por moneda; cada presupuesto usa una sola moneda |
+| IVA | 13 % | Bernny, 30/11/2026 | Guardar tasa en cada partida de presupuesto y calcular subtotal, IVA y total en servidor |
+| Conversión CRC/USD | Sin regla confirmada | No se indicó fuente ni tasa | No convertir automáticamente; registrar precios independientes por moneda |
+| Aprobación | Solo el propietario aprueba o rechaza su presupuesto | Contexto y flujo local | Validación de titularidad en backend |
+| Asignación | Se realiza tras aprobar el presupuesto | Contexto y flujo local | Transición atómica con autorización de administrador |
+| Ejecución | Mecánico asignado registra checklist y observaciones; administrador autoriza cierre | Contexto y flujo local; validar con docente | Permisos en backend y registro de eventos |
+| Reprogramación y cancelación | Por cerrar | Prototipo solo permite cancelación administrativa inicial | Reservar historial/versiones de cita; no fijar reglas finales todavía |
+| Presupuesto rechazado y cambios posteriores | Por cerrar | Sin decisión explícita | Versionar presupuestos y no modificar una versión aprobada |
+| Disponibilidad y duración | Por cerrar | Catálogo local contiene duraciones ilustrativas | No prometer calendario libre de conflictos hasta definir capacidad |
+| Notificaciones | Internas en primera versión | Contexto maestro | n8n debe registrar intentos y evitar duplicados; otros canales opcionales |
+| Privacidad y retención | Por cerrar | Enunciado FWD exige consentimiento, rectificación y supresión | Separar solicitudes de baja del borrado; definir excepciones antes de procesar |
+| OBD-II | Extensión experimental, solo lectura | Contexto y conversación | Una simulación se etiqueta; lecturas reales requieren adaptador compatible |
+
+## Reglas de trabajo para el siguiente incremento
+
+El esquema SQL usará `DECIMAL` para dinero y códigos `CRC`/`USD`, sin conversión implícita. Las partidas guardarán la tasa de IVA que se aplicó al emitir el presupuesto. Los totales se recalcularán en el servidor, no se aceptarán de la petición del cliente. La presencia de una tabla o un botón no acredita implementación del flujo completo.
+
+Quedan por confirmar duración/agenda, reprogramación, moneda por defecto, cambios tras rechazo, vigencia del presupuesto, retención y métricas. Estas decisiones no bloquean la creación de un modelo relacional que admita versiones y trazabilidad; sí bloquean cerrar la lógica de producción de esos casos.

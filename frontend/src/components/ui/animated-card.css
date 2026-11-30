@@ -11,5 +11,3 @@
   button.animated-card.animated-card:active { transform: scale(.99); }
 }
 @media(prefers-reduced-motion:reduce) { .animated-card,.animated-card::before,.animated-card::after { transition: none; } .animated-card:hover,button.animated-card.animated-card:active { transform: none; } }
-
-\n

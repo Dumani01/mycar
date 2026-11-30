@@ -8,3 +8,5 @@ docs/qa/
 .agents/
 MyCar.html
 MANIFEST.json
+.mysql-test/
+/.mysql-*/

@@ -360,6 +360,3 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .chat-gradient-footer > .chat-handoff { box-shadow: 0 14px 20px -6px rgb(0 0 0 / .45); }
 @media(max-width:760px) { .car-chat { inset-inline-end: 12px; max-width: calc(100% - 24px); width: 590px; bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px)); height: min(600px, calc(100dvh - 110px)); } }
 @media(max-height:600px) { .car-chat { height: calc(100dvh - 104px); bottom: 90px; } .chat-prompts { display: none; } .chat-demo-note { font-size: .6875rem; padding-bottom: 4px; } .car-chat-header { padding: 11px 15px; } }
-
-
-\n
