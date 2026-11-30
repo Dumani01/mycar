@@ -25,7 +25,7 @@ Actualizado: 30 de noviembre de 2026. Estado basado en inspección del checkout 
 ## Fase 0 — Fuentes, alcance y decisiones
 
 ### 0.1 Inventario y trazabilidad — Parcial
-Las dos guías oficiales FWD, los documentos de continuidad y el código ya se contrastaron en `docs/FASE_0_AUDITORIA_2026-11-30.md`. Falta extraer el contenido del video del jefe de curso y recuperar o rehacer todos los mockups originales. **Cierre:** matriz actualizada con fuente y estado de cada requisito, sin archivos supuestos.
+Las dos guías oficiales FWD, los documentos de continuidad y el código ya se contrastaron en `docs/FASE_0_AUDITORIA_2026-11-30.md`. El video correcto de la conversación con el jefe de curso aún no se ha recibido; el archivo del 29/11 disponible no corresponde a esa conversación. También falta recuperar o rehacer todos los mockups originales. **Cierre:** matriz actualizada con fuente y estado de cada requisito, sin archivos supuestos.
 
 ### 0.2 Decisiones funcionales — Parcial
 Bernny confirmó CRC y USD con IVA del 13 % el 30/11. Las reglas y asuntos abiertos están en `docs/DECISIONES_FUNCIONALES.md`. Falta definir reprogramación, cancelación, rechazo y versiones; conversión, vigencia, duración, disponibilidad, métricas y retención. **Cierre:** decisiones aprobadas con ejemplos y casos límite.

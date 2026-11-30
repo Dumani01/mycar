@@ -14,7 +14,7 @@ Fecha: 30 de noviembre de 2026. Esta auditoría describe el checkout local `outp
 | Anteproyecto | `docs/MyCar_Anteproyecto_FWD_2026.pdf` y `.docx` | PDF de ocho páginas, portada corregida y renderizada | Borrador académico; faltan mockups completos y marca final |
 | Código local | `frontend/`, `backend/`, `tests/` | Compilación y pruebas del 30/11 | Evidencia funcional de interfaz local y chat gateway |
 | Repositorio remoto | [GitHub Dumani01/mycar](https://github.com/Dumani01/mycar) | Rama `main` con un solo commit y README al 30/11 | Destino de control de versiones; aún no contiene la app local |
-| Video del jefe de curso | `C:/Users/HP8CZ/Downloads/WhatsApp Video 2026-11-29 at 5.23.49 PM.mp4` | Archivo presente (899745 bytes); contenido audiovisual aún sin extraer | Pendiente de revisar antes de atribuir decisiones al profesor |
+| Conversación con el jefe de curso | Archivo correcto aún no proporcionado | Bernny aclaró que `WhatsApp Video 2026-11-29 at 5.23.49 PM.mp4` no es esa conversación | Pendiente; no atribuir decisiones al profesor a partir de ese archivo |
 | Mockups originales | Citados en el contexto de migración | No encontrados en este checkout | Pendientes de recuperar o rehacer; las capturas del navegador son referencia actual |
 
 El documento antiguo `MYCAR_REQUISITOS.md` afirma que las guías FWD no se habían inspeccionado y describe azul/cian. Esas frases corresponden a su versión del 26/11: las dos guías ya fueron leídas y la paleta aprobada actualmente es negro/dorado. `ESTADO_ENTREGA.md` y `README.md` también contienen variantes de interfaz sustituidas. Las decisiones visuales vigentes se comprueban contra el código y la página en vivo.
