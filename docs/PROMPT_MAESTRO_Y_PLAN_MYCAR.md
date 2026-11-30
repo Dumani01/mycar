@@ -52,8 +52,8 @@ MyCar AI para consultas automotrices, campo con HandoffBeam, micrófono solo si 
 ### 2.1 Modelo relacional — Parcial
 La migración MySQL 8 de 24 tablas, el DER y el diccionario de 163 campos ya existen. Se probó creación en base vacía, CRC/USD, IVA 13 %, claves foráneas, versión única y rollback de presupuesto con partidas. Falta conectar el servidor y probar transacciones de negocio, autorización y cierre de orden; por ello la subfase sigue parcial. Véanse `database/README.md` y `docs/DER_DICCIONARIO.md`. RF-04–15; RNF-03.
 
-### 2.2 Identidad y permisos — Pendiente
-Registro de propietario, acceso, recuperación, perfiles y alta de empleados por administrador. Aplicar autenticación, autorización por rol y titularidad en cada endpoint. **Cierre:** pruebas negativas de acceso cruzado y credenciales; sesión segura. RF-01–03; RNF-01–02.
+### 2.2 Identidad y permisos — Parcial
+La API inicial ofrece registro de propietario con bcrypt, login JWT con expiración, consulta de sesión y roles leídos de SQL. Incluye pruebas negativas de contraseña, token alterado y cuenta desactivada. Requiere configuración de MySQL y secreto JWT; la interfaz todavía usa datos locales. Faltan recuperación, perfiles, alta de empleados por administrador, políticas/consentimientos, autorización de titularidad en endpoints de negocio y pruebas integradas con MySQL. **Cierre:** pruebas negativas de acceso cruzado y credenciales; sesión segura en todo el recorrido. RF-01–03; RNF-01–02.
 
 ### 2.3 API del flujo principal — Pendiente
 Persistir vehículo → solicitud → confirmación → presupuesto desde catálogo → decisión del propietario → asignación → ejecución → cierre e historial. Totales en servidor; cierre idempotente. **Cierre:** prueba de API y recorrido completo con dos propietarios y un mecánico, incluidos rechazos de saltos de estado. RF-04–15.

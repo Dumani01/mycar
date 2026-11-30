@@ -2,10 +2,12 @@ import express from 'express';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {replyToCarQuestion} from './chat-service.mjs';
+import {createDatabase,installAuthRoutes} from './auth.mjs';
 
-export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch}={}){
+export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET}={}){
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
+  installAuthRoutes(app,{db,secret:jwtSecret});
   app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
   const limits=new Map();
   app.post('/api/chat',async(req,res)=>{
@@ -21,7 +23,7 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   });
   const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
   app.use(express.static(resolve(root,'dist')));
-  app.use((error,_req,res,_next)=>{res.status(error.status===413?413:400).json({error:error.status===413?'La consulta es demasiado grande. Reduce el texto e intenta de nuevo.':'La solicitud no tiene un formato válido.'});});
+  app.use((error,_req,res,_next)=>{if(error.status===413)return res.status(413).json({error:'La consulta es demasiado grande. Reduce el texto e intenta de nuevo.'});if(error.status===400)return res.status(400).json({error:'La solicitud no tiene un formato válido.'});console.error('Error interno de MyCar API:',error);return res.status(500).json({error:'Ocurrió un error interno. Intenta de nuevo.'});});
   return app;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

@@ -4,9 +4,9 @@ MyCar es una aplicación para un taller mecánico y tres roles: propietario, mec
 
 ## Estado verificado el 30 de noviembre de 2026
 
-La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express actual atiende **solo el chat**; puede conectarse a Gemini mediante variables de entorno. Sin credenciales, el chat ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
+La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
-Todavía no hay base SQL conectada a la app, bcrypt/JWT, autorización de servidor, API completa del taller, consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
+La API inicial de identidad usa bcrypt y JWT y requiere MySQL y un secreto configurados localmente. Todavía no está conectada a la interfaz; faltan políticas y consentimientos, recuperación de cuenta, autorización de titularidad y la API completa del taller. Tampoco hay consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
 
 La migración SQL inicial, el DER y el diccionario ya se probaron en una base MySQL temporal. La interfaz aún no consulta esa base. El código local está publicado en la rama `develop` del repositorio remoto; `main` conserva el README inicial.
 
@@ -28,7 +28,7 @@ Copy-Item backend/.env.example backend/.env
 npm run api
 ```
 
-Configura `GEMINI_API_KEY` y `GEMINI_MODEL` en `backend/.env` si dispones de acceso al proveedor. Nunca subas ese archivo al repositorio. El estado se consulta en `GET /api/chat/status`. La API escucha en `127.0.0.1:3009` y Vite redirige `/api` hacia ella.
+Configura `GEMINI_API_KEY` y `GEMINI_MODEL` en `backend/.env` si dispones de acceso al proveedor. Para la API de identidad configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y un `JWT_SECRET` aleatorio de al menos 32 caracteres. Nunca subas ese archivo al repositorio. Consulta `GET /api/chat/status` y `GET /api/auth/status` para comprobar la configuración. La API escucha en `127.0.0.1:3009` y Vite redirige `/api` hacia ella.
 
 ## Verificar
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-El 30/11/2026 pasaron 17 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria, no permisos ni persistencia de servidor.
+El 30/11/2026 pasaron 18 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria; la prueba de identidad ejercita la API con una base simulada, no sustituye la prueba integrada con MySQL.
 
 ## Fuentes y plan
 
