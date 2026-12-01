@@ -93,6 +93,33 @@
   --sidebar-primary-foreground: #09090b;
 }
 
+.light {
+  --background: #f8f5ec;
+  --foreground: #18150f;
+  --card: #fffdf8;
+  --card-foreground: #18150f;
+  --popover: #fffdf8;
+  --popover-foreground: #18150f;
+  --muted: #eee8d9;
+  --muted-foreground: #615c52;
+  --accent: #f2e7cb;
+  --accent-foreground: #18150f;
+  --secondary: #eee8d9;
+  --secondary-foreground: #18150f;
+  --border: rgba(45,35,12,.16);
+  --input: rgba(45,35,12,.2);
+  --ring: #946900;
+  --primary: #946900;
+  --primary-foreground: #fffdf8;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #18150f;
+  --sidebar-accent: #f2e7cb;
+  --sidebar-accent-foreground: #18150f;
+  --sidebar-border: rgba(45,35,12,.16);
+  --sidebar-primary: #946900;
+  --sidebar-primary-foreground: #fffdf8;
+}
+
 /* Equivalentes CSS nativos de los alias @theme inline (sin requerir Tailwind). */
 :root, .dark {
   --color-card: var(--card);
@@ -360,3 +387,4 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .chat-gradient-footer > .chat-handoff { box-shadow: 0 14px 20px -6px rgb(0 0 0 / .45); }
 @media(max-width:760px) { .car-chat { inset-inline-end: 12px; max-width: calc(100% - 24px); width: 590px; bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px)); height: min(600px, calc(100dvh - 110px)); } }
 @media(max-height:600px) { .car-chat { height: calc(100dvh - 104px); bottom: 90px; } .chat-prompts { display: none; } .chat-demo-note { font-size: .6875rem; padding-bottom: 4px; } .car-chat-header { padding: 11px 15px; } }
+.light .ai-dock-button{background:var(--card);color:var(--foreground)}.light .liquid-collar{background:color-mix(in srgb,var(--ring) 24%,var(--card))}

@@ -45,3 +45,5 @@
 }
 @media(max-width:400px) { .navbar2-actions .topbar-right { gap: 9px; } .navbar2-row { padding-inline: 14px; } .navbar2-actions { gap: 6px; } }
 @media(prefers-reduced-motion:reduce) { .navbar2-mega,.navbar2-mobile-panel { animation: none; } .navbar2-desktop-nav > button svg { transition: none; } }
+.navbar2-shell.is-scrolled .navbar2-card{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px)}
+.navbar2-shell{padding:0;border-bottom:1px solid transparent}.navbar2-shell.is-scrolled{border-bottom-color:var(--border);background:color-mix(in srgb,var(--background) 92%,transparent);backdrop-filter:blur(14px)}.navbar2-card{max-width:none;border:0;border-radius:0;background:transparent;box-shadow:none}.navbar2-row{max-width:1280px;margin:0 auto;min-height:68px;padding:10px clamp(16px,3vw,32px)}.navbar2-shell.is-scrolled .navbar2-card{background:transparent;backdrop-filter:none}.navbar2-mobile-panel{max-width:1280px;margin:0 auto}

@@ -3,6 +3,7 @@ import {CarFront,Gauge,Pencil,Plus} from 'lucide-react';
 import {Carousel,CarouselContent,CarouselItem,CarouselNext,CarouselPrevious,type CarouselApi} from './components/ui/interfaces-carousel';
 import {VehiclePhoto} from './VehiclePhoto';
 import type {Vehicle} from './domain';
+import {MorphSelect} from './components/ui/select-morph';
 import './vehicle-carousel.css';
 
 export function VehicleCarousel({vehicles,selectedId,onSelect,onPhoto,onEditKm,onAdd}:{vehicles:Vehicle[];selectedId:string;onSelect:(id:string)=>void;onPhoto:(id:string)=>void;onEditKm:(id:string)=>void;onAdd:()=>void}){
@@ -20,7 +21,7 @@ export function VehicleCarousel({vehicles,selectedId,onSelect,onPhoto,onEditKm,o
   useEffect(()=>{if(api&&api.selectedScrollSnap()!==index)api.scrollTo(index,matchMedia('(prefers-reduced-motion: reduce)').matches);},[api,index]);
   if(!vehicles.length)return null;
   return <Carousel setApi={setApi} aria-label="Vehículos de mi garaje" className="vehicle-carousel">
-    <div className="panel-title"><span className="card-label"><CarFront size={17}/> MI VEHÍCULO</span>{vehicles.length>1&&<select aria-label="Seleccionar vehículo" value={vehicles[index].id} onChange={event=>onSelect(event.target.value)}>{vehicles.map(vehicle=><option key={vehicle.id} value={vehicle.id}>{vehicle.make} {vehicle.model} · {vehicle.plate}</option>)}</select>}</div>
+    <div className="panel-title"><span className="card-label"><CarFront size={17}/> MI VEHÍCULO</span>{vehicles.length>1&&<MorphSelect label="Seleccionar vehículo" value={vehicles[index].id} onValueChange={onSelect} options={vehicles.map(vehicle=>({value:vehicle.id,label:`${vehicle.make} ${vehicle.model} · ${vehicle.plate}`}))}/>}</div>
     <CarouselContent>{vehicles.map((vehicle,slide)=><CarouselItem key={vehicle.id} aria-label={`${slide+1} de ${vehicles.length}: ${vehicle.make} ${vehicle.model}`} aria-hidden={slide!==index} inert={slide!==index} data-vehicle-id={vehicle.id}>
       <div className="vehicle-heading"><div><h2>{vehicle.make} <span>{vehicle.model}</span></h2><p>{vehicle.year} <i/> Vehículo registrado</p></div><span className="license">{vehicle.plate}</span></div>
       <div className="car-stage photo-stage vehicle-photo-navigation"><VehiclePhoto vehicle={vehicle}/><div className="vehicle-photo-arrows"><CarouselPrevious/><CarouselNext/></div></div>
