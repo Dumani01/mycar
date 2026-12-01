@@ -224,7 +224,7 @@ function App() {
   </div>;
 }
 
-function Brand() { return <div className="brand"><span><MyCarMark width={34} height={34}/></span><strong>mycar<span>.</span></strong></div>; }
+function Brand() { return <div className="brand"><span><MyCarMark width={40} height={40}/></span><strong>mycar<span>.</span></strong></div>; }
 
 function JobDetail({ job, vehicle, role, onStage, onUpdate }: { job: Job; vehicle?: Vehicle; role: Role; onStage: (id: string, next: Stage, patch?: Parameters<typeof changeStage>[4]) => void; onUpdate: (id: string, patch: Partial<Pick<Job, 'checks' | 'notes'>>) => void }) {
   const [serviceId, setServiceId] = useState(catalog.find(s => s.name === job.service)?.id || catalog[0].id);

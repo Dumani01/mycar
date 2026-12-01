@@ -20,7 +20,7 @@ export default function Navbar2({groups,actions,preview,open,onOpenChange,onHome
   const content=(group:MegaGroup)=><div className="navbar2-links" onClick={event=>{if((event.target as HTMLElement).closest('button'))close();}} onChange={close}>{group.content}</div>;
   return <header className={`navbar2-shell${scrolled?' is-scrolled':''}`} ref={root} onKeyDown={event=>{if(event.key==='Escape'){setOpenMenu(null);if(open)onOpenChange(false);else root.current?.querySelector<HTMLButtonElement>(`[data-mega-trigger="${openMenu}"]`)?.focus();}}}>
     <div className="navbar2-card">
-      <div className="navbar2-row"><button className="navbar2-brand" aria-label="MyCar, ir al inicio" onClick={home}><MyCarMark width={34} height={34}/><span>MyCar<span>.</span></span></button>
+      <div className="navbar2-row"><button className="navbar2-brand" aria-label="MyCar, ir al inicio" onClick={home}><MyCarMark width={48} height={48}/><span>MyCar<span>.</span></span></button>
         <nav className="navbar2-desktop-nav" aria-label="Navegación principal">{groups.map(group=><button key={group.id} data-mega-trigger={group.id} aria-expanded={openMenu===group.id} aria-controls="navbar2-mega-menu" onClick={()=>toggle(group.id)}>{group.title}<ChevronDown size={16}/></button>)}</nav>
         <div className="navbar2-actions">{actions}<button className="navbar2-cta" onClick={()=>{close();onAction();}}>{ctaLabel}</button><button ref={menuRef} className="icon-button navbar2-mobile-toggle" aria-label={open?'Cerrar navegación':'Abrir navegación'} aria-controls="navbar2-mobile-menu" aria-expanded={open} onClick={()=>{setOpenMenu(null);onOpenChange(!open);}}>{open?<X size={22}/>:<Menu size={22}/>}</button></div>
       </div>
