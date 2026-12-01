@@ -389,3 +389,4 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 @media(max-height:600px) { .car-chat { height: calc(100dvh - 104px); bottom: 90px; } .chat-prompts { display: none; } .chat-demo-note { font-size: .6875rem; padding-bottom: 4px; } .car-chat-header { padding: 11px 15px; } }
 .ai-dock-button,.light .ai-dock-button{background:#09090b;color:#fafafa}.ai-dock-button:hover,.light .ai-dock-button:hover{background:#17171b}.light .liquid-collar{background:color-mix(in srgb,var(--ring) 24%,#09090b)}
 .auth-role-switch{margin:20px 0 16px;padding:14px;border:1px solid var(--border);border-radius:var(--radius)}.auth-role-switch small{display:block;margin-top:8px;color:var(--muted-foreground);font-size:.75rem;line-height:1.4}
+.brand>span svg{color:var(--foreground)}

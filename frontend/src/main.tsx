@@ -10,6 +10,7 @@ import { CarChat } from './CarChat';
 import PrismSilkFooter from './components/ui/prism-silk-footer';
 import Navbar2 from './components/ui/navbar2';
 import {Login3} from './components/ui/login-3';
+import {MyCarMark} from './components/ui/mycar-mark';
 import {NotificationInboxPopover} from './components/ui/notification-inbox-popover';
 import {ThemeToggle} from './components/ui/theme-toggle';
 
@@ -223,7 +224,7 @@ function App() {
   </div>;
 }
 
-function Brand() { return <div className="brand"><span><CarFront size={27} strokeWidth={1.8}/></span><strong>mycar<span>.</span></strong></div>; }
+function Brand() { return <div className="brand"><span><MyCarMark width={34} height={34}/></span><strong>mycar<span>.</span></strong></div>; }
 
 function JobDetail({ job, vehicle, role, onStage, onUpdate }: { job: Job; vehicle?: Vehicle; role: Role; onStage: (id: string, next: Stage, patch?: Parameters<typeof changeStage>[4]) => void; onUpdate: (id: string, patch: Partial<Pick<Job, 'checks' | 'notes'>>) => void }) {
   const [serviceId, setServiceId] = useState(catalog.find(s => s.name === job.service)?.id || catalog[0].id);

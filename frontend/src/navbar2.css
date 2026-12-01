@@ -50,3 +50,4 @@
 
 .navbar2-cta{color:#09090b}
 .navbar2-access{min-height:38px;padding:8px 16px;border:1px solid var(--ring);border-radius:999px;background:transparent;color:var(--ring);font-size:.8125rem;font-weight:650;white-space:nowrap;cursor:pointer}.navbar2-access:hover{background:color-mix(in srgb,var(--ring) 12%,transparent)}.navbar2-access:focus-visible{outline:2px solid var(--ring);outline-offset:2px}@media(max-width:400px){.navbar2-access{padding-inline:10px;font-size:.75rem}}
+.navbar2-brand>svg{color:var(--foreground)}
