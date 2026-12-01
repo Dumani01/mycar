@@ -1,7 +1,7 @@
 import {useEffect,type ReactNode} from 'react';
 import './animated-card.css';
 
-const SURFACES='.panel,.stat-card,.quick-actions>button,.chat-message,.info-banner,.photo-option,.notification-popover';
+const SURFACES='.panel,.stat-card,.quick-actions>button,.chat-message,.info-banner,.photo-option';
 function position(card:HTMLElement,x:number,y:number){const r=card.getBoundingClientRect();card.style.setProperty('--animated-card-x',`${x-r.left}px`);card.style.setProperty('--animated-card-y',`${y-r.top}px`);}
 
 /** MyCar card styling: pointer reflection on the border only. */
