@@ -6,7 +6,7 @@ import {installServiceRoutes} from '../backend/services.mjs';
 test('el catálogo exige administrador, duración válida y precios independientes por moneda',async()=>{
   const catalog=[];const prices=[];
   const connection={beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},release:()=>{},execute:async(sql,params)=>{
-    if(sql.startsWith('INSERT INTO service_catalog')){catalog.push({id:params[0],code:params[1],name:params[2],estimatedMinutes:params[4]});return [[],[]];}
+    if(sql.startsWith('INSERT INTO service_catalog')){catalog.push({id:params[0],code:params[1],name:params[2],category:params[3],estimatedMinutes:params[5]});return [[],[]];}
     if(sql.startsWith('INSERT INTO service_prices')){prices.push({serviceId:params[0],currency:params[1],price:params[2]});return [[],[]];}
     throw new Error(`Unexpected SQL: ${sql}`);
   }};

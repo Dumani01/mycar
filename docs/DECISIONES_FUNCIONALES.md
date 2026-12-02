@@ -5,7 +5,7 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 | Tema | Decisión o estado | Procedencia | Consecuencia técnica |
 | --- | --- | --- | --- |
 | Alcance | Un solo taller; roles propietario, mecánico y administrador | Contexto maestro y conversación | No diseñar marketplace ni sucursales |
-| Monedas | Colones costarricenses (CRC) y dólares estadounidenses (USD) | Bernny, 30/11/2026 | Catálogo con precio por moneda; cada presupuesto usa una sola moneda |
+| Monedas | Colones costarricenses (CRC) por defecto y dólares estadounidenses (USD) como opción | Bernny, 2/12/2026 | Catálogo con precio por moneda; cada presupuesto usa una sola moneda y el formulario inicia en CRC |
 | IVA | 13 % | Bernny, 30/11/2026 | Guardar tasa en cada partida de presupuesto y calcular subtotal, IVA y total en servidor |
 | Conversión CRC/USD | Sin regla confirmada | No se indicó fuente ni tasa | No convertir automáticamente; registrar precios independientes por moneda |
 | Aprobación | Solo el propietario aprueba o rechaza su presupuesto | Contexto y flujo local | Validación de titularidad en backend |
@@ -18,19 +18,20 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 | Disponibilidad y duración | Un puesto simultáneo; duración tomada del catálogo del servicio | Bernny, 2/12/2026 | Rechazar solapamientos de reservas vigentes y citas confirmadas; servicios sin duración no son reservables |
 | Vigencia de presupuesto | 15 días desde su envío | Bernny, 2/12/2026 | Guardar `valid_until`; decisión posterior exige nueva versión |
 | Notificaciones | Internas y por correo | Bernny, 2/12/2026 | Registrar envíos, errores y deduplicación; correo requiere proveedor configurado |
-| Privacidad y retención | Política de retención por definir; el curso exige consentimiento, rectificación y supresión | Bernny, 2/12/2026 y enunciado FWD | Separar solicitudes de baja del borrado; no automatizar eliminación antes de acordar plazos y excepciones |
+| Privacidad y retención | Conservación de 12 meses; el curso exige consentimiento, rectificación y supresión | Bernny, 2/12/2026 y enunciado FWD | Diseñar vencimiento, aviso y supresión de datos; definir inicio del plazo y excepciones antes de activar purga automática |
 | OBD-II | Extensión experimental, solo lectura | Contexto y conversación | Una simulación se etiqueta; lecturas reales requieren adaptador compatible |
 | Referencia visual | La página actual; los mockups originales no se usarán | Bernny, 2/12/2026 | No bloquear la interfaz por archivos históricos |
 | Cobertura preventiva por modelo | Empezar por modelos populares es una propuesta del video, sin lista aprobada | `VIDEO_JEFE_CURSO_2026-12-02.md` | Mostrar cobertura explícita y permitir datos manuales |
 | Repuestos recomendados | Idea del video, sin proveedores ni compatibilidad aprobados | `VIDEO_JEFE_CURSO_2026-12-02.md` | Registrar fuentes; revisión humana antes de recomendar una compra |
 | Reconocimiento de piezas por foto | Exploración futura por costo y dificultad | `VIDEO_JEFE_CURSO_2026-12-02.md` | No tratarlo como requisito P1 |
-| Cobertura inicial de fichas preventivas | Toyota Corolla 2022 y Mitsubishi Mirage 2014; administrador valida las fuentes | Bernny, 2/12/2026 | Identificar por marca, modelo y año; no asignar intervalos hasta verificar manuales y mercado de la versión |
+| Cobertura inicial de fichas preventivas | Toyota Corolla 2022 y Mitsubishi Mirage 2014; administrador valida las fuentes | Bernny, 2/12/2026 | Identificar por marca, modelo, año, mercado y versión; no asignar intervalos hasta verificar manuales aplicables |
+| Registro por placa | Iniciar la ficha por placa y mostrar los datos según el vehículo | Bernny, 2/12/2026 | Buscar primero en los vehículos de la cuenta; si no existe, pedir datos verificables. La consulta registral externa requiere una integración autorizada y no se debe inferir versión desde la placa |
 
 ## Reglas de trabajo para el siguiente incremento
 
 El esquema SQL usará `DECIMAL` para dinero y códigos `CRC`/`USD`, sin conversión implícita. Las partidas guardarán la tasa de IVA que se aplicó al emitir el presupuesto. Los totales se recalcularán en el servidor, no se aceptarán de la petición del cliente. La presencia de una tabla o un botón no acredita implementación del flujo completo.
 
-Quedan por confirmar moneda por defecto, retención y métricas, además de los manuales y el mercado aplicable a cada ficha preventiva. La reserva sin confirmar vence a las 24 horas; al vencer debe dejar de bloquear el puesto. Estas incógnitas no bloquean el flujo principal de reserva, aunque impiden cerrar privacidad y recomendaciones preventivas.
+Quedan por confirmar métricas, inicio y excepciones del plazo de retención, además de los manuales, mercados y versiones aplicables a cada ficha preventiva. La reserva sin confirmar vence a las 24 horas; al vencer debe dejar de bloquear el puesto. Las fichas preventivas no deben atribuir intervalos a un vehículo sin verificar su versión.
 
 ## Transiciones y casos límite
 

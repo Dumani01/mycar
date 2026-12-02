@@ -37,7 +37,7 @@ async function conflictingAppointment(connection,start,end,excludeId=null){
 
 export function installAppointmentRoutes(app,{db,authenticate}){
   app.get('/api/services/bookable',authenticate,async(_req,res)=>{
-    const [rows]=await db.execute('SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND estimated_minutes>0 ORDER BY name,id');
+    const [rows]=await db.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND category='servicio' AND estimated_minutes>0 ORDER BY name,id");
     res.json({services:rows});
   });
 
@@ -59,7 +59,7 @@ export function installAppointmentRoutes(app,{db,authenticate}){
       const result=await withBookingLock(db,async connection=>{
         const [vehicles]=await connection.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=?',[vehicleId,req.user.id]);
         if(!vehicles.length)throw fail(404,'No se encontró ese vehículo en tu cuenta.');
-        const [services]=await connection.execute('SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE id=? AND is_active=1 FOR UPDATE',[serviceId]);
+        const [services]=await connection.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE id=? AND is_active=1 AND category='servicio' FOR UPDATE",[serviceId]);
         const service=services[0];
         if(!service||!Number.isInteger(service.estimatedMinutes)||service.estimatedMinutes<=0)throw fail(422,'Este servicio no tiene una duración reservable.');
         const end=new Date(start.getTime()+service.estimatedMinutes*60000);

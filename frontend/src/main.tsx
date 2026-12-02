@@ -15,6 +15,7 @@ import {NotificationInboxPopover} from './components/ui/notification-inbox-popov
 import {ThemeToggle} from './components/ui/theme-toggle';
 import {ServerGarage} from './ServerGarage';
 import {ServerCatalog} from './ServerCatalog';
+import {ServerRequests} from './ServerRequests';
 import {getAccount,registerOwner,signIn,signOut,type AccountUser} from './auth-client';
 
 import {AnimatedCards} from './components/ui/animated-card';
@@ -183,6 +184,7 @@ function App() {
     if (page === 'cuenta') return accountView();
     if (page === 'vehiculos' && account) return <ServerGarage role={role}/>;
     if (page === 'catalogo' && account && account.roles.includes('administrador')) return <ServerCatalog/>;
+    if ((page === 'citas'||page === 'presupuestos') && account) return <ServerRequests role={role} mode={page}/>;
     if (page === 'vehiculos') return <><SectionTitle title="Tu garaje" description="Los datos que ayudan a cuidar cada kilómetro." action={<button className="primary" onClick={() => setModal({ kind: 'vehicle' })}><Plus size={18}/> Agregar vehículo</button>}/><div className="vehicle-grid">{store.vehicles.filter(v => v.ownerId === OWNER).map(v => <section className="panel garage-card" key={v.id}><div className="panel-title"><span className="license">{v.plate}</span><button className="icon-button" aria-label={`Editar ${v.make} ${v.model}`} onClick={() => setModal({ kind: 'vehicle', id: v.id })}><Pencil size={18}/></button></div><VehiclePhoto vehicle={v} compact/><h3>{v.make} {v.model}</h3><p>{v.year} · {v.km.toLocaleString('es')} km declarados</p><div className="garage-actions"><button className="secondary" onClick={() => setModal({ kind: 'km', id: v.id })}>Registrar kilometraje</button><button className="text-button" onClick={() => setModal({ kind: 'photo', id: v.id })}>Elegir fotografía</button><button className="text-button" onClick={() => { setSelectedCar(v.id); setModal({ kind: 'appointment', id: v.id }); }}>Solicitar cita</button></div><small className="subtle">VIN: {v.vin || 'No registrado · opcional'}</small></section>)}</div></>;
     if (page === 'citas') return <><SectionTitle title={role === 'administrador' ? 'Una agenda bien organizada' : 'Tu próxima visita empieza aquí'} description="Las solicitudes requieren confirmación del taller." action={role === 'propietario' && <button className="primary" onClick={() => setModal({ kind: vehicle ? 'appointment' : 'vehicle' })}><Plus size={18}/> Solicitar cita</button>}/>{jobList(jobs.filter(j => ['solicitada', 'confirmada', 'cancelada'].includes(j.stage)))}</>;
     if (page === 'presupuestos') return <><SectionTitle title="Cada servicio, con claridad" description="Revisa los trabajos propuestos antes de autorizar su ejecución."/><div className="info-banner"><CircleAlert size={18}/><span>Moneda e impuestos pendientes de configuración.</span></div>{jobList(jobs.filter(j => ['confirmada', 'presupuestada', 'aprobada', 'rechazada'].includes(j.stage)))}</>;

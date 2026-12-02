@@ -4,7 +4,7 @@ import type {Role} from './domain';
 import './server-garage.css';
 
 interface SavedVehicle {
-  id:string;make:string;model:string;modelYear:number;plate:string;vin:string|null;
+  id:string;make:string;model:string;modelYear:number;plate:string;vin:string|null;market:string|null;trimName:string|null;
   photoUrl:string|null;photoAuthor:string|null;photoSourceUrl:string|null;photoLicense:string|null;
 }
 interface VinResult {
@@ -36,6 +36,9 @@ export function ServerGarage({role}: {role:Role}){
   const [model,setModel]=useState('');
   const [modelYear,setModelYear]=useState('');
   const [plate,setPlate]=useState('');
+  const [market,setMarket]=useState('');
+  const [trimName,setTrimName]=useState('');
+  const [plateChecked,setPlateChecked]=useState(false);
   const [source,setSource]=useState<VinResult['source']|null>(null);
   const [message,setMessage]=useState('');
   const [appointmentVehicle,setAppointmentVehicle]=useState<string|null>(null);
@@ -72,9 +75,9 @@ export function ServerGarage({role}: {role:Role}){
   const save=async(event:FormEvent<HTMLFormElement>)=>{
     event.preventDefault();setSaving(true);setError('');
     try{
-      const result=await api<{vehicle:SavedVehicle}>('/api/vehicles',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({make,model,modelYear:Number(modelYear),plate,vin})});
+      const result=await api<{vehicle:SavedVehicle}>('/api/vehicles',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({make,model,modelYear:Number(modelYear),plate,vin,market,trimName})});
       setVehicles(previous=>[result.vehicle,...previous]);
-      setEditing(false);setVin('');setMake('');setModel('');setModelYear('');setPlate('');setSource(null);setMessage('Vehículo guardado en la cuenta.');
+      setEditing(false);setVin('');setMake('');setModel('');setModelYear('');setPlate('');setMarket('');setTrimName('');setPlateChecked(false);setSource(null);setMessage('Vehículo guardado en la cuenta.');
     }catch(cause){setError(cause instanceof Error?cause.message:'No se pudo guardar el vehículo.');}
     finally{setSaving(false);}
   };
@@ -92,20 +95,25 @@ export function ServerGarage({role}: {role:Role}){
     {error&&<div className="info-banner error" role="alert">{error}</div>}
     {message&&<p className="server-garage-note" role="status">{message}</p>}
     {editing&&<form className="panel stack-form server-garage-form" onSubmit={save}>
-      <h3>Datos del vehículo</h3>
-      <p>El VIN es opcional. La consulta a NHTSA vPIC ofrece sugerencias; los campos siguen siendo editables.</p>
+      <h3>Registra tu vehículo por placa</h3>
+      <label>Placa<input value={plate} onChange={event=>{setPlate(event.target.value.toUpperCase());setPlateChecked(false);}} maxLength={24} required placeholder="Número de placa"/></label>
+      <button className="secondary" type="button" onClick={()=>{const saved=vehicles.find(vehicle=>vehicle.plate===plate.trim().toUpperCase());setPlateChecked(true);setMessage(saved?`${saved.make} ${saved.model} ${saved.modelYear} ya está registrado en tu cuenta.`:'No encontramos esta placa en tu cuenta. Completa la ficha del vehículo; la consulta registral externa aún no está conectada.');}} disabled={!/^[A-Z0-9 -]{2,24}$/.test(plate.trim())}><Search size={16}/> Buscar en mi garaje</button>
+      {plateChecked&&vehicles.some(vehicle=>vehicle.plate===plate.trim().toUpperCase())?<p role="status">Este vehículo ya aparece en tu garaje. Revisa su ficha más abajo.</p>:plateChecked&&<>
+      <p>Completa marca, modelo, año, mercado y versión según tus documentos. El VIN es opcional; NHTSA vPIC puede sugerir marca, modelo y año, pero no confirma la placa ni la versión.</p>
       <label>VIN<input value={vin} onChange={event=>setVin(event.target.value.toUpperCase())} maxLength={17} autoComplete="off" placeholder="17 caracteres"/></label>
       <button className="secondary" type="button" onClick={decode} disabled={decoding||saving}><Search size={16}/>{decoding?'Consultando VIN…':'Consultar VIN'}</button>
       {source&&<small className="server-garage-source">Fuente: <a href={source.url} target="_blank" rel="noreferrer">{source.name} <ExternalLink size={12}/></a> · Consultado {new Date(source.retrievedAt).toLocaleString('es-CR')}</small>}
       <div className="form-grid"><label>Marca<input value={make} onChange={event=>setMake(event.target.value)} maxLength={80} required/></label><label>Modelo<input value={model} onChange={event=>setModel(event.target.value)} maxLength={80} required/></label></div>
-      <div className="form-grid"><label>Año<input type="number" value={modelYear} onChange={event=>setModelYear(event.target.value)} min={1886} max={2100} required/></label><label>Placa<input value={plate} onChange={event=>setPlate(event.target.value.toUpperCase())} maxLength={24} required/></label></div>
+      <div className="form-grid"><label>Año<input type="number" value={modelYear} onChange={event=>setModelYear(event.target.value)} min={1886} max={2100} required/></label><label>Mercado de origen<input value={market} onChange={event=>setMarket(event.target.value)} maxLength={80} placeholder="Por confirmar"/></label></div>
+      <label>Versión o acabado<input value={trimName} onChange={event=>setTrimName(event.target.value)} maxLength={120} placeholder="Por confirmar"/></label>
       <button className="primary" type="submit" disabled={saving}>{saving?<LoaderCircle size={16} className="loading-icon"/>:<CarFront size={16}/>} {saving?'Guardando…':'Guardar vehículo'}</button>
+      </>}
     </form>}
     {appointmentVehicle&&<form className="panel stack-form server-garage-form" onSubmit={reserve}>
       <h3>Solicitar una cita</h3><p>La solicitud bloquea el único puesto durante 24 horas. El administrador debe confirmarla.</p>
       {services.length===0?<p>El taller todavía no ha configurado servicios con duración en su catálogo. No se puede reservar un horario.</p>:<><label>Servicio<select required value={appointmentService} onChange={event=>setAppointmentService(event.target.value)}><option value="">Selecciona un servicio</option>{services.map(service=><option key={service.id} value={service.id}>{service.name} · {service.estimatedMinutes} min</option>)}</select></label><label>Fecha y hora preferida<input type="datetime-local" required value={appointmentAt} onChange={event=>setAppointmentAt(event.target.value)}/></label><label>Motivo<textarea required minLength={5} maxLength={1500} value={appointmentReason} onChange={event=>setAppointmentReason(event.target.value)}/></label><button className="primary" type="submit" disabled={booking}>{booking?'Reservando…':'Solicitar horario'}</button></>}
       <button className="secondary" type="button" onClick={()=>setAppointmentVehicle(null)}>Cerrar</button>
     </form>}
-    {loading?<div className="panel server-garage-empty" role="status"><LoaderCircle className="loading-icon"/> Cargando vehículos…</div>:vehicles.length===0?<div className="panel server-garage-empty"><CarFront size={32}/><h3>No hay vehículos registrados</h3><p>Agrega tu primer vehículo para iniciar su historial.</p></div>:<div className="vehicle-grid">{vehicles.map(vehicle=><article className="panel garage-card" key={vehicle.id}><div className="panel-title"><span className="license">{vehicle.plate}</span></div>{vehicle.photoUrl&&vehicle.photoAuthor&&vehicle.photoSourceUrl&&vehicle.photoLicense?<figure className="vehicle-photo"><img src={vehicle.photoUrl} alt={`${vehicle.make} ${vehicle.model}, foto de referencia`} loading="lazy"/><figcaption>{vehicle.photoAuthor} · {vehicle.photoLicense} · <a href={vehicle.photoSourceUrl} target="_blank" rel="noreferrer">Fuente</a></figcaption></figure>:<div className="vehicle-photo-empty"><CarFront size={38}/><span>Sin fotografía acreditada</span></div>}<h3>{vehicle.make} {vehicle.model}</h3><p>{vehicle.modelYear} · {vehicle.plate}</p><small className="subtle">VIN: {vehicle.vin||'No registrado'}</small><button className="secondary server-garage-book" type="button" onClick={()=>{setAppointmentVehicle(vehicle.id);setAppointmentService('');setMessage('');}}><CalendarDays size={16}/> Solicitar cita</button></article>)}</div>}
+    {loading?<div className="panel server-garage-empty" role="status"><LoaderCircle className="loading-icon"/> Cargando vehículos…</div>:vehicles.length===0?<div className="panel server-garage-empty"><CarFront size={32}/><h3>No hay vehículos registrados</h3><p>Agrega tu primer vehículo para iniciar su historial.</p></div>:<div className="vehicle-grid">{vehicles.map(vehicle=><article className="panel garage-card" key={vehicle.id}><div className="panel-title"><span className="license">{vehicle.plate}</span></div>{vehicle.photoUrl&&vehicle.photoAuthor&&vehicle.photoSourceUrl&&vehicle.photoLicense?<figure className="vehicle-photo"><img src={vehicle.photoUrl} alt={`${vehicle.make} ${vehicle.model}, foto de referencia`} loading="lazy"/><figcaption>{vehicle.photoAuthor} · {vehicle.photoLicense} · <a href={vehicle.photoSourceUrl} target="_blank" rel="noreferrer">Fuente</a></figcaption></figure>:<div className="vehicle-photo-empty"><CarFront size={38}/><span>Sin fotografía acreditada</span></div>}<h3>{vehicle.make} {vehicle.model}</h3><p>{vehicle.modelYear} · {vehicle.plate}</p><small className="subtle">Mercado: {vehicle.market||'Por confirmar'} · Versión: {vehicle.trimName||'Por confirmar'} · VIN: {vehicle.vin||'No registrado'}</small><button className="secondary server-garage-book" type="button" onClick={()=>{setAppointmentVehicle(vehicle.id);setAppointmentService('');setMessage('');}}><CalendarDays size={16}/> Solicitar cita</button></article>)}</div>}
   </div>;
 }
