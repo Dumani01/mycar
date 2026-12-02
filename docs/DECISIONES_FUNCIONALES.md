@@ -21,6 +21,7 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 | Cobertura preventiva por modelo | Empezar por modelos populares es una propuesta del video, sin lista aprobada | `VIDEO_JEFE_CURSO_2026-12-02.md` | Mostrar cobertura explícita y permitir datos manuales |
 | Repuestos recomendados | Idea del video, sin proveedores ni compatibilidad aprobados | `VIDEO_JEFE_CURSO_2026-12-02.md` | Registrar fuentes; revisión humana antes de recomendar una compra |
 | Reconocimiento de piezas por foto | Exploración futura por costo y dificultad | `VIDEO_JEFE_CURSO_2026-12-02.md` | No tratarlo como requisito P1 |
+| Cobertura inicial de fichas preventivas | Toyota Corolla 2022 y Mitsubishi Mirage 2014 | Bernny, 2/12/2026 | Identificar ambos modelos por marca, modelo y año; no asignar intervalos hasta verificar manuales y mercado de la versión |
 
 ## Reglas de trabajo para el siguiente incremento
 
