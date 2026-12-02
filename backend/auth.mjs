@@ -5,7 +5,7 @@ import mysql from 'mysql2/promise';
 
 export function createDatabase(env=process.env){
   if(!env.DB_HOST||!env.DB_USER||!env.DB_NAME)return null;
-  return mysql.createPool({host:env.DB_HOST,port:Number(env.DB_PORT||3306),user:env.DB_USER,password:env.DB_PASSWORD||'',database:env.DB_NAME,waitForConnections:true,connectionLimit:5,decimalNumbers:false});
+  return mysql.createPool({host:env.DB_HOST,port:Number(env.DB_PORT||3306),user:env.DB_USER,password:env.DB_PASSWORD||'',database:env.DB_NAME,timezone:'Z',waitForConnections:true,connectionLimit:5,decimalNumbers:false});
 }
 
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;

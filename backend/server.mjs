@@ -5,6 +5,8 @@ import {replyToCarQuestion} from './chat-service.mjs';
 import {createDatabase,installAuthRoutes} from './auth.mjs';
 import {installVehicleRoutes} from './vehicles.mjs';
 import {installVinRoutes} from './vin.mjs';
+import {installAppointmentRoutes} from './appointments.mjs';
+import {installServiceRoutes} from './services.mjs';
 
 export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET}={}){
   const app=express();
@@ -12,6 +14,8 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
   installVehicleRoutes(app,{db,authenticate:auth.authenticate});
   installVinRoutes(app,{authenticate:auth.authenticate,fetchImpl});
+  installAppointmentRoutes(app,{db,authenticate:auth.authenticate});
+  installServiceRoutes(app,{db,authenticate:auth.authenticate});
   app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
   const limits=new Map();
   app.post('/api/chat',async(req,res)=>{

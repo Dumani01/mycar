@@ -9,3 +9,5 @@
 .server-garage-empty>svg{color:var(--ring)}
 .server-garage-empty h3,.server-garage-empty p{margin:0}
 .server-garage-empty p{color:var(--muted-foreground)}
+.server-garage-book{display:inline-flex;align-items:center;gap:8px;margin-top:16px}
+.server-catalog-prices{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;color:var(--ring);font-size:.82rem}

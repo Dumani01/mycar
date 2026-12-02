@@ -1,5 +1,5 @@
 import {useEffect,useState,type FormEvent} from 'react';
-import {CarFront,ExternalLink,LoaderCircle,Plus,Search} from 'lucide-react';
+import {CalendarDays,CarFront,ExternalLink,LoaderCircle,Plus,Search} from 'lucide-react';
 import type {Role} from './domain';
 import './server-garage.css';
 
@@ -12,6 +12,7 @@ interface VinResult {
   suggestions:{make:string|null;model:string|null;modelYear:number|null};
   source:{name:string;url:string;retrievedAt:string};
 }
+interface BookableService {id:string;name:string;estimatedMinutes:number}
 
 async function api<T>(path:string,options:RequestInit={}):Promise<T>{
   let response:Response;
@@ -24,6 +25,7 @@ async function api<T>(path:string,options:RequestInit={}):Promise<T>{
 
 export function ServerGarage({role}: {role:Role}){
   const [vehicles,setVehicles]=useState<SavedVehicle[]>([]);
+  const [services,setServices]=useState<BookableService[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
   const [editing,setEditing]=useState(false);
@@ -36,10 +38,16 @@ export function ServerGarage({role}: {role:Role}){
   const [plate,setPlate]=useState('');
   const [source,setSource]=useState<VinResult['source']|null>(null);
   const [message,setMessage]=useState('');
+  const [appointmentVehicle,setAppointmentVehicle]=useState<string|null>(null);
+  const [appointmentService,setAppointmentService]=useState('');
+  const [appointmentAt,setAppointmentAt]=useState('');
+  const [appointmentReason,setAppointmentReason]=useState('');
+  const [booking,setBooking]=useState(false);
   useEffect(()=>{
     if(role!=='propietario')return;
     let active=true;
     api<{vehicles:SavedVehicle[]}>('/api/vehicles').then(result=>{if(active)setVehicles(result.vehicles);}).catch(cause=>{if(active)setError(cause.message);}).finally(()=>{if(active)setLoading(false);});
+    api<{services:BookableService[]}>('/api/services/bookable').then(result=>{if(active)setServices(result.services);}).catch(()=>{});
     return()=>{active=false;};
   },[role]);
   if(role!=='propietario')return <section className="panel server-garage"><h2>Mis vehículos</h2><p>Esta sección requiere una cuenta de propietario.</p></section>;
@@ -70,6 +78,15 @@ export function ServerGarage({role}: {role:Role}){
     }catch(cause){setError(cause instanceof Error?cause.message:'No se pudo guardar el vehículo.');}
     finally{setSaving(false);}
   };
+  const reserve=async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();setBooking(true);setError('');
+    try{
+      const result=await api<{request:{expiresAt:string}}>('/api/requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vehicleId:appointmentVehicle,serviceId:appointmentService,scheduledAt:new Date(appointmentAt).toISOString(),description:appointmentReason})});
+      setMessage(`Horario reservado por 24 horas. Espera la confirmación del administrador antes de acudir. La reserva vence ${new Date(result.request.expiresAt).toLocaleString('es-CR')}.`);
+      setAppointmentVehicle(null);setAppointmentService('');setAppointmentAt('');setAppointmentReason('');
+    }catch(cause){setError(cause instanceof Error?cause.message:'No se pudo reservar el horario.');}
+    finally{setBooking(false);}
+  };
   return <div className="server-garage">
     <div className="section-title"><div><span className="eyebrow">CUENTA DEL TALLER</span><h2>Mis vehículos</h2><p>Registros asociados a tu cuenta. Las fotos solo se muestran si fueron guardadas con fuente y licencia.</p></div><button className="primary" type="button" onClick={()=>setEditing(value=>!value)}><Plus size={17}/>{editing?'Cerrar formulario':'Agregar vehículo'}</button></div>
     {error&&<div className="info-banner error" role="alert">{error}</div>}
@@ -84,6 +101,11 @@ export function ServerGarage({role}: {role:Role}){
       <div className="form-grid"><label>Año<input type="number" value={modelYear} onChange={event=>setModelYear(event.target.value)} min={1886} max={2100} required/></label><label>Placa<input value={plate} onChange={event=>setPlate(event.target.value.toUpperCase())} maxLength={24} required/></label></div>
       <button className="primary" type="submit" disabled={saving}>{saving?<LoaderCircle size={16} className="loading-icon"/>:<CarFront size={16}/>} {saving?'Guardando…':'Guardar vehículo'}</button>
     </form>}
-    {loading?<div className="panel server-garage-empty" role="status"><LoaderCircle className="loading-icon"/> Cargando vehículos…</div>:vehicles.length===0?<div className="panel server-garage-empty"><CarFront size={32}/><h3>No hay vehículos registrados</h3><p>Agrega tu primer vehículo para iniciar su historial.</p></div>:<div className="vehicle-grid">{vehicles.map(vehicle=><article className="panel garage-card" key={vehicle.id}><div className="panel-title"><span className="license">{vehicle.plate}</span></div>{vehicle.photoUrl&&vehicle.photoAuthor&&vehicle.photoSourceUrl&&vehicle.photoLicense?<figure className="vehicle-photo"><img src={vehicle.photoUrl} alt={`${vehicle.make} ${vehicle.model}, foto de referencia`} loading="lazy"/><figcaption>{vehicle.photoAuthor} · {vehicle.photoLicense} · <a href={vehicle.photoSourceUrl} target="_blank" rel="noreferrer">Fuente</a></figcaption></figure>:<div className="vehicle-photo-empty"><CarFront size={38}/><span>Sin fotografía acreditada</span></div>}<h3>{vehicle.make} {vehicle.model}</h3><p>{vehicle.modelYear} · {vehicle.plate}</p><small className="subtle">VIN: {vehicle.vin||'No registrado'}</small></article>)}</div>}
+    {appointmentVehicle&&<form className="panel stack-form server-garage-form" onSubmit={reserve}>
+      <h3>Solicitar una cita</h3><p>La solicitud bloquea el único puesto durante 24 horas. El administrador debe confirmarla.</p>
+      {services.length===0?<p>El taller todavía no ha configurado servicios con duración en su catálogo. No se puede reservar un horario.</p>:<><label>Servicio<select required value={appointmentService} onChange={event=>setAppointmentService(event.target.value)}><option value="">Selecciona un servicio</option>{services.map(service=><option key={service.id} value={service.id}>{service.name} · {service.estimatedMinutes} min</option>)}</select></label><label>Fecha y hora preferida<input type="datetime-local" required value={appointmentAt} onChange={event=>setAppointmentAt(event.target.value)}/></label><label>Motivo<textarea required minLength={5} maxLength={1500} value={appointmentReason} onChange={event=>setAppointmentReason(event.target.value)}/></label><button className="primary" type="submit" disabled={booking}>{booking?'Reservando…':'Solicitar horario'}</button></>}
+      <button className="secondary" type="button" onClick={()=>setAppointmentVehicle(null)}>Cerrar</button>
+    </form>}
+    {loading?<div className="panel server-garage-empty" role="status"><LoaderCircle className="loading-icon"/> Cargando vehículos…</div>:vehicles.length===0?<div className="panel server-garage-empty"><CarFront size={32}/><h3>No hay vehículos registrados</h3><p>Agrega tu primer vehículo para iniciar su historial.</p></div>:<div className="vehicle-grid">{vehicles.map(vehicle=><article className="panel garage-card" key={vehicle.id}><div className="panel-title"><span className="license">{vehicle.plate}</span></div>{vehicle.photoUrl&&vehicle.photoAuthor&&vehicle.photoSourceUrl&&vehicle.photoLicense?<figure className="vehicle-photo"><img src={vehicle.photoUrl} alt={`${vehicle.make} ${vehicle.model}, foto de referencia`} loading="lazy"/><figcaption>{vehicle.photoAuthor} · {vehicle.photoLicense} · <a href={vehicle.photoSourceUrl} target="_blank" rel="noreferrer">Fuente</a></figcaption></figure>:<div className="vehicle-photo-empty"><CarFront size={38}/><span>Sin fotografía acreditada</span></div>}<h3>{vehicle.make} {vehicle.model}</h3><p>{vehicle.modelYear} · {vehicle.plate}</p><small className="subtle">VIN: {vehicle.vin||'No registrado'}</small><button className="secondary server-garage-book" type="button" onClick={()=>{setAppointmentVehicle(vehicle.id);setAppointmentService('');setMessage('');}}><CalendarDays size={16}/> Solicitar cita</button></article>)}</div>}
   </div>;
 }

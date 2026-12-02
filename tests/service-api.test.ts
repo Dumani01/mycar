@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import express from 'express';
+import {installServiceRoutes} from '../backend/services.mjs';
+
+test('el catálogo exige administrador, duración válida y precios independientes por moneda',async()=>{
+  const catalog=[];const prices=[];
+  const connection={beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},release:()=>{},execute:async(sql,params)=>{
+    if(sql.startsWith('INSERT INTO service_catalog')){catalog.push({id:params[0],code:params[1],name:params[2],estimatedMinutes:params[4]});return [[],[]];}
+    if(sql.startsWith('INSERT INTO service_prices')){prices.push({serviceId:params[0],currency:params[1],price:params[2]});return [[],[]];}
+    throw new Error(`Unexpected SQL: ${sql}`);
+  }};
+  const db={getConnection:async()=>connection,execute:async()=>[catalog.map(item=>({...item,priceCRC:prices.find(price=>price.serviceId===item.id&&price.currency==='CRC')?.price||null,priceUSD:prices.find(price=>price.serviceId===item.id&&price.currency==='USD')?.price||null})),[]]};
+  const app=express();app.use(express.json());
+  const authenticate=(req,_res,next)=>{req.user={id:'test',roles:[req.get('x-role')||'propietario']};next();};
+  installServiceRoutes(app,{db,authenticate});
+  const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const post=(body,role='administrador')=>fetch(base+'/api/services',{method:'POST',headers:{'content-type':'application/json','x-role':role},body:JSON.stringify(body)});
+  try{
+    const service={code:'ACEITE',name:'Cambio de aceite',estimatedMinutes:60,priceCRC:'25000.00',priceUSD:'48.00'};
+    assert.equal((await post(service,'propietario')).status,403);
+    assert.equal((await post({...service,estimatedMinutes:0})).status,400);
+    assert.equal((await post({...service,priceCRC:'25,000'})).status,400);
+    assert.equal((await post({...service,priceUSD:'48.001'})).status,400);
+    const response=await post(service);
+    assert.equal(response.status,201);
+    assert.deepEqual(prices.map(item=>[item.currency,item.price]),[['CRC','25000.00'],['USD','48.00']]);
+    const listed=await fetch(base+'/api/services',{headers:{'x-role':'propietario'}});
+    assert.equal((await listed.json()).services[0].priceCRC,'25000.00');
+  }finally{server.close();}
+});
