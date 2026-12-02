@@ -1,5 +1,7 @@
 # MyCar — prompt maestro y plan de control
 
+> **Documento histórico.** El plan ejecutable vigente desde el 2 de diciembre de 2026 es [`PROMPT_MAESTRO_EJECUCION_2026-12-02.md`](PROMPT_MAESTRO_EJECUCION_2026-12-02.md). Este archivo conserva decisiones y enlaces anteriores, incluidos pendientes que ya se resolvieron (video del jefe de curso y referencia visual).
+
 Actualizado: 30 de noviembre de 2026. Estado basado en inspección del checkout local, guías FWD, `docs/FASE_0_AUDITORIA_2026-11-30.md`, código, compilación y pruebas. Los documentos de estado antiguos pueden describir variantes de interfaz ya sustituidas.
 
 ## Prompt maestro para continuar el proyecto
