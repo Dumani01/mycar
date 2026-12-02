@@ -1,6 +1,6 @@
 # MyCar — decisiones funcionales
 
-Actualizado: 30 de noviembre de 2026. Una decisión solo se marca confirmada si procede de una indicación explícita de Bernny o de una regla oficial del curso.
+Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si procede de una indicación explícita de Bernny o de una regla oficial del curso.
 
 | Tema | Decisión o estado | Procedencia | Consecuencia técnica |
 | --- | --- | --- | --- |
@@ -17,6 +17,10 @@ Actualizado: 30 de noviembre de 2026. Una decisión solo se marca confirmada si 
 | Notificaciones | Internas en primera versión | Contexto maestro | n8n debe registrar intentos y evitar duplicados; otros canales opcionales |
 | Privacidad y retención | Por cerrar | Enunciado FWD exige consentimiento, rectificación y supresión | Separar solicitudes de baja del borrado; definir excepciones antes de procesar |
 | OBD-II | Extensión experimental, solo lectura | Contexto y conversación | Una simulación se etiqueta; lecturas reales requieren adaptador compatible |
+| Referencia visual | La página actual; los mockups originales no se usarán | Bernny, 2/12/2026 | No bloquear la interfaz por archivos históricos |
+| Cobertura preventiva por modelo | Empezar por modelos populares es una propuesta del video, sin lista aprobada | `VIDEO_JEFE_CURSO_2026-12-02.md` | Mostrar cobertura explícita y permitir datos manuales |
+| Repuestos recomendados | Idea del video, sin proveedores ni compatibilidad aprobados | `VIDEO_JEFE_CURSO_2026-12-02.md` | Registrar fuentes; revisión humana antes de recomendar una compra |
+| Reconocimiento de piezas por foto | Exploración futura por costo y dificultad | `VIDEO_JEFE_CURSO_2026-12-02.md` | No tratarlo como requisito P1 |
 
 ## Reglas de trabajo para el siguiente incremento
 

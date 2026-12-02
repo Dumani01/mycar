@@ -10,8 +10,8 @@ MyCar centraliza la gestión de un único taller y la relación con los propieta
 - S2: `PROMPT_CONTINUIDAD_MYCAR (1).md`, facilitado por el usuario.
 - S3: solicitud actual de comenzar la página desde los mockups y preparar el ZIP.
 - Guías oficiales FWD: enunciado y plan de producción leídos directamente el 30/11. El contraste se documenta en `FASE_0_AUDITORIA_2026-11-30.md`; la numeración RF/RNF de esta matriz es propia de MyCar.
-- Mockups PNG y componentes TSX: descritos en S1, no disponibles en los archivos revisados. La dirección visual puede reconstruirse a partir de la descripción, pero no compararse todavía con los originales.
-- Video de la conversación con el jefe de curso: el archivo correcto sigue pendiente. El video del 29/11 disponible no es esa conversación, según aclaración de Bernny.
+- Referencia visual vigente: la página actual. Bernny descartó los mockups originales como referencia el 2/12/2026.
+- Video de la conversación con el jefe de curso: `IMG_3312.mov`, recibido y revisado el 2/12/2026. Hallazgos y límites de la transcripción en `VIDEO_JEFE_CURSO_2026-12-02.md`.
 
 Estado de implementación: consultar el plan y la auditoría fechados el 30/11. La interfaz local, la migración SQL y los primeros endpoints de identidad y vehículos no acreditan todavía el recorrido completo de producción. Ningún criterio debe marcarse cumplido sin evidencia del sistema o del entregable correspondiente.
 
