@@ -11,8 +11,9 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 | Aprobación | Solo el propietario aprueba o rechaza su presupuesto | Contexto y flujo local | Validación de titularidad en backend |
 | Asignación | Se realiza tras aprobar el presupuesto | Contexto y flujo local | Transición atómica con autorización de administrador |
 | Ejecución | Mecánico asignado registra checklist y observaciones; administrador autoriza cierre | Contexto y flujo local; validar con docente | Permisos en backend y registro de eventos |
-| Reprogramación y cancelación | Por cerrar | Prototipo solo permite cancelación administrativa inicial | Reservar historial/versiones de cita; no fijar reglas finales todavía |
-| Presupuesto rechazado y cambios posteriores | Por cerrar | Sin decisión explícita | Versionar presupuestos y no modificar una versión aprobada |
+| Reprogramación y cancelación antes de confirmar cita | El propietario solicita; el administrador confirma la cancelación o nueva fecha | Bernny, 2/12/2026 | Registrar solicitud, decisión y responsable; no cambiar automáticamente la cita confirmada por el taller |
+| Presupuesto rechazado | El propietario puede proponer cambios; el administrador puede emitir una propuesta nueva con gastos y precios desglosados | Bernny, 2/12/2026 | Conservar versiones y comentarios; la versión rechazada no habilita orden y la nueva requiere decisión del propietario |
+| Cambios después de aprobar presupuesto | Por cerrar | Sin decisión explícita | No modificar una versión aprobada hasta fijar regla |
 | Disponibilidad y duración | Por cerrar | Catálogo local contiene duraciones ilustrativas | No prometer calendario libre de conflictos hasta definir capacidad |
 | Notificaciones | Internas en primera versión | Contexto maestro | n8n debe registrar intentos y evitar duplicados; otros canales opcionales |
 | Privacidad y retención | Por cerrar | Enunciado FWD exige consentimiento, rectificación y supresión | Separar solicitudes de baja del borrado; definir excepciones antes de procesar |

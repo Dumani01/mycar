@@ -1,4 +1,5 @@
 /* Tema facilitado por el usuario. Variables compartidas por toda la interfaz. */
+.light input, .light select, .light textarea { color-scheme: light; }
 :root {
   --card: #101013;
   --ring: #e3af35;
