@@ -25,7 +25,6 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
   const input=useRef<HTMLTextAreaElement>(null);
   const thread=useRef<HTMLDivElement>(null);
   const pending=useRef<AbortController|null>(null);
-  const statusChecked=useRef(false);
   useEffect(()=>{const css=getComputedStyle(document.documentElement);setBeamPalette(['--ring','--chart-3','--ring','--chart-2','--ring'].map(name=>css.getPropertyValue(name).trim()||'#e3af35'));},[]);
   useEffect(()=>{if(!replyVisible)return;const timer=setTimeout(()=>setReplyVisible(false),1500);return()=>clearTimeout(timer);},[replyVisible]);
   const close=()=>{recognition.current?.stop();onClose();document.getElementById(triggerId)?.focus();};
@@ -44,9 +43,13 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
   useEffect(()=>{if(open&&thread.current)thread.current.scrollTop=thread.current.scrollHeight;},[messages,busy,open]);
   useEffect(()=>()=>{pending.current?.abort();recognition.current?.stop();},[]);
   useEffect(()=>{
-    if(!open||statusChecked.current)return;
-    statusChecked.current=true;
-    fetch('/api/chat/status',{signal:AbortSignal.timeout(4000)}).then(async response=>{if(!response.ok)throw new Error('unavailable');const data=await response.json();setStatus(data.configured?'gemini':'demo');}).catch(()=>setStatus('demo'));
+    if(!open)return;
+    const controller=new AbortController();
+    let active=true;
+    const timeout=setTimeout(()=>controller.abort(),4000);
+    setStatus('loading');
+    fetch('/api/chat/status',{signal:controller.signal}).then(async response=>{if(!response.ok)throw new Error('unavailable');const data=await response.json();if(active)setStatus(data.configured?'gemini':'demo');}).catch(()=>{if(active)setStatus('demo');}).finally(()=>clearTimeout(timeout));
+    return()=>{active=false;controller.abort();clearTimeout(timeout);};
   },[open]);
   async function send(text=draft){
     const value=text.trim();if(!value||busy||value.length>2000)return;
