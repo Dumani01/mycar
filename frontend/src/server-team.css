@@ -1,0 +1,3 @@
+.server-team{display:flex;flex-direction:column;gap:18px}
+.server-team h3{display:flex;align-items:center;gap:8px}
+.server-team-list{margin:14px 0 0;padding-left:20px;line-height:2}

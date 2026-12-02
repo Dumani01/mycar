@@ -82,5 +82,21 @@ export function installAuthRoutes(app,{db,secret,tokenExpiry='8h'}={}){
   }
   const requireRole=(...roles)=>(req,res,next)=>roles.some(role=>req.user?.roles.includes(role))?next():res.status(403).json({error:'No tienes permiso para esta acción.'});
   app.get('/api/auth/me',authenticate,(req,res)=>res.json({user:req.user}));
+  app.post('/api/staff/mechanics',authenticate,requireRole('administrador'),async(req,res,next)=>{
+    const {email,password,fullName}=req.body||{};
+    if(typeof email!=='string'||!emailPattern.test(email)||email.length>254||typeof password!=='string'||password.length<12||Buffer.byteLength(password,'utf8')>72||typeof fullName!=='string'||!fullName.trim()||fullName.trim().length>160)return res.status(400).json({error:'Indica nombre, correo válido y contraseña de 12 a 72 bytes.'});
+    const normalized=email.trim().toLowerCase();
+    const hash=await bcrypt.hash(password,12);
+    const connection=await db.getConnection();let begun=false;
+    try{
+      await connection.beginTransaction();begun=true;
+      const id=randomUUID();
+      await connection.execute('INSERT INTO users (id,email,password_hash,full_name) VALUES (?,?,?,?)',[id,normalized,hash,fullName.trim()]);
+      await connection.execute('INSERT INTO user_roles (user_id,role_code) VALUES (?,?)',[id,'mecanico']);
+      await connection.commit();begun=false;
+      res.status(201).json({mechanic:{id,email:normalized,fullName:fullName.trim(),roles:['mecanico']}});
+    }catch(error){if(begun)await connection.rollback();if(error.code==='ER_DUP_ENTRY')return res.status(409).json({error:'No se pudo crear esa cuenta.'});next(error);}
+    finally{connection.release();}
+  });
   return {authenticate,requireRole};
 }

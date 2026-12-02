@@ -13,7 +13,7 @@ function fakeDatabase(){
         if([...users.values()].some(user=>user.email===params[1]))throw Object.assign(new Error('duplicate'),{code:'ER_DUP_ENTRY'});
         users.set(params[0],{id:params[0],email:params[1],password_hash:params[2],full_name:params[3],is_active:1});return [[],[]];
       }
-      if(sql.startsWith('INSERT INTO user_roles')){roles.set(params[0],['propietario']);return [[],[]];}
+      if(sql.startsWith('INSERT INTO user_roles')){roles.set(params[0],[params[1]]);return [[],[]];}
       throw new Error(`Unexpected transaction SQL: ${sql}`);
     },
   };
@@ -31,8 +31,36 @@ function fakeDatabase(){
       throw new Error(`Unexpected SQL: ${sql}`);
     },
     deactivate(id){users.get(id).is_active=0;},
+    grantRole(id,role){roles.set(id,[role]);},
   };
 }
+
+test('solo un administrador crea mecánicos y la respuesta no revela la contraseña',async()=>{
+  const db=fakeDatabase();
+  const server=createApp({db,jwtSecret:'mycar-test-secret-with-at-least-32-chars'}).listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const post=(path,body,token)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body)});
+  try{
+    const created=await post('/api/auth/register',{email:'admin@example.test',password:'long-password-123',fullName:'Admin'});
+    const user=(await created.json()).user;
+    const login=await post('/api/auth/login',{email:'admin@example.test',password:'long-password-123'});
+    const token=(await login.json()).token;
+    const mechanic={email:'mechanic@example.test',password:'another-long-password',fullName:'Mecánico Uno'};
+    assert.equal((await post('/api/staff/mechanics',mechanic,token)).status,403);
+    db.grantRole(user.id,'administrador');
+    assert.equal((await post('/api/staff/mechanics',{...mechanic,password:'short'},token)).status,400);
+    const response=await post('/api/staff/mechanics',mechanic,token);
+    assert.equal(response.status,201);
+    const body=await response.json();
+    assert.deepEqual(body.mechanic.roles,['mecanico']);
+    assert.equal(JSON.stringify(body).includes(mechanic.password),false);
+    assert.equal((await post('/api/staff/mechanics',mechanic,token)).status,409);
+    const staffLogin=await post('/api/auth/login',{email:mechanic.email,password:mechanic.password});
+    assert.equal(staffLogin.status,200);
+    assert.deepEqual((await staffLogin.json()).user.roles,['mecanico']);
+  }finally{server.close();}
+});
 
 test('registro, sesión y rechazo de token alterado o usuario desactivado',async()=>{
   const db=fakeDatabase();
