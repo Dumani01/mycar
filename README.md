@@ -2,11 +2,11 @@
 
 MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
 
-## Estado verificado el 30 de noviembre de 2026
+## Estado verificado el 2 de diciembre de 2026
 
 La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
-La API inicial de identidad usa bcrypt y JWT y requiere MySQL y un secreto configurados localmente. Permite consultar y registrar vehículos de la cuenta autenticada. Todavía no está conectada a la interfaz; faltan políticas y consentimientos, recuperación de cuenta, autorización del resto del flujo y la API completa del taller. Tampoco hay consulta VIN conectada, ocho agentes implementados en backend, tres workflows n8n ni lectura OBD-II real. No ingreses datos personales sensibles en la interfaz local.
+La API de identidad usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`, y requiere MySQL y un secreto configurados localmente. Registro, login, consulta de sesión y logout están conectados a la página. En una sesión de propietario, «Mis vehículos» consulta y registra vehículos en la API; el VIN puede consultar NHTSA vPIC y ofrecer sugerencias editables con fuente. Los demás paneles siguen mostrando datos locales, señalados en la página. Faltan políticas y consentimientos, recuperación de cuenta, empleados, autorización del resto del flujo, ocho agentes de backend, tres workflows n8n y lectura OBD-II real. No ingreses datos personales sensibles en los paneles locales.
 
 La migración SQL inicial, el DER y el diccionario ya se probaron en una base MySQL temporal. La interfaz aún no consulta esa base. El código local está publicado en la rama `develop` del repositorio remoto; `main` conserva el README inicial.
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-El 30/11/2026 pasaron 19 pruebas y la compilación. Se revisaron los anchos 390 y 1440 px sin desbordamiento horizontal. Las pruebas del flujo actual comprueban reglas en memoria. Registro, acceso y separación de vehículos de dos propietarios se verificaron también en MySQL 8 temporal; ese recorrido aún no está conectado a la interfaz.
+El 02/12/2026 pasaron 25 pruebas y la compilación. Se revisó el chat abierto en Chrome a ancho móvil y se corrigió el encabezado tapado por la barra superior. Las pruebas del flujo de citas y presupuestos todavía comprueban reglas en memoria. Identidad, titularidad de vehículos y VIN tienen pruebas de API con base y proveedor simulados; MySQL 8 temporal se probó antes, pero esta sesión no dispone de una base configurada para verificar el recorrido completo en vivo.
 
 ## Fuentes y plan
 

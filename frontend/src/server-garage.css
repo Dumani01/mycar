@@ -1,0 +1,11 @@
+.server-garage{display:flex;flex-direction:column;gap:18px}
+.server-garage .section-title{margin-bottom:0}
+.server-garage-form{max-width:700px}
+.server-garage-form>p,.server-garage-note{color:var(--muted-foreground);font-size:.875rem;line-height:1.5}
+.server-garage-form>.secondary,.server-garage-form>.primary{align-self:flex-start}
+.server-garage-source{display:flex;align-items:center;gap:4px;color:var(--muted-foreground)}
+.server-garage-source a{display:inline-flex;align-items:center;gap:3px;color:var(--ring)}
+.server-garage-empty{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.server-garage-empty>svg{color:var(--ring)}
+.server-garage-empty h3,.server-garage-empty p{margin:0}
+.server-garage-empty p{color:var(--muted-foreground)}

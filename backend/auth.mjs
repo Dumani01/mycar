@@ -14,6 +14,9 @@ function publicUser(row){return {id:row.id,email:row.email,fullName:row.full_nam
 export function installAuthRoutes(app,{db,secret,tokenExpiry='8h'}={}){
   const available=Boolean(db&&secret&&secret.length>=32);
   const unavailable=(res)=>res.status(503).json({error:'La autenticación aún no está configurada en el servidor.'});
+  const cookieName='mycar_session';
+  const cookieOptions='Path=/api; HttpOnly; SameSite=Strict';
+  const secureCookie=process.env.NODE_ENV==='production'?'; Secure':'';
   app.get('/api/auth/status',(_req,res)=>res.json({configured:available}));
 
   app.post('/api/auth/register',async(req,res)=>{
@@ -47,15 +50,26 @@ export function installAuthRoutes(app,{db,secret,tokenExpiry='8h'}={}){
     const roles=(row.role_codes||'').split(',').filter(Boolean);
     const user=publicUser({...row,roles});
     const token=jwt.sign({sub:row.id},secret,{expiresIn:tokenExpiry,issuer:'mycar',audience:'mycar-web'});
+    res.set('Set-Cookie',`${cookieName}=${token}; Max-Age=28800; ${cookieOptions}${secureCookie}`);
     return res.json({token,user});
+  });
+
+  app.post('/api/auth/logout',(_req,res)=>{
+    res.set('Set-Cookie',`${cookieName}=; Max-Age=0; ${cookieOptions}${secureCookie}`);
+    res.status(204).end();
   });
 
   async function authenticate(req,res,next){
     if(!available)return unavailable(res);
-    const match=/^Bearer (\S+)$/.exec(req.get('authorization')||'');
-    if(!match)return res.status(401).json({error:'Inicia sesión para continuar.'});
+    const bearer=/^Bearer (\S+)$/.exec(req.get('authorization')||'');
+    const cookie=(req.get('cookie')||'').split(';').map(part=>part.trim()).find(part=>part.startsWith(`${cookieName}=`));
+    const token=bearer?.[1]||cookie?.slice(cookieName.length+1);
+    if(!token)return res.status(401).json({error:'Inicia sesión para continuar.'});
+    if(!bearer&&cookie&&!['GET','HEAD','OPTIONS'].includes(req.method)){
+      if(req.get('x-mycar-request')!=='same-origin')return res.status(403).json({error:'Solicitud no permitida.'});
+    }
     let payload;
-    try{payload=jwt.verify(match[1],secret,{issuer:'mycar',audience:'mycar-web',algorithms:['HS256']});}
+    try{payload=jwt.verify(token,secret,{issuer:'mycar',audience:'mycar-web',algorithms:['HS256']});}
     catch{return res.status(401).json({error:'Sesión inválida o vencida.'});}
     try{
       const [rows]=await db.execute('SELECT id,email,full_name,is_active FROM users WHERE id=?',[payload.sub]);

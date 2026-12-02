@@ -263,7 +263,7 @@ td, .history-row, .log-row, .detail-section, .budget-line, footer { border-color
 input, textarea { caret-color: var(--ring); }
 html { scrollbar-color: var(--accent) var(--background); }
 table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
-@media(max-width:760px) { .ai-dock { inset-inline-end: 16px; bottom: max(16px, env(safe-area-inset-bottom)); } .ai-dock-button { min-height: 46px; padding: 11px 16px; } }
+@media(max-width:760px) { .ai-dock { position: relative; inset: auto; width: max-content; margin: -74px 16px max(16px, env(safe-area-inset-bottom)) auto; } .ai-dock-button { min-height: 46px; padding: 11px 16px; } }
 
 .vehicle-photo { margin: 0; width: 100%; min-width: 0; }
 .vehicle-photo img { display: block; width: 100%; height: auto; aspect-ratio: 960/530; object-fit: contain; background: var(--background); border-radius: var(--radius); }
@@ -315,6 +315,9 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 @media(max-width:760px) { .mesh-background { opacity: .52; } }
 
 .car-chat { position: fixed; inset-inline-end: 25px; bottom: max(100px, calc(env(safe-area-inset-bottom) + 82px)); width: 390px; max-width: calc(100vw - 30px); height: min(610px, calc(100dvh - 120px)); min-height: 270px; display: flex; flex-direction: column; background: var(--card); color: var(--foreground); border: 1px solid color-mix(in srgb, var(--ring) 30%, var(--border)); border-radius: 14px; box-shadow: 0 12px 50px color-mix(in srgb, var(--shadow-color) 55%, transparent); z-index: 26; overflow: hidden; }
+.car-chat-backdrop { position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / .38); }
+.car-chat-backdrop { z-index: 40; }
+.car-chat { z-index: 41; }
 .car-chat-header { display: flex; align-items: center; gap: 12px; padding: 17px; border-bottom: 1px solid var(--border); background: var(--muted); flex-shrink: 0; }
 .chat-brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--ring); background: color-mix(in srgb, var(--ring) 8%, var(--background)); }
 .car-chat-header>div { flex: 1; }
@@ -386,7 +389,7 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .car-chat { width: 590px; }
 .chat-gradient-footer { padding-top: 12px; }
 .chat-gradient-footer > .chat-handoff { box-shadow: 0 14px 20px -6px rgb(0 0 0 / .45); }
-@media(max-width:760px) { .car-chat { inset-inline-end: 12px; max-width: calc(100% - 24px); width: 590px; bottom: max(92px, calc(env(safe-area-inset-bottom) + 78px)); height: min(600px, calc(100dvh - 110px)); } }
+@media(max-width:760px) { .car-chat { inset-inline-end: 12px; max-width: calc(100% - 24px); width: 590px; bottom: max(12px, env(safe-area-inset-bottom)); height: min(600px, calc(100dvh - 24px - env(safe-area-inset-bottom))); } .chat-handoff .chat-composer textarea { font-size: 16px; } }
 @media(max-height:600px) { .car-chat { height: calc(100dvh - 104px); bottom: 90px; } .chat-prompts { display: none; } .chat-demo-note { font-size: .6875rem; padding-bottom: 4px; } .car-chat-header { padding: 11px 15px; } }
 .ai-dock-button,.light .ai-dock-button{background:#09090b;color:#fafafa}.ai-dock-button:hover,.light .ai-dock-button:hover{background:#17171b}.light .liquid-collar{background:color-mix(in srgb,var(--ring) 24%,#09090b)}
 .auth-role-switch{margin:20px 0 16px;padding:14px;border:1px solid var(--border);border-radius:var(--radius)}.auth-role-switch small{display:block;margin-top:8px;color:var(--muted-foreground);font-size:.75rem;line-height:1.4}

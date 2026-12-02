@@ -25,9 +25,12 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
   const input=useRef<HTMLTextAreaElement>(null);
   const thread=useRef<HTMLDivElement>(null);
   const pending=useRef<AbortController|null>(null);
+  const dialog=useRef<HTMLElement>(null);
+  const previousFocus=useRef<HTMLElement|null>(null);
+  const [statusCheck,setStatusCheck]=useState(0);
   useEffect(()=>{const css=getComputedStyle(document.documentElement);setBeamPalette(['--ring','--chart-3','--ring','--chart-2','--ring'].map(name=>css.getPropertyValue(name).trim()||'#e3af35'));},[]);
   useEffect(()=>{if(!replyVisible)return;const timer=setTimeout(()=>setReplyVisible(false),1500);return()=>clearTimeout(timer);},[replyVisible]);
-  const close=()=>{recognition.current?.stop();onClose();document.getElementById(triggerId)?.focus();};
+  const close=()=>{recognition.current?.stop();onClose();requestAnimationFrame(()=>{const previous=previousFocus.current;const navigation=document.querySelector<HTMLElement>(window.matchMedia('(max-width: 760px)').matches?'.navbar2-mobile-toggle':'[data-mega-trigger="asistencia"]');const fallback=document.getElementById(triggerId)||navigation;const target=previous?.isConnected&&previous!==document.body?previous:fallback;target?.focus({preventScroll:true});});};
   function dictate(){
     if(dictating){recognition.current?.stop();return;}
     const Recognition=(window as SpeechWindow).SpeechRecognition||(window as SpeechWindow).webkitSpeechRecognition;
@@ -39,7 +42,23 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
     session.onerror=event=>{setDictating(false);setError(event.error==='not-allowed'?'Activa el permiso del micrófono para dictar, o escribe tu consulta.':'No pude escuchar la consulta. Puedes intentarlo otra vez o escribirla.');};
     try{setError('');session.start();setDictating(true);}catch{setError('El dictado no está disponible. Puedes escribir tu consulta.');}
   }
-  useEffect(()=>{if(open)input.current?.focus();},[open]);
+  useEffect(()=>{
+    if(!open)return;
+    previousFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    const shell=document.querySelector<HTMLElement>('.main-shell');
+    const dock=document.querySelector<HTMLElement>('.ai-dock');
+    if(shell)shell.inert=true;
+    if(dock)dock.inert=true;
+    input.current?.focus();
+    return()=>{if(shell)shell.inert=false;if(dock)dock.inert=false;};
+  },[open]);
+  useEffect(()=>{
+    if(!open)return;
+    const recheck=()=>setStatusCheck(value=>value+1);
+    window.addEventListener('online',recheck);
+    window.addEventListener('focus',recheck);
+    return()=>{window.removeEventListener('online',recheck);window.removeEventListener('focus',recheck);};
+  },[open]);
   useEffect(()=>{if(open&&thread.current)thread.current.scrollTop=thread.current.scrollHeight;},[messages,busy,open]);
   useEffect(()=>()=>{pending.current?.abort();recognition.current?.stop();},[]);
   useEffect(()=>{
@@ -50,7 +69,7 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
     setStatus('loading');
     fetch('/api/chat/status',{signal:controller.signal}).then(async response=>{if(!response.ok)throw new Error('unavailable');const data=await response.json();if(active)setStatus(data.configured?'gemini':'demo');}).catch(()=>{if(active)setStatus('demo');}).finally(()=>clearTimeout(timeout));
     return()=>{active=false;controller.abort();clearTimeout(timeout);};
-  },[open]);
+  },[open,statusCheck]);
   async function send(text=draft){
     const value=text.trim();if(!value||busy||value.length>2000)return;
     recognition.current?.stop();
@@ -77,7 +96,7 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
     finally{setBusy(false);pending.current=null;}
   }
   if(!open)return null;
-  return <section className="car-chat" id="mycar-chat" role="dialog" aria-labelledby={titleId} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();close();}}}>
+  return <><div className="car-chat-backdrop" aria-hidden="true" onClick={close}/><section ref={dialog} className="car-chat" id="mycar-chat" role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();close();}else if(event.key==='Tab'){const focusable=Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')??[]);if(!focusable.length)return;const first=focusable[0];const last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}}}>
     <header className="car-chat-header"><span className="chat-brand-icon"><Sparkles size={21}/></span><div><h2 id={titleId}>MyCar AI</h2><p>Tu asistente de carros</p></div><button className="icon-button" aria-label="Cerrar chat" onClick={close}><X size={20}/></button></header>
     <div className="chat-scope"><CarFront size={15}/><span>Solo consultas automotrices</span><span className="chat-mode">{status==='loading'?'Conectando…':status==='gemini'?'Gemini':'Sin conexión'}</span></div>
     {status!=='gemini'&&<p className="chat-demo-note">La IA generativa aún no está conectada.</p>}
@@ -88,5 +107,5 @@ export function CarChat({open,onClose,triggerId}:{open:boolean;onClose:()=>void;
     <HandoffBeam className="chat-handoff" phase={busy?'thinking':replyVisible?'speaking':dictating||draft.trim()?'listening':'idle'} level={busy ? 0 : replyVisible ? .45 : draft.trim() ? .22 : 0} radius={32} reach={22} intensity={.8} palette={beamPalette} tone="dark" phaseLabels={{idle:'Listo para tu consulta',listening:'Escribiendo consulta',thinking:'Preparando respuesta',speaking:'Respuesta disponible'}}><form className="chat-composer" onSubmit={event=>{event.preventDefault();void send();}}><label className="sr-only" htmlFor={`${titleId}-message`}>Consulta sobre tu carro</label><textarea ref={input} id={`${titleId}-message`} value={draft} onChange={event=>setDraft(event.target.value)} maxLength={2000} placeholder="Pregunta sobre tu carro…" rows={1} onKeyDown={event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.nativeEvent.isComposing){event.preventDefault();void send();}}}/><button className="chat-mic" type="button" onClick={dictate} disabled={!speechSupported||busy} aria-label={dictating?'Detener dictado':'Dictar consulta'} aria-pressed={dictating} title={speechSupported?'Dictar consulta':'Dictado no disponible en este navegador'}><Mic size={18}/></button><SendButton busy={busy} disabled={!draft.trim()||busy||status==='loading'}/></form></HandoffBeam>
     <div className="chat-bottom"><span>Orientación general · sin diagnóstico a distancia</span><button className="text-button" disabled={busy||messages.length===1} onClick={()=>{setMessages([welcome]);setDraft('');setError('');input.current?.focus();}}><RotateCcw size={12}/>Nueva consulta</button></div>
     </footer>
-  </section>;
+  </section></>;
 }

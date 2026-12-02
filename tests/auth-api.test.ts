@@ -86,3 +86,28 @@ test('cada propietario consulta sus vehículos y la API rechaza identidades y da
     assert.equal((await response.json()).vehicles.length,1);
   }finally{server.close();}
 });
+
+test('sesión por cookie HttpOnly, protección de escritura y cierre de sesión',async()=>{
+  const db=fakeDatabase();
+  const server=createApp({db,jwtSecret:'mycar-test-secret-with-at-least-32-chars'}).listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  try{
+    await fetch(base+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'long-password-123',fullName:'Cookie'})});
+    const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'long-password-123'})});
+    assert.equal(login.status,200);
+    const setCookie=login.headers.get('set-cookie')||'';
+    assert.match(setCookie,/mycar_session=/);
+    assert.match(setCookie,/HttpOnly/);
+    assert.match(setCookie,/SameSite=Strict/);
+    const cookie=setCookie.split(';')[0];
+    assert.equal((await fetch(base+'/api/auth/me',{headers:{cookie}})).status,200);
+    const payload={make:'Toyota',model:'Corolla',modelYear:2022,plate:'ABC-123'};
+    const write=(headers)=>fetch(base+'/api/vehicles',{method:'POST',headers:{cookie,'content-type':'application/json',...headers},body:JSON.stringify(payload)});
+    assert.equal((await write({})).status,403);
+    assert.equal((await write({'x-mycar-request':'same-origin'})).status,201);
+    const logout=await fetch(base+'/api/auth/logout',{method:'POST',headers:{cookie}});
+    assert.equal(logout.status,204);
+    assert.match(logout.headers.get('set-cookie')||'',/Max-Age=0/);
+  }finally{server.close();}
+});
