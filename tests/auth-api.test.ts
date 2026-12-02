@@ -25,7 +25,7 @@ function fakeDatabase(){
       if(sql.startsWith('SELECT role_code'))return [(roles.get(params[0])||[]).map(role_code=>({role_code})),[]];
       if(sql.startsWith('INSERT INTO vehicles')){
         if(vehicles.some(vehicle=>vehicle.ownerId===params[1]&&vehicle.plate===params[5]))throw Object.assign(new Error('duplicate'),{code:'ER_DUP_ENTRY'});
-        vehicles.push({id:params[0],ownerId:params[1],make:params[2],model:params[3],modelYear:params[4],plate:params[5],vin:params[6]});return [[],[]];
+        vehicles.push({id:params[0],ownerId:params[1],make:params[2],model:params[3],modelYear:params[4],plate:params[5],vin:params[6],market:params[7],trimName:params[8]});return [[],[]];
       }
       if(sql.startsWith('SELECT id,make,model'))return [vehicles.filter(vehicle=>vehicle.ownerId===params[0]).map(({ownerId,...vehicle})=>vehicle),[]];
       throw new Error(`Unexpected SQL: ${sql}`);
@@ -73,17 +73,22 @@ test('cada propietario consulta sus vehículos y la API rechaza identidades y da
       const response=await post('/api/auth/login',{email:`${name}@example.test`,password:'long-password-123'});
       tokens.push((await response.json()).token);
     }
-    const vehicle={make:'Toyota',model:'Corolla',modelYear:2022,plate:'ABC-123',ownerId:'someone-else'};
+    const vehicle={make:'Toyota',model:'Corolla',modelYear:2022,plate:'ABC-123',market:'Costa Rica',trimName:'Versión declarada',ownerId:'someone-else'};
     assert.equal((await post('/api/vehicles',vehicle)).status,401);
     assert.equal((await post('/api/vehicles',{...vehicle,modelYear:'2022'},tokens[0])).status,400);
     let response=await post('/api/vehicles',vehicle,tokens[0]);
     assert.equal(response.status,201);
-    assert.equal((await response.json()).vehicle.plate,'ABC-123');
+    const saved=(await response.json()).vehicle;
+    assert.equal(saved.plate,'ABC-123');
+    assert.equal(saved.market,'Costa Rica');
+    assert.equal(saved.trimName,'Versión declarada');
     assert.equal((await post('/api/vehicles',vehicle,tokens[0])).status,409);
     response=await fetch(base+'/api/vehicles',{headers:{authorization:`Bearer ${tokens[1]}`}});
     assert.deepEqual((await response.json()).vehicles,[]);
     response=await fetch(base+'/api/vehicles',{headers:{authorization:`Bearer ${tokens[0]}`}});
-    assert.equal((await response.json()).vehicles.length,1);
+    const ownVehicles=(await response.json()).vehicles;
+    assert.equal(ownVehicles.length,1);
+    assert.equal(ownVehicles[0].market,'Costa Rica');
   }finally{server.close();}
 });
 
