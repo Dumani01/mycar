@@ -19,4 +19,6 @@ La migración `003` distingue servicios, repuestos y mano de obra en catálogo y
 
 La migración `004` conserva mercado y versión declarados por el propietario para elegir manuales de mantenimiento. La placa se usa para encontrar un vehículo dentro de su propia cuenta; no se ha conectado una consulta externa por placa ni se infieren datos registrales.
 
+Después de aplicar las migraciones, configurar `backend/.env` con la conexión MySQL y `JWT_SECRET`. Para crear la primera cuenta administrativa, establecer temporalmente `MYCAR_ADMIN_EMAIL`, `MYCAR_ADMIN_NAME` y `MYCAR_ADMIN_PASSWORD` en el entorno local y ejecutar `npm run bootstrap:admin`. El comando crea una cuenta nueva; si el correo ya existe, se detiene sin elevar sus permisos. Retirar esas variables después del alta. No incluir contraseñas en el repositorio ni en la línea de comandos.
+
 El backend de órdenes usa las tablas iniciales `work_orders`, `work_order_checks` y `maintenance_records`: el administrador asigna un presupuesto aprobado a un mecánico activo, el mecánico documenta checklist y observaciones, y el administrador cierra la orden lista. Repetir la petición de cierre devuelve el estado cerrado sin duplicar el registro de mantenimiento. El recorrido está cubierto por una prueba con base simulada; falta la prueba end-to-end con MySQL real y cuentas de taller.

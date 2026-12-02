@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build frontend --outDir ../dist --emptyOutDir",
     "preview": "vite preview frontend --outDir ../dist --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "api": "node --env-file-if-exists=backend/.env backend/server.mjs"
+    "api": "node --env-file-if-exists=backend/.env backend/server.mjs",
+    "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
