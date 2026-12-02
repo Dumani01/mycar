@@ -14,3 +14,5 @@
 .server-estimate-item input{max-width:80px}
 .server-estimate-line,.server-estimate-totals{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.85rem}
 .server-estimate-totals{flex-wrap:wrap;color:var(--ring)}
+.server-assignment{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:14px}
+.server-assignment label{min-width:220px}

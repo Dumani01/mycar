@@ -1,0 +1,12 @@
+.server-work-orders{display:flex;flex-direction:column;gap:18px}
+.server-work-order{display:flex;flex-direction:column;gap:14px}
+.server-work-order h3{margin:5px 0 0}
+.server-work-order>p{color:var(--muted-foreground)}
+.server-work-order>.primary{align-self:flex-start}
+.server-work-checks{display:flex;flex-direction:column;gap:10px}
+.server-work-checks h4{display:flex;align-items:center;gap:8px;margin:0}
+.server-work-checks label{display:flex;align-items:center;gap:10px;font-size:.875rem}
+.server-work-checks input{accent-color:var(--ring)}
+.server-work-notes{display:flex;flex-direction:column;gap:7px}
+.server-work-notes textarea{min-height:90px}
+.server-work-actions{display:flex;flex-wrap:wrap;gap:10px}
