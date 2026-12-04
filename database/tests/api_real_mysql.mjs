@@ -66,7 +66,15 @@ try{
   assert.ok((await call('/api/work-orders',{cookie:ana})).data.orders.some(item=>item.id===order.id&&item.status==='closed'));
   const [records]=await db.execute('SELECT COUNT(*) AS count FROM maintenance_records WHERE work_order_id=?',[order.id]);
   assert.equal(records[0].count,1);
-  console.log(JSON.stringify({run,database:'mycar',result:'PASS',orderId:order.id,maintenanceRecords:records[0].count,scope:'API + MySQL real; interfaz visual pendiente'},null,2));
+  const newPassword=randomBytes(24).toString('hex');
+  await call('/api/auth/password',{method:'POST',cookie:ana,expected:401,body:{currentPassword:'incorrect-password',newPassword}});
+  await call('/api/auth/password',{method:'POST',cookie:ana,expected:400,body:{currentPassword:password,newPassword:'short'}});
+  await call('/api/auth/password',{method:'POST',cookie:ana,expected:204,body:{currentPassword:password,newPassword}});
+  await call('/api/auth/me',{cookie:ana,expected:401});
+  await call('/api/auth/login',{method:'POST',expected:401,body:{email:`${run}.ana@example.test`,password}});
+  const fresh=await call('/api/auth/login',{method:'POST',body:{email:`${run}.ana@example.test`,password:newPassword}});
+  await call('/api/auth/me',{cookie:fresh.cookie});
+  console.log(JSON.stringify({run,database:process.env.DB_NAME,result:'PASS',orderId:order.id,maintenanceRecords:records[0].count,passwordChangeAndSessionInvalidation:true,scope:'API + MySQL real; interfaz visual pendiente'},null,2));
 }finally{
   if(server)await new Promise(resolve=>server.close(resolve));
   await db.end();

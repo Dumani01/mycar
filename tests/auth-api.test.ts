@@ -9,6 +9,9 @@ function fakeDatabase(){
   const connection={
     beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},release:()=>{},
     execute:async(sql,params)=>{
+      if(sql.startsWith('SELECT password_hash,is_active'))return [[users.get(params[0])].filter(Boolean),[]];
+      if(sql.startsWith('UPDATE users SET password_hash')){users.get(params[1]).password_hash=params[0];return [[],[]];}
+      if(sql.startsWith('UPDATE password_reset_tokens'))return [[],[]];
       if(sql.startsWith('INSERT INTO users')){
         if([...users.values()].some(user=>user.email===params[1]))throw Object.assign(new Error('duplicate'),{code:'ER_DUP_ENTRY'});
         users.set(params[0],{id:params[0],email:params[1],password_hash:params[2],full_name:params[3],is_active:1});return [[],[]];

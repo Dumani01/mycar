@@ -34,6 +34,10 @@ export async function signOut():Promise<void>{
   await request('/api/auth/logout',{method:'POST'});
 }
 
+export async function changePassword(currentPassword:string,newPassword:string):Promise<void>{
+  await request('/api/auth/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({currentPassword,newPassword})});
+}
+
 export async function registerOwner(fullName:string,email:string,password:string):Promise<AccountUser>{
   return (await request<{user:AccountUser}>('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fullName,email,password})})).user;
 }
