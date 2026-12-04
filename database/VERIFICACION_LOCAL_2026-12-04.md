@@ -31,3 +31,11 @@ Ejecución qa1796413363600: PASS. Consulta real a Commons del Corolla: autor Eli
 ## Incremento de kilometraje
 
 Ejecución qa1796407716538: PASS. La API persistió 12000 km declarados, rechazó un valor negativo (400), un retroceso a 11999 (409) y lectura/escritura de otro propietario (404). El recorrido completo terminó en la orden 280f9d25-3208-4b44-8516-71a0244dea6f y un único registro de mantenimiento. El frontend incorpora formulario por vehículo; revisión visual pendiente. No se permite afirmar que una lectura declarada proviene de OBD.
+
+## Comprobación reproducible del esquema
+
+4/12/2026, 21:28 UTC: `npm run verify:schema` PASS contra MySQL real usando solo SELECT. Resultado: 24 tablas InnoDB, 35 relaciones dentro de la misma base, 22 CHECK activos, seis columnas de 002–004 con tipos/nulabilidad esperados, índice de reservas, tres roles y CRC/USD. El script compara el contrato SQL versionado y emite sus hashes SHA-256; no aplica migraciones ni acredita un ensayo de restauración. Procedimiento y pendientes en `MIGRACION_Y_RESTAURACION.md`.
+
+## Comprobación visual posterior
+
+Las revisiones visuales de fotos y kilometraje mencionadas arriba como pendientes se realizaron después en el garaje autenticado: ejecución visual1796417791340 PASS. Se cambiaron foto y 12000 a 13000 km desde los botones de la página y se verificó persistencia al recargar; 390/1440 px, claro/oscuro. Evidencia y límites en `docs/VERIFICACION_GARAJE_UI_2026-12-04.md`. El recorrido visual completo del taller sigue pendiente.

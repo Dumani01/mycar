@@ -10,10 +10,10 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | 1.1 Identidad | Parcial | Logo actual, tema claro/oscuro y notificaciones; revisión visual integral pendiente |
 | 1.2 Propietario | Parcial | Garaje API y registro por placa de la cuenta; consulta registral externa no integrada; prevención documentada pendiente |
 | Garaje UI | Verificado en alcance parcial | Sesión real, foto y km desde la página, recarga, 390/1440, claro/oscuro. Evidencia en VERIFICACION_GARAJE_UI_2026-12-04.md; no cierra todo 1.2/2.2/2.3 |
-| RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; revisión visual pendiente |
+| RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; edición y recarga del garaje verificadas en UI |
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
-| 2.1 Modelo | En curso | MySQL real: 24 tablas, 35 relaciones, migraciones 001-004; rollback formal pendiente |
+| 2.1 Modelo | En curso | MySQL real: 24 tablas, 35 relaciones, 22 CHECK y migraciones 001-004 verificados con verify:schema; procedimiento de restauración documentado, ensayo aislado pendiente |
 | 2.2 Identidad | En curso | Auth y empleados conectados; prueba API/MySQL PASS; recuperación y recorrido visual pendientes |
 | 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
 | 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |

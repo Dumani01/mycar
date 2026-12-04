@@ -1,24 +1,37 @@
 # Base de datos MyCar
 
-La migración `migrations/001_initial.sql` crea 24 tablas en MySQL 8.0 sobre una **base vacía ya seleccionada**. Define roles, CRC y USD; no crea cuentas ni vehículos reales. El presupuesto almacena una moneda y cada partida conserva el IVA inicial de 13 %. Los importes del catálogo se registran de forma independiente en cada moneda. No hay conversión automática.
+Estado verificado el 4/12/2026: MySQL local activo, 24 tablas InnoDB, 35 relaciones y migraciones 001–004 presentes. El recorrido API/MySQL real pasó con cuentas QA y aislamiento por propietario. Evidencia: [verificación local](VERIFICACION_LOCAL_2026-12-04.md).
 
-## Aplicar en MySQL
+## Instalación
 
-1. Crear una base `mycar` con `utf8mb4` y un usuario con los permisos necesarios mediante la administración local de MySQL o Workbench. No guardar contraseñas en el repositorio.
-2. Abrir el cliente MySQL con ese usuario y seleccionar la base.
-3. Ejecutar en orden `SOURCE C:/ruta/al/proyecto/database/migrations/001_initial.sql;`, `SOURCE C:/ruta/al/proyecto/database/migrations/002_appointment_holds.sql;`, `SOURCE C:/ruta/al/proyecto/database/migrations/003_estimate_details.sql;` y `SOURCE C:/ruta/al/proyecto/database/migrations/004_vehicle_variant.sql;`, cambiando la ruta por la real. En una base existente, aplicar una sola vez únicamente las migraciones pendientes.
-4. Confirmar con `SHOW TABLES;` y `SELECT code FROM currencies;`.
+1. Crear una base vacía `mycar` con `utf8mb4` desde la administración de MySQL o Workbench. Seleccionarla antes de ejecutar SQL.
+2. Ejecutar una sola vez, en orden, `migrations/001_initial.sql`, `002_appointment_holds.sql`, `003_estimate_details.sql` y `004_vehicle_variant.sql`. En instalaciones existentes, aplicar únicamente las pendientes; estos archivos no son idempotentes.
+3. Configurar un usuario de aplicación con SELECT, INSERT, UPDATE y DELETE. Las migraciones necesitan otro usuario con permisos DDL. No guardar credenciales en Git ni pasarlas como argumento de comandos.
+4. Configurar localmente `backend/.env` con conexión y `JWT_SECRET`. Ejecutar `npm run verify:schema` para comprobar la estructura sin escribir datos.
 
-La migración se probó el 30/11/2026 en MySQL 8.0.46: creó 24 tablas y las dos monedas. `tests/001_schema_smoke.sql` usa cuentas `example.test` y un vehículo ficticio; ejecutarlo **solo en una base de pruebas recién migrada**. El caso positivo produjo subtotal 2000.00 CRC, IVA 260.00 CRC y total 2260.00 CRC. También se comprobaron los rechazos de vehículo inexistente, IVA fuera de 0–100 % y versión duplicada de presupuesto.
+`CREAR_MYCAR_WORKBENCH.sql` reúne la instalación inicial usada en este equipo. No ejecutarlo sobre una base ya instalada. El [DER y diccionario](../docs/DER_DICCIONARIO.md) describen la versión inicial; las columnas posteriores constan en las migraciones.
 
-El [DER y diccionario](../docs/DER_DICCIONARIO.md) enumeran los 163 campos de la versión inicial y sus relaciones. La autorización de titularidad, estados, cálculo de totales y prevención de dos órdenes por solicitud deberán implementarse en transacciones de la API. Las reglas de agenda, retención y revisión de presupuestos siguen abiertas en [decisiones funcionales](../docs/DECISIONES_FUNCIONALES.md).
+## Contrato de las migraciones
 
-La migración `002` añade vencimiento a las reservas de citas. El endpoint de solicitud usa un bloqueo de MySQL para serializar reservas del único puesto y evita solapamientos con reservas vigentes o citas confirmadas. Se probaron sus respuestas con una base simulada; queda pendiente aplicar `002` y repetir el recorrido en MySQL real, ya que el servicio instalado en este equipo no pudo iniciarse desde el proceso actual.
+| Archivo | Cambio |
+| --- | --- |
+| 001 | Identidad, vehículos, agenda, catálogo, presupuestos, órdenes, historial e integraciones; semillas de roles y monedas |
+| 002 | Vencimiento de reservas propuestas a las 24 h e índice de agenda |
+| 003 | Categorías servicio/repuesto/mano de obra y nota del propietario al decidir presupuesto |
+| 004 | Mercado y versión declarados del vehículo |
 
-La migración `003` distingue servicios, repuestos y mano de obra en catálogo y partidas, y conserva el comentario del propietario al decidir un presupuesto. La API calcula importes e IVA en el servidor y conserva versiones rechazadas. Las pruebas de API usan una base simulada; falta verificar esta migración y el recorrido completo contra MySQL real.
+CRC y USD tienen precios independientes. No hay conversión automática; cada presupuesto usa una moneda y conserva IVA del 13 % en sus partidas. La placa permite encontrar vehículos de la cuenta; no hay consulta registral externa. Las reglas vigentes y pendientes están en [estado de fases](../docs/ESTADO_FASES_2026-12-04.md).
 
-La migración `004` conserva mercado y versión declarados por el propietario para elegir manuales de mantenimiento. La placa se usa para encontrar un vehículo dentro de su propia cuenta; no se ha conectado una consulta externa por placa ni se infieren datos registrales.
+## Verificación
 
-Después de aplicar las migraciones, configurar `backend/.env` con la conexión MySQL y `JWT_SECRET`. Para crear la primera cuenta administrativa, establecer temporalmente `MYCAR_ADMIN_EMAIL`, `MYCAR_ADMIN_NAME` y `MYCAR_ADMIN_PASSWORD` en el entorno local y ejecutar `npm run bootstrap:admin`. El comando crea una cuenta nueva; si el correo ya existe, se detiene sin elevar sus permisos. Retirar esas variables después del alta. No incluir contraseñas en el repositorio ni en la línea de comandos.
+- `npm run verify:schema`: solo SELECT. Compara tablas, motores, relaciones, 22 CHECK activos, seis columnas incrementales con tipos/nulabilidad, índice de agenda, roles y monedas. Imprime SHA-256 de los archivos locales; esto identifica el contrato revisado, no constituye un historial de migraciones aplicado.
+- `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: prueba con escrituras. Crea registros QA conservados para inspección; usar únicamente en desarrollo. Verifica registro/login, permisos, fotos, kilometraje y flujo de servicio hasta cierre sin duplicar historial.
+- `npm run verify:garage-ui`: requiere API, Vite, MySQL y Chrome. Verifica sesión, fotos y kilometraje desde el garaje en ambos temas y dos anchos. También crea registros QA; no acredita todas las pantallas de taller.
 
-El backend de órdenes usa las tablas iniciales `work_orders`, `work_order_checks` y `maintenance_records`: el administrador asigna un presupuesto aprobado a un mecánico activo, el mecánico documenta checklist y observaciones, y el administrador cierra la orden lista. Repetir la petición de cierre devuelve el estado cerrado sin duplicar el registro de mantenimiento. El recorrido está cubierto por una prueba con base simulada; falta la prueba end-to-end con MySQL real y cuentas de taller.
+`tests/001_schema_smoke.sql` se usa exclusivamente sobre una base de pruebas recién migrada. No repetirlo sobre una instalación con datos reales.
+
+## Administración y recuperación
+
+Para crear la primera cuenta administrativa, establecer temporalmente `MYCAR_ADMIN_EMAIL`, `MYCAR_ADMIN_NAME` y `MYCAR_ADMIN_PASSWORD` en el entorno local y ejecutar `npm run bootstrap:admin`. El comando no eleva una cuenta existente. Retirar esas variables después del alta.
+
+La aplicación conecta con un usuario limitado; las credenciales permanecen en `backend/.env`, ignorado por Git. Ver [procedimiento de migración y restauración](MIGRACION_Y_RESTAURACION.md) antes de cambiar una base con datos. Sigue pendiente ejecutar el ensayo completo en una base aislada y comprobar restauración; la verificación del esquema actual no cierra esa parte de la fase 2.1.
