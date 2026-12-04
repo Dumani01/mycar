@@ -23,3 +23,7 @@ Comprobado: registro/login de dos propietarios; rechazo de credenciales inválid
 Los registros llevan prefijo QA y se conservan para inspección; las contraseñas de prueba son aleatorias y no se publican. Esta prueba escribe datos nuevos: no ejecutarla sobre una base productiva.
 
 Pendiente para cerrar fases: verificación visual UI/API y recarga de sesión, recuperación de contraseña, suplementos de trabajo adicional, y prueba de migración/rollback en base limpia.
+
+## Incremento de kilometraje
+
+Ejecución qa1796407716538: PASS. La API persistió 12000 km declarados, rechazó un valor negativo (400), un retroceso a 11999 (409) y lectura/escritura de otro propietario (404). El recorrido completo terminó en la orden 280f9d25-3208-4b44-8516-71a0244dea6f y un único registro de mantenimiento. El frontend incorpora formulario por vehículo; revisión visual pendiente. No se permite afirmar que una lectura declarada proviene de OBD.

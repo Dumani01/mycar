@@ -11,3 +11,4 @@
 .server-garage-empty p{color:var(--muted-foreground)}
 .server-garage-book{display:inline-flex;align-items:center;gap:8px;margin-top:16px}
 .server-catalog-prices{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;color:var(--ring);font-size:.82rem}
+.vehicle-mileage{display:flex;flex-direction:column;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}.vehicle-mileage p{font-size:.8rem}.vehicle-mileage-input{display:flex;align-items:center;gap:8px}.vehicle-mileage-input input{min-width:0}.vehicle-mileage-input button{flex:none}

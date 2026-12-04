@@ -31,6 +31,14 @@ try{
   const mech=await login(`${run}.mechanic@example.test`);
   const vehicle=(await call('/api/vehicles',{method:'POST',cookie:ana,expected:201,body:{make:'Toyota',model:'Corolla',modelYear:2022,plate:run.toUpperCase(),market:'Por confirmar',trimName:'QA'}})).data.vehicle;
   assert.equal((await call('/api/vehicles',{cookie:bea})).data.vehicles.length,0);
+  await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:bea,expected:404,body:{valueKm:500}});
+  await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:ana,expected:400,body:{valueKm:-1}});
+  await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:ana,expected:201,body:{valueKm:12000}});
+  await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:ana,expected:409,body:{valueKm:11999}});
+  await call(`/api/vehicles/${vehicle.id}/mileage`,{cookie:bea,expected:404});
+  const mileage=(await call(`/api/vehicles/${vehicle.id}/mileage`,{cookie:ana})).data.readings;
+  assert.equal(mileage[0].valueKm,12000);
+  assert.equal(mileage[0].source,'declared');
   const service=(await call('/api/services',{method:'POST',cookie:admin,expected:201,body:{code:run.toUpperCase(),name:`QA ${run} inspección`,category:'servicio',estimatedMinutes:60,priceCRC:'1000.00',priceUSD:'2.00'}})).data.service;
   const scheduledAt=new Date(Date.now()+365*86400000+Math.random()*10000000000).toISOString();
   const request=(await call('/api/requests',{method:'POST',cookie:ana,expected:201,body:{vehicleId:vehicle.id,serviceId:service.id,scheduledAt,description:`Prueba QA ${run}`}})).data.request;

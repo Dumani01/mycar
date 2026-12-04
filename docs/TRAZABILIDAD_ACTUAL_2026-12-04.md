@@ -8,7 +8,7 @@
 | RF-02 | Perfil local | Recuperación y perfil persistente |
 | RF-03 | Alta de mecánicos por administrador; prueba real | Gestión completa de personal y UI |
 | RF-04 | Vehículos API; titularidad comprobada en MySQL | Edición y recorrido visual |
-| RF-05 | Kilometraje declarado local | API de kilometraje |
+| RF-05 | Kilometraje declarado en API/SQL y garaje autenticado; prueba real rechaza retroceso y acceso ajeno | Recorrido visual y gestión de rectificaciones |
 | RF-06 | VIN vPIC desde backend; pruebas válidas/vacías/fallo | Recorrido visual del formulario |
 | RF-07 | Reserva de cita persistente; 24 h, un puesto | Cancelación y reprogramación |
 | RF-08 | Confirmación administrativa persistente | Recorrido visual y cambios de agenda |

@@ -9,6 +9,7 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | 0.3 Línea de base local | Hecho histórico | No acredita cierre de funciones posteriores |
 | 1.1 Identidad | Parcial | Logo actual, tema claro/oscuro y notificaciones; revisión visual integral pendiente |
 | 1.2 Propietario | Parcial | Garaje API y registro por placa de la cuenta; consulta registral externa no integrada; prevención documentada pendiente |
+| RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; revisión visual pendiente |
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
 | 2.1 Modelo | En curso | MySQL real: 24 tablas, 35 relaciones, migraciones 001-004; rollback formal pendiente |

@@ -5,6 +5,29 @@ const vinPattern=/^[A-HJ-NPR-Z0-9]{17}$/;
 const ownerOnly=(req,res,next)=>req.user.roles.includes('propietario')?next():res.status(403).json({error:'Solo un propietario puede gestionar sus vehículos.'});
 
 export function installVehicleRoutes(app,{db,authenticate}){
+  app.get('/api/vehicles/:id/mileage',authenticate,ownerOnly,async(req,res)=>{
+    const [vehicles]=await db.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=?',[req.params.id,req.user.id]);
+    if(!vehicles.length)return res.status(404).json({error:'No se encontró el vehículo en tu cuenta.'});
+    const [readings]=await db.execute('SELECT id,value_km AS valueKm,source,recorded_at AS recordedAt FROM mileage_readings WHERE vehicle_id=? ORDER BY recorded_at DESC,value_km DESC,id DESC LIMIT 50',[req.params.id]);
+    res.json({readings});
+  });
+  app.post('/api/vehicles/:id/mileage',authenticate,ownerOnly,async(req,res,next)=>{
+    const {valueKm}=req.body||{};
+    if(!Number.isInteger(valueKm)||valueKm<0||valueKm>4294967295)return res.status(400).json({error:'Indica un kilometraje entero, igual o mayor que cero.'});
+    const connection=await db.getConnection();let begun=false;
+    try{
+      await connection.beginTransaction();begun=true;
+      const [vehicles]=await connection.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=? FOR UPDATE',[req.params.id,req.user.id]);
+      if(!vehicles.length){await connection.rollback();begun=false;return res.status(404).json({error:'No se encontró el vehículo en tu cuenta.'});}
+      const [latest]=await connection.execute('SELECT MAX(value_km) AS valueKm FROM mileage_readings WHERE vehicle_id=?',[req.params.id]);
+      if(latest[0]?.valueKm!==null&&latest[0]?.valueKm!==undefined&&valueKm<Number(latest[0].valueKm)){await connection.rollback();begun=false;return res.status(409).json({error:'El kilometraje no puede ser menor que la última lectura registrada.'});}
+      const id=randomUUID();
+      await connection.execute("INSERT INTO mileage_readings (id,vehicle_id,value_km,source,recorded_by) VALUES (?,?,?,'declared',?)",[id,req.params.id,valueKm,req.user.id]);
+      await connection.commit();begun=false;
+      res.status(201).json({reading:{id,valueKm,source:'declared'}});
+    }catch(error){if(begun)await connection.rollback();next(error);}
+    finally{connection.release();}
+  });
   app.get('/api/vehicles',authenticate,ownerOnly,async(req,res)=>{
     const [rows]=await db.execute('SELECT id,make,model,model_year AS modelYear,plate,vin,market,trim_name AS trimName,photo_url AS photoUrl,photo_author AS photoAuthor,photo_source_url AS photoSourceUrl,photo_license AS photoLicense FROM vehicles WHERE owner_id=? ORDER BY created_at DESC,id DESC',[req.user.id]);
     res.json({vehicles:rows});
