@@ -10,7 +10,11 @@ El panel de vehículos usa `VehicleCarousel` y el carrusel aportado, con Embla. 
 
 El footer vigente es Prism Silk: solo la seda animada, sin `.psf-frame`, marca, enlaces ni textos. Va fuera del `main`, de borde a borde, con transición transparente hacia el fondo y altura de 300px. Paleta del footer: blanco, dorado, negro, amarillo y rojo; el resto conserva negro/dorado. El usuario pidió retirar textos visibles de demo, demostración y ejemplos. Mantener avisos específicos sobre conexiones ausentes y no convertir la limpieza visual en afirmaciones de servicios reales. OBD-II muestra un estado sin hardware, sin cifras simuladas.
 
-La interfaz sigue usando datos locales. El backend tiene migración MySQL y primeros endpoints de identidad y vehículos, pero no está conectado al frontend. Consultar el estado verificado en `docs/PROMPT_MAESTRO_Y_PLAN_MYCAR.md` antes de afirmar que hay IA generativa, n8n, hardware OBD-II o despliegue productivo.
+Las cuentas autenticadas conectan identidad, vehículos, fotos acreditadas, kilometraje declarado, citas, catálogo, presupuestos, equipo, órdenes e historial con API y MySQL real. El resumen y otros paneles locales siguen separados. Consultar `docs/ESTADO_FASES_2026-12-04.md`, `docs/TRAZABILIDAD_ACTUAL_2026-12-04.md` y `database/VERIFICACION_LOCAL_2026-12-04.md` antes de describir el estado; las pruebas de API no acreditan recorrido visual completo.
+
+Trello se actualiza únicamente desde Google Chrome controlando la PC, por preferencia explícita de Bernny del 4/12/2026. No usar el conector de Trello ni el navegador interno para cambios del tablero. GitHub se gestiona mediante Git desde el entorno. Verificar guardado leyendo la tarjeta después y conservar abiertos los criterios incompletos.
+
+RAG es requisito explícito desde el 4/12/2026: seguir las subfases de `docs/RAG_MYCAR.md`. Todavía no está implementado. No confundir chat, prompts o tarjetas de agentes con recuperación documental real. No afirmar proveedor generativo real, n8n, hardware OBD ni despliegue sin evidencia.
 
 
 

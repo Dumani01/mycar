@@ -24,10 +24,10 @@ Los registros llevan prefijo QA y se conservan para inspección; las contraseña
 
 Pendiente para cerrar fases: verificación visual UI/API y recarga de sesión, recuperación de contraseña, suplementos de trabajo adicional, y prueba de migración/rollback en base limpia.
 
-## Incremento de kilometraje
-
 ## Incremento de fotografías
 
 Ejecución qa1796413363600: PASS. Consulta real a Commons del Corolla: autor Elise240SX, licencia CC BY-SA 4.0. PUT de foto por otro propietario rechazado (404); fuente, URL, autor y licencia verificados por servidor y persistidos en MySQL, comprobados al consultar nuevamente el garaje. La prueba completa terminó con la orden cc157683-389f-4985-bd76-89041b4f42b1. Foto de referencia, no imagen de la unidad. La revisión visual del selector en una cuenta real sigue pendiente.
+
+## Incremento de kilometraje
 
 Ejecución qa1796407716538: PASS. La API persistió 12000 km declarados, rechazó un valor negativo (400), un retroceso a 11999 (409) y lectura/escritura de otro propietario (404). El recorrido completo terminó en la orden 280f9d25-3208-4b44-8516-71a0244dea6f y un único registro de mantenimiento. El frontend incorpora formulario por vehículo; revisión visual pendiente. No se permite afirmar que una lectura declarada proviene de OBD.
