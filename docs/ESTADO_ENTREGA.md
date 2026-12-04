@@ -1,5 +1,7 @@
 # MyCar estado de la primera interfaz
 
+> Registro histórico del 27/11. Para el estado actual consultar [fases al 4/12](ESTADO_FASES_2026-12-04.md).
+
 Fecha de revisión: 27 de noviembre de 2026.
 
 ## Estado actual en versión 0.3

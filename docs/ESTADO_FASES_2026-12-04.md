@@ -1,0 +1,35 @@
+# Estado de fases MyCar
+
+Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositorio, MySQL local y Trello.
+
+| Fase | Estado | Evidencia y pendiente principal |
+| --- | --- | --- |
+| 0.1 Inventario | En revisión | 34 requisitos; trazabilidad actual enlazada |
+| 0.2 Decisiones | En curso | CRC por defecto/USD, IVA 13%, un puesto, reserva 24 h, presupuesto 15 días, adicionales con aprobación, retención 12 meses. Faltan métricas, inicio/excepciones de retención y manuales por versión |
+| 0.3 Línea de base local | Hecho histórico | No acredita cierre de funciones posteriores |
+| 1.1 Identidad | Parcial | Logo actual, tema claro/oscuro y notificaciones; revisión visual integral pendiente |
+| 1.2 Propietario | Parcial | Garaje API y registro por placa de la cuenta; consulta registral externa no integrada; prevención documentada pendiente |
+| 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
+| 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
+| 2.1 Modelo | En curso | MySQL real: 24 tablas, 35 relaciones, migraciones 001-004; rollback formal pendiente |
+| 2.2 Identidad | En curso | Auth y empleados conectados; prueba API/MySQL PASS; recuperación y recorrido visual pendientes |
+| 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
+| 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |
+| 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
+| 3.2 Agentes | Pendiente | Ocho agentes descritos; servicios independientes sin implementar |
+| 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
+| 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
+| 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
+| 4.1 Calidad | Parcial | Última suite: 32 pruebas/build; prueba adicional API/MySQL PASS; UI/accesibilidad integral pendiente |
+| 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
+| 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
+| 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
+
+## Evidencia
+
+- `database/VERIFICACION_LOCAL_2026-12-04.md` y `database/tests/api_real_mysql.mjs`.
+- `docs/TRAZABILIDAD_ACTUAL_2026-12-04.md`: 23 RF y 11 RNF.
+- `docs/entregables/`: documentos de diseño; el anteproyecto mantiene su fecha original y no afirma el estado nuevo.
+- Trello: https://trello.com/b/SjD3GAOY/mycar. Las fases 2.1 y 2.3 muestran 1/3 y 2.2 muestra 2/3; no están cerradas.
+
+Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
