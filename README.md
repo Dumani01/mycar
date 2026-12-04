@@ -2,13 +2,13 @@
 
 MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
 
-## Estado verificado el 2 de diciembre de 2026
+## Estado verificado el 4 de diciembre de 2026
 
 La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
-La API de identidad usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`, y requiere MySQL y un secreto configurados localmente. Registro, login, consulta de sesión y logout están conectados a la página. En una sesión de propietario, «Mis vehículos» consulta y registra vehículos en la API; el VIN puede consultar NHTSA vPIC y ofrecer sugerencias editables con fuente. La solicitud de cita usa el catálogo del servidor, reserva el único puesto por 24 horas y requiere confirmación administrativa. El administrador puede registrar servicios, duraciones y precios independientes en CRC y USD. Los demás paneles siguen mostrando datos locales, señalados en la página. Faltan políticas y consentimientos, recuperación de cuenta, empleados, presupuestos/órdenes reales, ocho agentes de backend, tres workflows n8n y lectura OBD-II real. No ingreses datos personales sensibles en los paneles locales.
+La API usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`. Registro, login, sesión y logout están conectados a la página. Las cuentas autenticadas disponen de vehículos, registro inicial por placa con datos manuales, consulta VIN NHTSA, citas, catálogo, presupuestos versionados CRC/USD con IVA 13 %, órdenes e historial mediante API. El administrador crea mecánicos y asigna trabajos aprobados; el mecánico registra checklist y observaciones; el administrador autoriza el cierre. La reserva ocupa un puesto por 24 horas y la propuesta tiene vigencia de 15 días. El resumen y otros paneles locales siguen separados de los datos persistentes.
 
-La migración SQL inicial, el DER y el diccionario ya se probaron en una base MySQL temporal. La interfaz aún no consulta esa base. El código local está publicado en la rama `develop` del repositorio remoto; `main` conserva el README inicial.
+La base local `mycar` tiene 24 tablas y 35 relaciones; las migraciones 001-004 están aplicadas. El backend ya conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. No acredita todavía una revisión visual completa de todas las pantallas. Faltan recuperación de cuenta, suplementos de trabajo adicional, cancelación/reprogramación, privacidad y retención de 12 meses implementada, agentes, n8n, hardware OBD y despliegue. El código está en `develop`; `main` conserva la versión inicial.
 
 ## Ejecutar
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-El 02/12/2026 pasaron 27 pruebas y la compilación. Se revisó el chat abierto en Chrome a ancho móvil y se corrigió el encabezado tapado por la barra superior. Agenda, catálogo, identidad, titularidad de vehículos y VIN tienen pruebas de API con base o proveedor simulados; el resto del flujo de presupuestos y órdenes todavía se comprueba en memoria. MySQL 8 temporal se probó antes, pero esta sesión no dispone de una base configurada para verificar el recorrido completo en vivo.
+La última suite ejecutada pasó 32 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
 
 ## Fuentes y plan
 
@@ -49,4 +49,4 @@ El 02/12/2026 pasaron 27 pruebas y la compilación. Se revisó el chat abierto e
 - [Anteproyecto FWD en PDF](docs/MyCar_Anteproyecto_FWD_2026.pdf)
 - [Créditos visuales](docs/CREDITOS_VISUALES.md)
 
-El plan distingue interfaz local, trabajo parcial y funciones pendientes. Las decisiones de moneda, impuestos, reprogramación, retención y métricas deben cerrarse antes de afirmar que el flujo del taller está listo para producción. OBD-II es una extensión experimental de solo lectura que necesita un adaptador para datos reales.
+El [estado de fases vigente](docs/ESTADO_FASES_2026-12-04.md) distingue código, evidencia y pendientes. La vista OBD-II beta no muestra mediciones reales. El [paquete de documentos](docs/MyCar_Entregables_Disenio_2026-12-04.zip) incluye anteproyecto histórico, mockups actuales y libro de marca; no equivale a una entrega productiva completa.
