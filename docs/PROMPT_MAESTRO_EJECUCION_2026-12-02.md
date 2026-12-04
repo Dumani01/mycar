@@ -82,6 +82,7 @@ Registrar consentimiento, solicitudes de rectificación/baja, eventos y métrica
 Consultar vPIC desde backend con timeout; no sobrescribir correcciones manuales; probar válido, sin resultado y fallo externo.
 
 ### 3.2 Ocho agentes
+Requisito añadido el 4/12/2026: RAG documental como base de las respuestas con fuentes. Ejecutar subfases 3.2.1-3.2.6 de [RAG_MYCAR.md](RAG_MYCAR.md): fuentes aprobadas, ingesta, recuperación, generación con citas, permisos y evaluación. El chat y los agentes actuales no constituyen RAG implementado.
 Para AG-01–08 definir entrada, salida, rol, fuente, límites, registro y prueba. Sustituir guías fijas por servicios o etiquetarlas como ejemplos. AG-01 usa fuentes/versión y revisión humana.
 
 ### 3.3 Chat generativo

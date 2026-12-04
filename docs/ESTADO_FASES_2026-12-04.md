@@ -17,7 +17,7 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
 | 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |
 | 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
-| 3.2 Agentes | Pendiente | Ocho agentes descritos; servicios independientes sin implementar |
+| 3.2 Agentes y RAG | Pendiente | RAG confirmado el 4/12; subfases y permisos en RAG_MYCAR.md. Ocho agentes descritos; recuperación documental y servicios independientes sin implementar |
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
