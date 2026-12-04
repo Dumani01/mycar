@@ -31,6 +31,13 @@ try{
   const mech=await login(`${run}.mechanic@example.test`);
   const vehicle=(await call('/api/vehicles',{method:'POST',cookie:ana,expected:201,body:{make:'Toyota',model:'Corolla',modelYear:2022,plate:run.toUpperCase(),market:'Por confirmar',trimName:'QA'}})).data.vehicle;
   assert.equal((await call('/api/vehicles',{cookie:bea})).data.vehicles.length,0);
+  const photoSource='https://commons.wikimedia.org/wiki/File:2022_Toyota_Corolla_L_in_Classic_Silver_Metallic,_Front_Right,_03-20-2022.jpg';
+  await call(`/api/vehicles/${vehicle.id}/photo`,{method:'PUT',cookie:bea,expected:404,body:{sourceUrl:photoSource}});
+  const photo=(await call(`/api/vehicles/${vehicle.id}/photo`,{method:'PUT',cookie:ana,body:{sourceUrl:photoSource}})).data.photo;
+  assert.equal(photo.photoAuthor,'Elise240SX');
+  const persistedPhoto=(await call('/api/vehicles',{cookie:ana})).data.vehicles.find(item=>item.id===vehicle.id);
+  assert.equal(persistedPhoto.photoSourceUrl,photo.photoSourceUrl);
+  assert.equal(persistedPhoto.photoLicense,'CC BY-SA 4.0');
   await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:bea,expected:404,body:{valueKm:500}});
   await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:ana,expected:400,body:{valueKm:-1}});
   await call(`/api/vehicles/${vehicle.id}/mileage`,{method:'POST',cookie:ana,expected:201,body:{valueKm:12000}});

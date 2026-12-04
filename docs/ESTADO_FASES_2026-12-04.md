@@ -21,7 +21,7 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | Última suite: 32 pruebas/build; prueba adicional API/MySQL PASS; UI/accesibilidad integral pendiente |
+| 4.1 Calidad | Parcial | Última suite: 34 pruebas/build; prueba adicional API/MySQL; UI/accesibilidad integral pendiente |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |

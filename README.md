@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-La última suite ejecutada pasó 32 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
+La última suite ejecutada pasó 34 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
 
 ## Fuentes y plan
 

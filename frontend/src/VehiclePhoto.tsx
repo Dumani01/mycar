@@ -13,7 +13,7 @@ export function VehiclePhoto({vehicle,compact=false}: {vehicle?: Pick<Vehicle,'m
   return <figure className={`vehicle-photo ${compact?'compact-photo':''}`}><img src={photo.url} alt={photo.title} onError={()=>setFailed(true)} loading={compact?'lazy':'eager'} decoding="async" width={960} height={530}/><figcaption><span>Foto de referencia · puede variar la versión</span><span>{photo.author} · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> · <a href={photo.sourceUrl} target="_blank" rel="noreferrer">Fuente</a></span></figcaption></figure>;
 }
 
-export function PhotoPicker({vehicle,onSelect}: {vehicle: Vehicle; onSelect:(photo:Photo)=>void}) {
+export function PhotoPicker({vehicle,onSelect}: {vehicle: Pick<Vehicle,'make'|'model'|'year'>; onSelect:(photo:Photo)=>void}) {
   const [make,setMake]=useState(vehicle.make);
   const [model,setModel]=useState(vehicle.model);
   const [year,setYear]=useState(String(vehicle.year));

@@ -14,7 +14,7 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
-  installVehicleRoutes(app,{db,authenticate:auth.authenticate});
+  installVehicleRoutes(app,{db,authenticate:auth.authenticate,fetchImpl});
   installVinRoutes(app,{authenticate:auth.authenticate,fetchImpl});
   installAppointmentRoutes(app,{db,authenticate:auth.authenticate});
   installServiceRoutes(app,{db,authenticate:auth.authenticate});

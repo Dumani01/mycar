@@ -1,10 +1,22 @@
 import {randomUUID} from 'node:crypto';
+import {resolveCommonsPhoto} from './vehicle-photos.mjs';
 
 const platePattern=/^[A-Z0-9 -]{2,24}$/;
 const vinPattern=/^[A-HJ-NPR-Z0-9]{17}$/;
 const ownerOnly=(req,res,next)=>req.user.roles.includes('propietario')?next():res.status(403).json({error:'Solo un propietario puede gestionar sus vehículos.'});
 
-export function installVehicleRoutes(app,{db,authenticate}){
+export function installVehicleRoutes(app,{db,authenticate,fetchImpl=fetch}){
+  app.put('/api/vehicles/:id/photo',authenticate,ownerOnly,async(req,res,next)=>{
+    const {sourceUrl}=req.body||{};
+    if(typeof sourceUrl!=='string'||sourceUrl.length>1024)return res.status(400).json({error:'Selecciona una fuente válida para la fotografía.'});
+    try{
+      const [vehicles]=await db.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=?',[req.params.id,req.user.id]);
+      if(!vehicles.length)return res.status(404).json({error:'No se encontró el vehículo en tu cuenta.'});
+      const photo=await resolveCommonsPhoto(sourceUrl,{fetchImpl});
+      await db.execute('UPDATE vehicles SET photo_url=?,photo_author=?,photo_source_url=?,photo_license=? WHERE id=? AND owner_id=?',[photo.photoUrl,photo.photoAuthor,photo.photoSourceUrl,photo.photoLicense,req.params.id,req.user.id]);
+      res.json({photo});
+    }catch(error){if(error.status)return res.status(error.status).json({error:error.message});if(['TimeoutError','AbortError'].includes(error.name)||error instanceof TypeError)return res.status(502).json({error:'No se pudo consultar la fuente de la foto. Intenta de nuevo.'});next(error);}
+  });
   app.get('/api/vehicles/:id/mileage',authenticate,ownerOnly,async(req,res)=>{
     const [vehicles]=await db.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=?',[req.params.id,req.user.id]);
     if(!vehicles.length)return res.status(404).json({error:'No se encontró el vehículo en tu cuenta.'});
