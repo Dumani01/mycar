@@ -9,7 +9,8 @@
     "preview": "vite preview frontend --outDir ../dist --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "api": "node --env-file-if-exists=backend/.env backend/server.mjs",
-    "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs"
+    "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs",
+    "verify:garage-ui": "node scripts/verify-garage-ui.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "playwright": "^1.65.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2"
   }
