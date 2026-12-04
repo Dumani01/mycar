@@ -1,5 +1,7 @@
 # MyCar — trazabilidad individual de requisitos
 
+> Documento histórico. Los estados vigentes al 4/12 están en [trazabilidad actual](TRAZABILIDAD_ACTUAL_2026-12-04.md).
+
 Fecha: 2 de diciembre de 2026. Los criterios completos están en `MYCAR_REQUISITOS.md`. **Local** significa interfaz o lógica en navegador; **backend inicial** significa endpoint existente sin conexión a la página; **pendiente** significa que no hay implementación probada. S1/S2 son continuidad MyCar, FWD es la guía del curso, V es `IMG_3312.mov`, B es una decisión explícita de Bernny. La fuente de cada RF/RNF se amplía en la matriz original.
 
 | ID | Fuente | Estado comprobado | Evidencia / falta para cierre |

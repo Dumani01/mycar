@@ -1,0 +1,42 @@
+# Trazabilidad actual de MyCar
+
+4 de diciembre de 2026. Complementa y actualiza los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
+
+| ID | Estado vigente / evidencia | Falta para cierre |
+| --- | --- | --- |
+| RF-01 | Registro/login/me/logout conectados; auth-api y MySQL real pasan | Recorrido visual y expiración |
+| RF-02 | Perfil local | Recuperación y perfil persistente |
+| RF-03 | Alta de mecánicos por administrador; prueba real | Gestión completa de personal y UI |
+| RF-04 | Vehículos API; titularidad comprobada en MySQL | Edición y recorrido visual |
+| RF-05 | Kilometraje declarado local | API de kilometraje |
+| RF-06 | VIN vPIC desde backend; pruebas válidas/vacías/fallo | Recorrido visual del formulario |
+| RF-07 | Reserva de cita persistente; 24 h, un puesto | Cancelación y reprogramación |
+| RF-08 | Confirmación administrativa persistente | Recorrido visual y cambios de agenda |
+| RF-09 | Catálogo y precios CRC/USD por administrador | Edición/gestión completa y UI |
+| RF-10 | Presupuesto versionado, IVA servidor y moneda; MySQL real | Suplementos de trabajo adicional |
+| RF-11 | Decisión del titular comprobada; rechazo con nota | Recorrido visual |
+| RF-12 | Asignación de aprobado a mecánico activo | Recorrido visual |
+| RF-13 | Ejecución, checklist, observaciones y permisos en SQL | Recorrido visual y estados de error |
+| RF-14 | Cierre administrativo idempotente, un registro SQL | Revisión de UI y eventos externos |
+| RF-15 | Historial persistente por titular | Prevención por versión y manual verificable |
+| RF-16 | Vistas por rol y autorización de servidor | Navegación completa por sesión |
+| RF-17 | Ocho agentes descritos en interfaz | Servicios independientes y logs reales |
+| RF-18 | WF-01 identificado | Implementar n8n |
+| RF-19 | WF-02 identificado | Implementar n8n |
+| RF-20 | WF-03 identificado | Implementar n8n |
+| RF-21 | Solicitudes de privacidad locales | Consentimiento y gestión persistente |
+| RF-22 | Indicadores y logs locales | Reportes autorizados desde SQL |
+| RF-23 | Vista OBD-II beta sin datos | Adaptador, conexión y lectura real |
+| RNF-01 | bcrypt/JWT, cookie, CSRF y titularidad probados | Recuperación, expiración y revisión integral |
+| RNF-02 | Configuración en .env excluida de Git; usuario DB limitado | Revisión de seguridad y paquete final |
+| RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Migración/rollback formal y 3FN revisada |
+| RNF-04 | CSS responsive y revisiones anteriores | Capturas nuevas de todas las vistas |
+| RNF-05 | Foco/teclado y movimiento reducido parciales | Auditoría integral |
+| RNF-06 | VIN con timeout y entrada manual; chat con errores | Revisión integral de integraciones |
+| RNF-07 | Frontend, backend y SQL conectados | Completar capas y módulos pendientes |
+| RNF-08 | 32 pruebas y build; recorrido API/MySQL PASS | Recorrido visual UI/SQL y matriz por rol |
+| RNF-09 | Entorno local | HTTPS público, backups y restauración |
+| RNF-10 | Sin medición operativa concluida | Umbrales y rendimiento |
+| RNF-11 | Retención de 12 meses decidida | Inicio del plazo, excepciones y ejecución |
+
+Evidencia principal: `database/VERIFICACION_LOCAL_2026-12-04.md`, `database/tests/api_real_mysql.mjs`, `tests/`, componentes `ServerGarage`, `ServerRequests`, `ServerWorkOrders`, `ServerTeam` y `ServerCatalog`. La prueba real conserva registros QA y no debe ejecutarse en producción.
