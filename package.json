@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "api": "node --env-file-if-exists=backend/.env backend/server.mjs",
     "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs",
-    "verify:garage-ui": "node scripts/verify-garage-ui.mjs"
+    "verify:garage-ui": "node scripts/verify-garage-ui.mjs",
+    "verify:schema": "node --env-file-if-exists=backend/.env database/tests/verify_schema.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
