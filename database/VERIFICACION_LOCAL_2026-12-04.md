@@ -12,4 +12,14 @@ Resultados observados en Workbench:
 - Consulta de information_schema: 24 tablas base, 35 relaciones de clave foránea y las 6 columnas de las migraciones 002-004.
 - La base `mycar` aparece en Schemas.
 
-Esto verifica creación y estructura. La conexión del backend mediante un usuario de aplicación y las pruebas completas del flujo con datos persistentes siguen pendientes.
+También se configuró un usuario de aplicación limitado a SELECT, INSERT, UPDATE y DELETE en mycar. Su contraseña y JWT_SECRET están en backend/.env, excluido de Git.
+
+## Recorrido API con MySQL real
+
+`node --env-file=backend/.env database/tests/api_real_mysql.mjs` finalizó PASS. Ejecución: qa1796402000967. Orden: 48ec736e-26d3-4dda-923b-f304a645e9bc.
+
+Comprobado: registro/login de dos propietarios; rechazo de credenciales inválidas; alta de mecánico; vehículo; servicio de catálogo; reserva y confirmación administrativa; presupuesto CRC 1000.00 + IVA 130.00; aprobación del titular; asignación; inicio; checklist y observaciones; cierre e historial persistente. Repetir cierre conserva un solo registro de mantenimiento. Segundo propietario sin acceso al vehículo, presupuesto ni orden ajenos.
+
+Los registros llevan prefijo QA y se conservan para inspección; las contraseñas de prueba son aleatorias y no se publican. Esta prueba escribe datos nuevos: no ejecutarla sobre una base productiva.
+
+Pendiente para cerrar fases: verificación visual UI/API y recarga de sesión, recuperación de contraseña, suplementos de trabajo adicional, y prueba de migración/rollback en base limpia.
