@@ -29,7 +29,7 @@
 | RF-23 | Vista OBD-II beta sin datos | Adaptador, conexión y lectura real |
 | RNF-01 | bcrypt/JWT, cookie, CSRF y titularidad probados | Recuperación, expiración y revisión integral |
 | RNF-02 | Configuración en .env excluida de Git; usuario DB limitado | Revisión de seguridad y paquete final |
-| RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Instalación/restauración aislada y datos comparados PASS; revisión final de 3FN pendiente |
+| RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Instalación/restauración aislada y comparación de datos PASS; 169 campos y revisión 3FN documentados para 001–004 |
 | RNF-04 | CSS responsive y revisiones anteriores | Capturas nuevas de todas las vistas |
 | RNF-05 | Foco/teclado y movimiento reducido parciales | Auditoría integral |
 | RNF-06 | VIN con timeout y entrada manual; chat con errores | Revisión integral de integraciones |

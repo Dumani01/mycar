@@ -493,3 +493,41 @@ Ejecuciones n8n con clave única por evento.
 - Llaves foráneas, claves únicas y `CHECK` cubren referencias y rangos. Las transiciones, titularidad en cada endpoint, revisión humana y cálculos se implementarán en la API con transacciones.
 - Los timestamps se escriben en UTC y se presentan en la zona de Costa Rica desde la aplicación.
 - No se insertan cuentas o vehículos reales en la migración. El archivo de prueba utiliza direcciones `example.test` y datos ficticios.
+
+## Revisión vigente al 4/12/2026: migraciones 001–004
+
+La descripción anterior conserva el detalle de los 163 campos iniciales. La base actual tiene **169 campos**, 24 tablas, 35 relaciones y 22 CHECK activos. Se contrastó contra `information_schema` mediante `npm run verify:schema`. El ensayo de instalación limpia, exportación/restauración y arranque de la API restaurada está aprobado en `database/evidence/recovery-2026-12-04.json`.
+
+### Ampliación del diccionario
+
+| Tabla y campo | Tipo | Nulo | Dependencia y finalidad |
+| --- | --- | --- | --- |
+| appointments.expires_at | DATETIME(3) | Sí | Depende de la versión concreta de cita; caducidad de reserva propuesta. Índice compuesto status/scheduled_at/expires_at |
+| service_catalog.category | VARCHAR(20) | No | Categoría vigente de la entrada: servicio, repuesto o mano_obra; CHECK de dominio |
+| estimate_lines.category | VARCHAR(20) | No | Categoría histórica de la partida emitida, independiente de futuros cambios de catálogo; CHECK de dominio |
+| estimates.owner_note | TEXT | Sí | Nota de decisión del propietario para esa versión de presupuesto |
+| vehicles.market | VARCHAR(80) | Sí | Mercado declarado de la unidad; no inferido desde la placa |
+| vehicles.trim_name | VARCHAR(120) | Sí | Versión/acabado declarado de la unidad; no inferido desde marca y modelo |
+
+### Revisión de dependencias funcionales y 3FN
+
+Revisión del modelo 001–004 bajo las reglas documentadas de MyCar, no una prueba automática universal de normalización. Cada hecho tiene una fila con clave; los nombres o descripciones no se presuponen únicos salvo restricción explícita. Las relaciones de muchos a muchos y los elementos repetidos se separan en tablas.
+
+| Tablas | Claves y dependencia revisada |
+| --- | --- |
+| roles, currencies | El código identifica el nombre; las entidades que lo usan guardan el código, sin repetir el nombre |
+| users, user_roles, password_reset_tokens | Usuario por id y correo alternativo único; asignación depende del par usuario/rol completo; cada token identifica una emisión con su vencimiento y estado |
+| policy_versions, consents, privacy_requests | Versión por id o par tipo/etiqueta; consentimiento por usuario/versión; solicitud de privacidad como evento individual. El texto de política no se duplica en cada consentimiento |
+| vehicles, mileage_readings | Ficha por id y par propietario/placa único; lectura como hecho fechado separado. Modelo, mercado y versión son datos declarados de una unidad, sin asumir equivalencias globales por nombre. Créditos de foto son la instantánea de referencia guardada con la ficha |
+| service_catalog, service_prices | Entrada por id/código; precio depende del par servicio/moneda completo, no solo del servicio. Nombre de moneda separado |
+| service_requests, appointments | Solicitud por id; solicitante es actor del evento y no se deriva de una supuesta propiedad futura. Cita por id o solicitud/versión; horario, duración y vencimiento pertenecen a esa versión |
+| estimates, estimate_lines | Presupuesto por id o solicitud/versión; partida por id o presupuesto/posición. Descripción, categoría, precio e IVA son condiciones históricas de la partida emitida, no valores actuales derivados del catálogo. No se almacenan subtotal/IVA/total calculados |
+| work_orders, work_order_checks, maintenance_records | Orden por id o presupuesto aprobado único; comprobación por id o orden/posición; mantenimiento por id u orden única. No se repiten datos actuales del propietario o vehículo en la orden |
+| notifications, audit_events | Notificación por id/evento único; auditoría por evento individual con referencia al actor y entidad, sin copiar su perfil |
+| ai_executions, integration_logs, workflow_executions | Cada ejecución es un evento con resultado propio; workflow también identificado por código/evento. No se supone que un proveedor determine un modelo o resultado único |
+
+**Resultado:** no se identifican grupos repetidos, dependencias parciales respecto de las claves compuestas ni dependencias transitivas entre atributos actuales bajo esas reglas. Las instantáneas de presupuestos representan el acuerdo histórico, por lo que un cambio posterior de catálogo no debe alterar sus partidas. Esta conclusión depende del significado de los atributos: si se introducen entidades maestras o reglas nuevas, se vuelve a revisar; no se afirma que las restricciones SQL por sí solas demuestren 3FN.
+
+### Integridad fuera de la normalización
+
+La 3FN no acredita autorización ni reglas temporales. Titularidad, roles, estados, solapamientos y cierre idempotente se comprobaron con API/MySQL real; suplementos y cancelación/reprogramación siguen pendientes en 2.3. Las tablas de privacidad e integraciones aún no acreditan implementación de sus servicios. No se han activado purgas de retención ni datos OBD reales.

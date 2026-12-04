@@ -13,7 +13,7 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; edición y recarga del garaje verificadas en UI |
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
-| 2.1 Modelo | En revisión | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; evidencia en database/evidence/recovery-2026-12-04.json |
+| 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
 | 2.2 Identidad | En curso | Auth y empleados conectados; cambio de contraseña y revocación de sesiones API/MySQL y UI PASS. Recuperación por correo y recorrido completo de roles pendientes |
 | 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
 | 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |
@@ -32,6 +32,6 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 - `database/VERIFICACION_LOCAL_2026-12-04.md` y `database/tests/api_real_mysql.mjs`.
 - `docs/TRAZABILIDAD_ACTUAL_2026-12-04.md`: 23 RF y 11 RNF.
 - `docs/entregables/`: documentos de diseño; el anteproyecto mantiene su fecha original y no afirma el estado nuevo.
-- Trello: https://trello.com/b/SjD3GAOY/mycar. Las fases 2.1 y 2.3 muestran 1/3 y 2.2 muestra 2/3; no están cerradas.
+- Trello: https://trello.com/b/SjD3GAOY/mycar. 2.1 cierra el alcance del modelo 001–004; 2.2 y 2.3 siguen abiertas. Las funciones de esas fases no se consideran completas por cerrar el modelo.
 
 Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
