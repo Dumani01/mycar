@@ -1,6 +1,6 @@
 # Procedimiento de migración y restauración
 
-Fase 2.1; preparado el 4/12/2026. Procedimiento documentado, **ensayo de instalación limpia y restauración todavía pendiente**. No se ejecutaron cambios DDL ni restauraciones en la base de trabajo al preparar este documento.
+Fase 2.1; preparado el 4/12/2026. **Ensayo aislado PASS el 4/12/2026** (recovery1796422152058). Se aplicaron 001–004 en una instancia independiente; se verificó esquema y flujo API, se exportó/restauró el respaldo y se compararon todas las filas de las 24 tablas. Login y garaje con API sobre la restaurada PASS. Restauración SQL de datos QA pequeños: 784 ms; no representa tiempos de producción. La base habitual quedó intacta. Evidencia: [reporte](evidence/recovery-2026-12-04.json).
 
 ## Antes de migrar
 
@@ -27,11 +27,11 @@ La estrategia inicial es restaurar el respaldo verificado en una base separada y
 
 Si una migración falla, mantener las escrituras suspendidas, conservar logs sin secretos y comparar el estado real con el respaldo. Validar la base restaurada antes de cambiar la conexión de la app. Conservar la base fallida para análisis en lugar de sobrescribirla. No descartar escrituras posteriores al respaldo sin resolver expresamente su conservación.
 
-## Evidencia necesaria para cerrar 2.1
+## Evidencia del ensayo técnico de 2.1
 
 - Registro de instalación 001–004 en base limpia, hashes y resultados.
 - PASS del verificador y recorrido API en esa base.
 - Respaldo restaurado en otra base aislada, estructura y datos del ensayo comprobados.
 - Prueba de arranque de la versión del código correspondiente y duración observada de recuperación.
 
-La verificación de solo lectura realizada sobre `mycar` el 4/12 acredita su estructura actual; no sustituye estas evidencias.
+El ensayo se reproduce con `npm run verify:recovery` en Windows con MySQL Server 8.0 instalado. Inicia una instancia temporal usando un puerto libre, carpeta `.mysql-recovery*` y credencial aleatoria, y la apaga al finalizar. Guarda dump y configuración solo en esa carpeta ignorada por Git; el informe público contiene resultados y hashes, sin credenciales ni filas. Usa la clave pública RSA local fijada para autenticar sin habilitar su descarga automática. No lee backend/.env ni conecta con MYSQL80. Requiere acceso a Wikimedia Commons para la prueba de fotos. La recuperación de una base de producción debe ensayarse con su tamaño y condiciones reales; este resultado cubre una base QA pequeña.

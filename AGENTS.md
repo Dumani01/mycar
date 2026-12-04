@@ -12,7 +12,7 @@ El footer vigente es Prism Silk: solo la seda animada, sin `.psf-frame`, marca, 
 
 Las cuentas autenticadas conectan identidad, vehículos, fotos acreditadas, kilometraje declarado, citas, catálogo, presupuestos, equipo, órdenes e historial con API y MySQL real. El resumen y otros paneles locales siguen separados. Consultar `docs/ESTADO_FASES_2026-12-04.md`, `docs/TRAZABILIDAD_ACTUAL_2026-12-04.md` y `database/VERIFICACION_LOCAL_2026-12-04.md` antes de describir el estado; las pruebas de API no acreditan recorrido visual completo.
 
-Trello se actualiza únicamente desde Google Chrome controlando la PC, por preferencia explícita de Bernny del 4/12/2026. No usar el conector de Trello ni el navegador interno para cambios del tablero. GitHub se gestiona mediante Git desde el entorno. Verificar guardado leyendo la tarjeta después y conservar abiertos los criterios incompletos.
+Actualización del 4/12/2026: ante la solicitud posterior de actualizar Trello sin controlar la PC, se verificaron lectura y escritura del conector sobre la tarjeta 2.1. Preferir el conector mientras responda; Google Chrome mediante control de PC queda como alternativa si vuelve a fallar. Esta decisión sustituye la preferencia inicial de usar Chrome exclusivamente. GitHub se gestiona mediante Git desde el entorno. Verificar guardado leyendo la tarjeta después y conservar abiertos los criterios incompletos.
 
 RAG es requisito explícito desde el 4/12/2026: seguir las subfases de `docs/RAG_MYCAR.md`. Todavía no está implementado. No confundir chat, prompts o tarjetas de agentes con recuperación documental real. No afirmar proveedor generativo real, n8n, hardware OBD ni despliegue sin evidencia.
 

@@ -13,8 +13,8 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; edición y recarga del garaje verificadas en UI |
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
-| 2.1 Modelo | En curso | MySQL real: 24 tablas, 35 relaciones, 22 CHECK y migraciones 001-004 verificados con verify:schema; procedimiento de restauración documentado, ensayo aislado pendiente |
-| 2.2 Identidad | En curso | Auth y empleados conectados; prueba API/MySQL PASS; recuperación y recorrido visual pendientes |
+| 2.1 Modelo | En revisión | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; evidencia en database/evidence/recovery-2026-12-04.json |
+| 2.2 Identidad | En curso | Auth y empleados conectados; cambio de contraseña y revocación de sesiones API/MySQL y UI PASS. Recuperación por correo y recorrido completo de roles pendientes |
 | 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
 | 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |
 | 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |

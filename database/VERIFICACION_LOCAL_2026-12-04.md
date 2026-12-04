@@ -39,3 +39,7 @@ Ejecución qa1796407716538: PASS. La API persistió 12000 km declarados, rechaz�
 ## Comprobación visual posterior
 
 Las revisiones visuales de fotos y kilometraje mencionadas arriba como pendientes se realizaron después en el garaje autenticado: ejecución visual1796417791340 PASS. Se cambiaron foto y 12000 a 13000 km desde los botones de la página y se verificó persistencia al recargar; 390/1440 px, claro/oscuro. Evidencia y límites en `docs/VERIFICACION_GARAJE_UI_2026-12-04.md`. El recorrido visual completo del taller sigue pendiente.
+
+## Ensayo aislado y restauración
+
+`npm run verify:recovery`: PASS recovery1796422152058, 4/12/2026 22:09 UTC. Instancia separada MySQL 8.0.46; instalación limpia 001–004, esquema y recorrido API PASS, exportación consistente con mysqldump y restauración en otra base. Todas las filas de las 24 tablas coinciden por hash. Login y garaje sobre API restaurada PASS; SQL de restauración observado en 784 ms con datos QA pequeños. La base habitual no fue modificada. Reporte: `database/evidence/recovery-2026-12-04.json`; procedimiento: `database/MIGRACION_Y_RESTAURACION.md`. Los secretos y el dump están excluidos de Git.

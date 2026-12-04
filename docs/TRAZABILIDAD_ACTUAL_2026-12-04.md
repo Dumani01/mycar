@@ -8,7 +8,7 @@
 | RF-02 | Perfil local | Recuperación y perfil persistente |
 | RF-03 | Alta de mecánicos por administrador; prueba real | Gestión completa de personal y UI |
 | RF-04 | Vehículos API; titularidad comprobada en MySQL | Edición y recorrido visual |
-| RF-05 | Kilometraje declarado en API/SQL y garaje autenticado; prueba real rechaza retroceso y acceso ajeno | Recorrido visual y gestión de rectificaciones |
+| RF-05 | Kilometraje declarado en API/SQL y garaje autenticado; prueba real rechaza retroceso y acceso ajeno | Garaje UI y recarga verificados; gestión de rectificaciones pendiente |
 | RF-06 | VIN vPIC desde backend; pruebas válidas/vacías/fallo | Recorrido visual del formulario |
 | RF-07 | Reserva de cita persistente; 24 h, un puesto | Cancelación y reprogramación |
 | RF-08 | Confirmación administrativa persistente | Recorrido visual y cambios de agenda |
@@ -29,7 +29,7 @@
 | RF-23 | Vista OBD-II beta sin datos | Adaptador, conexión y lectura real |
 | RNF-01 | bcrypt/JWT, cookie, CSRF y titularidad probados | Recuperación, expiración y revisión integral |
 | RNF-02 | Configuración en .env excluida de Git; usuario DB limitado | Revisión de seguridad y paquete final |
-| RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Migración/rollback formal y 3FN revisada |
+| RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Instalación/restauración aislada y datos comparados PASS; revisión final de 3FN pendiente |
 | RNF-04 | CSS responsive y revisiones anteriores | Capturas nuevas de todas las vistas |
 | RNF-05 | Foco/teclado y movimiento reducido parciales | Auditoría integral |
 | RNF-06 | VIN con timeout y entrada manual; chat con errores | Revisión integral de integraciones |

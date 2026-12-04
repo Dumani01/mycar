@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "run": "recovery1796422152058",
+  "verifiedAt": "2026-12-04T22:09:26.523Z",
+  "isolatedInstance": true,
+  "normalDatabaseUntouched": true,
+  "migrations": [
+    {
+      "file": "001_initial.sql",
+      "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0",
+      "result": "PASS"
+    },
+    {
+      "file": "002_appointment_holds.sql",
+      "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491",
+      "result": "PASS"
+    },
+    {
+      "file": "003_estimate_details.sql",
+      "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f",
+      "result": "PASS"
+    },
+    {
+      "file": "004_vehicle_variant.sql",
+      "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865",
+      "result": "PASS"
+    }
+  ],
+  "schemaBefore": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-04T22:09:18.936Z",
+    "tables": 24,
+    "foreignKeys": 35,
+    "enforcedChecks": 22,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      }
+    ]
+  },
+  "schemaAfter": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-04T22:09:26.247Z",
+    "tables": 24,
+    "foreignKeys": 35,
+    "enforcedChecks": 22,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      }
+    ]
+  },
+  "apiFlow": "{\n  \"run\": \"qa1796422159351\",\n  \"database\": \"mycar_rehearsal\",\n  \"result\": \"PASS\",\n  \"orderId\": \"b3c8796f-274d-4006-bffa-b3140845036b\",\n  \"maintenanceRecords\": 1,\n  \"passwordChangeAndSessionInvalidation\": true,\n  \"scope\": \"API + MySQL real; interfaz visual pendiente\"\n}",
+  "restoredDataRows": {
+    "ai_executions": 0,
+    "appointments": 1,
+    "audit_events": 0,
+    "consents": 0,
+    "currencies": 2,
+    "estimate_lines": 1,
+    "estimates": 1,
+    "integration_logs": 0,
+    "maintenance_records": 1,
+    "mileage_readings": 1,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "policy_versions": 0,
+    "privacy_requests": 0,
+    "roles": 3,
+    "service_catalog": 1,
+    "service_prices": 2,
+    "service_requests": 1,
+    "user_roles": 5,
+    "users": 5,
+    "vehicles": 2,
+    "work_order_checks": 3,
+    "work_orders": 1,
+    "workflow_executions": 0
+  },
+  "backupSha256": "a6dd0f452cc340a6018d442673b84487a367b6b98bcad8e9561c8e4edac529ed",
+  "restoreMs": 784,
+  "restoredApiLoginAndGarage": true,
+  "totalMs": 14465
+}
