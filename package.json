@@ -15,7 +15,8 @@
     "verify:recovery": "node scripts/verify-migration-recovery.mjs",
     "verify:password-ui": "node --env-file-if-exists=backend/.env scripts/verify-password-ui.mjs",
     "verify:crm-reports-ui": "node --env-file-if-exists=backend/.env scripts/verify-crm-reports-ui.mjs",
-    "verify:agenda-ui": "node --env-file-if-exists=backend/.env scripts/verify-appointment-changes-ui.mjs"
+    "verify:agenda-ui": "node --env-file-if-exists=backend/.env scripts/verify-appointment-changes-ui.mjs",
+    "verify:supplements-ui": "node --env-file-if-exists=backend/.env scripts/verify-supplements-ui.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

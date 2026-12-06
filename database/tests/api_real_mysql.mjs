@@ -59,6 +59,7 @@ try{
   await call(`/api/work-orders/${order.id}/start`,{method:'POST',cookie:mech});
   await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech,expected:409});
   await call(`/api/work-orders/${order.id}/progress`,{method:'PUT',cookie:mech,body:{notes:`QA ${run}: comprobación completa`,completedPositions:[1,2,3]}});
+  let raceReady=false;
   if(process.env.MYCAR_SUPPLEMENTS_ENABLED==='true'){
     const path=`/api/work-orders/${order.id}/supplements`,clientKey=randomUUID();
     const body={clientKey,reason:'Pieza adicional detectada en inspección',lines:[{serviceId:service.id,quantity:2,unitPrice:'0.01'}]};
@@ -85,8 +86,16 @@ try{
     const list=(await call(path,{cookie:ana})).data.supplements;
     assert.equal(list.length,4);assert.equal(list.find(s=>s.id===expired.id).status,'superseded');
     assert.equal((await call(`/api/requests/${request.id}/estimates`,{cookie:ana})).data.estimates[0].total,'1130.00');
+    const raceBody={...body,clientKey:randomUUID()};
+    const [created,ready]=await Promise.all([
+      fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-mycar-request':'same-origin',cookie:admin},body:JSON.stringify(raceBody)}),
+      fetch(`${base}/api/work-orders/${order.id}/ready`,{method:'POST',headers:{'x-mycar-request':'same-origin',cookie:mech}})
+    ]);
+    assert.ok(created.status===201&&ready.status===409||created.status===409&&ready.status===200,'Emisión y paso a listo deben excluirse bajo el bloqueo de orden.');
+    raceReady=ready.status===200;
+    if(created.status===201){const pending=(await created.json()).supplement;await call(`${path}/${pending.id}/decision`,{method:'POST',cookie:ana,body:{decision:'rejected'}});}
   }
-  await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech});
+  if(!raceReady)await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech});
   await call(`/api/work-orders/${order.id}/close`,{method:'POST',cookie:admin});
   assert.equal((await call(`/api/work-orders/${order.id}/close`,{method:'POST',cookie:admin})).data.order.alreadyClosed,true);
   assert.equal((await call('/api/work-orders',{cookie:bea})).data.orders.length,0);
