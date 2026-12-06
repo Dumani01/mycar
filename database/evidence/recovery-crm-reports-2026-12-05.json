@@ -1,0 +1,147 @@
+{
+  "result": "PASS",
+  "run": "recovery1796515324809",
+  "verifiedAt": "2026-12-06T00:02:45.798Z",
+  "isolatedInstance": true,
+  "normalDatabaseUntouched": true,
+  "migrations": [
+    {
+      "file": "001_initial.sql",
+      "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0",
+      "result": "PASS"
+    },
+    {
+      "file": "002_appointment_holds.sql",
+      "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491",
+      "result": "PASS"
+    },
+    {
+      "file": "003_estimate_details.sql",
+      "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f",
+      "result": "PASS"
+    },
+    {
+      "file": "004_vehicle_variant.sql",
+      "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865",
+      "result": "PASS"
+    },
+    {
+      "file": "005_crm.sql",
+      "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521",
+      "result": "PASS"
+    },
+    {
+      "file": "006_bug_reports.sql",
+      "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a",
+      "result": "PASS"
+    }
+  ],
+  "schemaBefore": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-06T00:02:21.189Z",
+    "tables": 27,
+    "foreignKeys": 41,
+    "enforcedChecks": 30,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      },
+      {
+        "file": "005_crm.sql",
+        "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521"
+      },
+      {
+        "file": "006_bug_reports.sql",
+        "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a"
+      }
+    ]
+  },
+  "schemaAfter": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-06T00:02:45.086Z",
+    "tables": 27,
+    "foreignKeys": 41,
+    "enforcedChecks": 30,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      },
+      {
+        "file": "005_crm.sql",
+        "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521"
+      },
+      {
+        "file": "006_bug_reports.sql",
+        "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a"
+      }
+    ]
+  },
+  "apiFlow": "{\n  \"run\": \"qa1796515343150\",\n  \"database\": \"mycar_rehearsal\",\n  \"result\": \"PASS\",\n  \"orderId\": \"0ecbe93d-206a-4cf7-a86a-5472807f9974\",\n  \"maintenanceRecords\": 1,\n  \"passwordChangeAndSessionInvalidation\": true,\n  \"scope\": \"API + MySQL real; interfaz visual pendiente\"\n}",
+  "crmFlow": "{\"result\":\"PASS\",\"run\":\"crm1796515352409\",\"database\":\"mycar_rehearsal\",\"adminOnly\":true,\"accountDirectory\":true,\"plateSearch\":true,\"prospectAndLink\":true,\"notesAndTasks\":true,\"completionIdempotent\":true,\"audit\":true}",
+  "reportFlow": "{\"result\":\"PASS\",\"run\":\"reports1796515357219\",\"textPreserved\":true,\"sqlNotExecuted\":true,\"ownReportsOnly\":true,\"adminStatus\":true,\"csrf\":true,\"validation\":true,\"idempotency\":true,\"concurrentRateLimit\":true}",
+  "restoredDataRows": {
+    "ai_executions": 0,
+    "appointments": 1,
+    "audit_events": 14,
+    "bug_reports": 6,
+    "consents": 0,
+    "crm_activities": 2,
+    "crm_contacts": 2,
+    "currencies": 2,
+    "estimate_lines": 1,
+    "estimates": 1,
+    "integration_logs": 0,
+    "maintenance_records": 1,
+    "mileage_readings": 1,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "policy_versions": 0,
+    "privacy_requests": 0,
+    "roles": 3,
+    "service_catalog": 1,
+    "service_prices": 2,
+    "service_requests": 1,
+    "user_roles": 13,
+    "users": 13,
+    "vehicles": 3,
+    "work_order_checks": 3,
+    "work_orders": 1,
+    "workflow_executions": 0
+  },
+  "backupSha256": "c0197f10e422fc116d1cdbef00091be093803a98d0c88bb589504dd2d3021de9",
+  "restoreMs": 1802,
+  "restoredApiLoginAndGarage": true,
+  "totalMs": 40989
+}

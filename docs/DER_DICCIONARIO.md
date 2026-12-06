@@ -531,3 +531,15 @@ Revisión del modelo 001–004 bajo las reglas documentadas de MyCar, no una pru
 ### Integridad fuera de la normalización
 
 La 3FN no acredita autorización ni reglas temporales. Titularidad, roles, estados, solapamientos y cierre idempotente se comprobaron con API/MySQL real; suplementos y cancelación/reprogramación siguen pendientes en 2.3. Las tablas de privacidad e integraciones aún no acreditan implementación de sus servicios. No se han activado purgas de retención ni datos OBD reales.
+
+## Ampliación 005–006: CRM y reportes (5/12/2026)
+
+La base actual contiene 27 tablas, 197 campos, 41 relaciones y 30 CHECK activos, verificados contra MySQL. El cierre histórico del modelo 001–004 conserva su evidencia; esta ampliación incorpora tres entidades:
+
+| Tabla | Campos y claves | Dependencias |
+| --- | --- | --- |
+| crm_contacts | id PK; user_id FK/único opcional; full_name, email único opcional, phone; stage; created_by FK; created_at, updated_at | Prospecto con identidad propia o ficha de usuario con identidad consultada en users, nunca ambas. Etapa y creación pertenecen a la ficha |
+| crm_activities | id PK; contact_id FK; kind, title, body, due_at; completed_at, completed_by FK; created_by FK; created_at | Actividad individual del contacto. Nota sin vencimiento; tarea con vencimiento y autor de cierre. No se repite la identidad del contacto |
+| bug_reports | id PK; reporter_id FK; client_key; title, description, category, status; created_at, updated_at | Reporte por id y clave alternativa usuario/reintento. Texto plano y estado por reporte; no se copia identidad del usuario |
+
+No se introducen grupos repetidos ni dependencias parciales sobre las claves alternativas bajo estas reglas. Las listas de vehículos/servicios del CRM son consultas a entidades existentes. Referencia ejecutable: migraciones 005 y 006; evidencia de instalación y restauración: `database/evidence/recovery-crm-reports-2026-12-05.json`.

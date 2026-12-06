@@ -1,6 +1,6 @@
 # Estado de fases MyCar
 
-Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositorio, MySQL local y Trello.
+Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del corte inicial). Corte de sincronización entre repositorio, MySQL local y Trello.
 
 | Fase | Estado | Evidencia y pendiente principal |
 | --- | --- | --- |
@@ -16,13 +16,14 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 | 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
 | 2.2 Identidad | En curso | Auth y empleados conectados; cambio de contraseña y revocación de sesiones API/MySQL y UI PASS. Recuperación por correo y recorrido completo de roles pendientes |
 | 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
-| 2.4 Privacidad/reportes | Pendiente | Política persistente, consentimiento, retención, auditoría e indicadores SQL |
+| 2.4 Privacidad/reportes | Parcial | Reportes de problemas privados y auditados implementados. Consentimiento, retención, privacidad e indicadores globales siguen pendientes |
+| 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
 | 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
 | 3.2 Agentes y RAG | Pendiente | RAG confirmado el 4/12; subfases y permisos en RAG_MYCAR.md. Ocho agentes descritos; recuperación documental y servicios independientes sin implementar |
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | Última suite: 34 pruebas/build; prueba adicional API/MySQL; UI/accesibilidad integral pendiente |
+| 4.1 Calidad | Parcial | Última suite: 35 pruebas/build; prueba adicional API/MySQL; UI/accesibilidad integral pendiente |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
@@ -35,3 +36,5 @@ Actualizado el 4 de diciembre de 2026. Corte de sincronización entre repositori
 - Trello: https://trello.com/b/SjD3GAOY/mycar. 2.1 cierra el alcance del modelo 001–004; 2.2 y 2.3 siguen abiertas. Las funciones de esas fases no se consideran completas por cerrar el modelo.
 
 Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
+
+Ampliación 005–006: base actual de 27 tablas, 197 campos, 41 relaciones y 30 CHECK. Ver docs/CRM_Y_REPORTES_2026-12-05.md y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004.

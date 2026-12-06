@@ -40,3 +40,7 @@
 | RNF-11 | Retención de 12 meses decidida | Inicio del plazo, excepciones y ejecución |
 
 Evidencia principal: `database/VERIFICACION_LOCAL_2026-12-04.md`, `database/tests/api_real_mysql.mjs`, `tests/`, componentes `ServerGarage`, `ServerRequests`, `ServerWorkOrders`, `ServerTeam` y `ServerCatalog`. La prueba real conserva registros QA y no debe ejecutarse en producción.
+
+## Requisitos adicionales aprobados el 5/12/2026
+
+Por solicitud expresa se añade RF-CRM (directorio administrativo, prospectos, historial de vehículos/servicios, notas y tareas) y RF-REPORTES (formulario autenticado de problemas y bandeja administrativa privada). Implementación y evidencia: docs/CRM_Y_REPORTES_2026-12-05.md. Los 34 requisitos iniciales conservan su numeración; estas ampliaciones no se consideran cierres automáticos de privacidad, integraciones o del flujo de agenda.

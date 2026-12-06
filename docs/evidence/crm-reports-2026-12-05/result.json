@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "run": "ui1796515332509",
+  "crmCreateEditStageNoteTaskReload": true,
+  "accountAndVehicleVisible": true,
+  "reportsOwnerAdmin": true,
+  "reportStatusChanged": true,
+  "storedTextNotExecuted": true,
+  "widths": [
+    1440,
+    390
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "screenshots": 8,
+  "overflow": false,
+  "pageErrors": []
+}

@@ -35,3 +35,7 @@ Si una migración falla, mantener las escrituras suspendidas, conservar logs sin
 - Prueba de arranque de la versión del código correspondiente y duración observada de recuperación.
 
 El ensayo se reproduce con `npm run verify:recovery` en Windows con MySQL Server 8.0 instalado. Inicia una instancia temporal usando un puerto libre, carpeta `.mysql-recovery*` y credencial aleatoria, y la apaga al finalizar. Guarda dump y configuración solo en esa carpeta ignorada por Git; el informe público contiene resultados y hashes, sin credenciales ni filas. Usa la clave pública RSA local fijada para autenticar sin habilitar su descarga automática. No lee backend/.env ni conecta con MYSQL80. Requiere acceso a Wikimedia Commons para la prueba de fotos. La recuperación de una base de producción debe ensayarse con su tamaño y condiciones reales; este resultado cubre una base QA pequeña.
+
+## Ampliación 005–006 verificada el 5/12/2026
+
+El contrato vigente del verificador y del ensayo incluye CRM y reportes: 27 tablas, 197 campos, 41 relaciones y 30 CHECK. La instalación completa 001–006 y restauración se aprobaron en recovery1796515324809. El informe anterior se conserva como prueba histórica 001–004; la evidencia actual está en `evidence/recovery-crm-reports-2026-12-05.json`. Los procedimientos siguen siendo los mismos; cambian el último archivo aplicado y los recuentos esperados. El ensayo también ejecuta las pruebas CRM y reportes, incluida concurrencia del límite de envíos.

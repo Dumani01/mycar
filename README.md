@@ -2,13 +2,15 @@
 
 MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
 
-## Estado verificado el 4 de diciembre de 2026
+## Estado verificado el 5 de diciembre de 2026
 
 La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
 
 La API usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`. Registro, login, sesión y logout están conectados a la página. Las cuentas autenticadas disponen de vehículos, registro inicial por placa con datos manuales, consulta VIN NHTSA, citas, catálogo, presupuestos versionados CRC/USD con IVA 13 %, órdenes e historial mediante API. El administrador crea mecánicos y asigna trabajos aprobados; el mecánico registra checklist y observaciones; el administrador autoriza el cierre. La reserva ocupa un puesto por 24 horas y la propuesta tiene vigencia de 15 días. El resumen y otros paneles locales siguen separados de los datos persistentes.
 
-La base local `mycar` tiene 24 tablas y 35 relaciones; las migraciones 001-004 están aplicadas. El backend ya conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. No acredita todavía una revisión visual completa de todas las pantallas. Faltan recuperación de cuenta, suplementos de trabajo adicional, cancelación/reprogramación, privacidad y retención de 12 meses implementada, agentes, n8n, hardware OBD y despliegue. El código está en `develop`; `main` conserva la versión inicial.
+La base local `mycar` tiene 27 tablas, 197 campos y 41 relaciones; las migraciones 001–006 están aplicadas. El backend ya conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. No acredita todavía una revisión visual completa de todas las pantallas. Faltan recuperación de cuenta, suplementos de trabajo adicional, cancelación/reprogramación, privacidad y retención de 12 meses implementada, agentes, n8n, hardware OBD y despliegue. El código completo está publicado tanto en `develop` como en `main`.
+
+El CRM interno está en **Mi taller → CRM · Clientes**, exclusivo del administrador. Los usuarios autenticados pueden enviar y seguir problemas en **Asistencia → Reportar un problema**; el administrador gestiona la bandeja. Véase [alcance, seguridad y evidencia](docs/CRM_Y_REPORTES_2026-12-05.md).
 
 ## Ejecutar
 
@@ -24,6 +26,7 @@ Abre `http://127.0.0.1:5173/`. El servidor de desarrollo queda activo y muestra 
 Para activar la pasarela de chat en otra terminal:
 
 ```powershell
+# Solo la primera vez, si backend/.env no existe:
 Copy-Item backend/.env.example backend/.env
 npm run api
 ```
@@ -37,7 +40,7 @@ npm test
 npm run build
 ```
 
-La última suite ejecutada pasó 34 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
+La última suite ejecutada pasó 35 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
 
 ## Fuentes y plan
 
