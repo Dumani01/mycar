@@ -38,3 +38,5 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
 
 Ampliaciones 005–008: base actual de 29 tablas, 215 campos, 46 relaciones y 35 CHECK. Ver `docs/CRM_Y_REPORTES_2026-12-05.md`, `docs/AGENDA_Y_SESIONES_2026-12-05.md` y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004. El siguiente incremento del flujo es el desglose adicional con aprobación del propietario; no se considera ejecutable un trabajo nuevo por haber sido detectado.
+
+Avance del 6/12: política de trabajos adicionales implementada y probada, sin endpoints ni SQL/UI conectados todavía. Contrato y secuencia de integración en `docs/ADICIONALES_2026-12-06.md`. La fase 2.3 continúa abierta; este módulo por sí solo no habilita adicionales en la página.
