@@ -5,6 +5,8 @@ import {createDatabase} from '../../backend/auth.mjs';
 
 // Solo SELECT: no aplica migraciones ni modifica datos o permisos.
 const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql','007_appointment_changes.sql','008_auth_sessions.sql'];
+const expanded=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true';
+if(expanded)files.push('009_supplements.sql');
 const migrations=await Promise.all(files.map(async file=>({file,sql:await readFile(new URL(`../migrations/${file}`,import.meta.url),'utf8')})));
 const initial=migrations.map(migration=>migration.sql).join('\n');
 const expectedTables=[...initial.matchAll(/CREATE TABLE (\w+)\s*\(/g)].map(match=>match[1]).sort();
@@ -13,8 +15,8 @@ const expectedRelations=[];
 for(const table of initial.matchAll(/CREATE TABLE (\w+)\s*\(([\s\S]*?)\) ENGINE=InnoDB;/g)){
   for(const relation of table[2].matchAll(/FOREIGN KEY \((\w+)\) REFERENCES (\w+)\((\w+)\)/g))expectedRelations.push(`${table[1]}.${relation[1]}->${relation[2]}.${relation[3]}`);
 }
-assert.equal(expectedTables.length,29,'Revisar expectativas: cambió el contrato de migraciones.');
-assert.equal(expectedRelations.length,46,'Revisar relaciones esperadas.');
+assert.equal(expectedTables.length,expanded?31:29,'Revisar expectativas: cambió el contrato de migraciones.');
+assert.equal(expectedRelations.length,expanded?53:46,'Revisar relaciones esperadas.');
 const db=createDatabase();
 if(!db)throw new Error('Configura la conexión local antes de verificar el esquema.');
 try{
@@ -29,7 +31,7 @@ try{
   assert.deepEqual(checks.map(check=>check.name).sort(),expectedChecks,'Restricciones CHECK distintas.');
   assert.ok(checks.every(check=>check.enforced==='YES'),'Hay restricciones CHECK desactivadas.');
   const [columns]=await db.execute('SELECT TABLE_NAME AS t,COLUMN_NAME AS c,COLUMN_TYPE AS type,IS_NULLABLE AS nullable FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=?',[schema]);
-  assert.equal(columns.length,215,'Revisar campos del contrato 001–008.');
+  assert.equal(columns.length,expanded?240:215,'Revisar campos del contrato 001–008.');
   for(const [name,type,nullable] of [
     ['appointments.expires_at','datetime(3)','YES'],
     ['service_catalog.category','varchar(20)','NO'],

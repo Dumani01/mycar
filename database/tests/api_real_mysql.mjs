@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,randomUUID} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
@@ -59,6 +59,33 @@ try{
   await call(`/api/work-orders/${order.id}/start`,{method:'POST',cookie:mech});
   await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech,expected:409});
   await call(`/api/work-orders/${order.id}/progress`,{method:'PUT',cookie:mech,body:{notes:`QA ${run}: comprobación completa`,completedPositions:[1,2,3]}});
+  if(process.env.MYCAR_SUPPLEMENTS_ENABLED==='true'){
+    const path=`/api/work-orders/${order.id}/supplements`,clientKey=randomUUID();
+    const body={clientKey,reason:'Pieza adicional detectada en inspección',lines:[{serviceId:service.id,quantity:2,unitPrice:'0.01'}]};
+    await call(path,{method:'POST',cookie:mech,body,expected:403});
+    const added=(await call(path,{method:'POST',cookie:admin,body,expected:201})).data.supplement;
+    assert.equal(added.total,'2260.00'); // Ignora precio adulterado del cliente.
+    assert.equal((await call(path,{method:'POST',cookie:admin,body})).data.alreadyCreated,true);
+    await call(path,{cookie:bea,expected:404});
+    await call(`${path}/${added.id}/decision`,{method:'POST',cookie:admin,body:{decision:'approved'},expected:403});
+    await call(`${path}/${added.id}/complete`,{method:'POST',cookie:mech,body:{notes:'Trabajo adicional realizado'},expected:409});
+    await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech,expected:409});
+    const decisions=await Promise.all([1,2].map(()=>call(`${path}/${added.id}/decision`,{method:'POST',cookie:ana,body:{decision:'approved'}})));
+    assert.equal(decisions.filter(r=>r.data.supplement.alreadyDecided).length,1);
+    await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech,expected:409});
+    const completions=await Promise.all([1,2].map(()=>call(`${path}/${added.id}/complete`,{method:'POST',cookie:mech,body:{notes:'Trabajo adicional realizado y revisado'}})));
+    assert.equal(completions.filter(r=>r.data.supplement.alreadyCompleted).length,1);
+    const rejected=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
+    await call(`${path}/${rejected.id}/decision`,{method:'POST',cookie:ana,body:{decision:'rejected',note:'Prefiero otra alternativa'}});
+    const expired=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
+    await db.execute('UPDATE work_order_supplements SET sent_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 2 DAY),valid_until=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 DAY) WHERE id=?',[expired.id]);
+    await call(`${path}/${expired.id}/decision`,{method:'POST',cookie:ana,body:{decision:'approved'},expected:409});
+    const renewed=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
+    await call(`${path}/${renewed.id}/decision`,{method:'POST',cookie:ana,body:{decision:'rejected'}});
+    const list=(await call(path,{cookie:ana})).data.supplements;
+    assert.equal(list.length,4);assert.equal(list.find(s=>s.id===expired.id).status,'superseded');
+    assert.equal((await call(`/api/requests/${request.id}/estimates`,{cookie:ana})).data.estimates[0].total,'1130.00');
+  }
   await call(`/api/work-orders/${order.id}/ready`,{method:'POST',cookie:mech});
   await call(`/api/work-orders/${order.id}/close`,{method:'POST',cookie:admin});
   assert.equal((await call(`/api/work-orders/${order.id}/close`,{method:'POST',cookie:admin})).data.order.alreadyClosed,true);

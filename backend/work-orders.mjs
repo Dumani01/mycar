@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {assertSupplementsResolved} from './supplement-policy.mjs';
 
 const fail=(status,error)=>Object.assign(new Error(error),{status});
 const checks=['Inspección inicial documentada','Trabajo presupuestado realizado','Revisión final completada'];
@@ -13,7 +14,8 @@ async function transaction(db,work){
 
 function sendError(error,res,next){if(error.status)return res.status(error.status).json({error:error.message});next(error);}
 
-export function installWorkOrderRoutes(app,{db,authenticate}){
+export function installWorkOrderRoutes(app,{db,authenticate,supplementsEnabled=false}){
+  const resolved=async(connection,id)=>{if(supplementsEnabled){const [items]=await connection.execute('SELECT status FROM work_order_supplements WHERE work_order_id=?',[id]);assertSupplementsResolved(items);}};
   app.get('/api/mechanics',authenticate,async(req,res,next)=>{
     if(!allowed(req,'administrador'))return res.status(403).json({error:'Solo el administrador puede consultar el equipo.'});
     try{const [rows]=await db.execute("SELECT u.id,u.full_name AS fullName FROM users u JOIN user_roles r ON r.user_id=u.id AND r.role_code='mecanico' WHERE u.is_active=1 ORDER BY u.full_name,u.id");res.json({mechanics:rows});}
@@ -91,6 +93,7 @@ export function installWorkOrderRoutes(app,{db,authenticate}){
       if(current.status!=='in_progress')throw fail(409,'La orden no está en ejecución.');
       const [items]=await connection.execute('SELECT completed_by AS completedBy FROM work_order_checks WHERE work_order_id=?',[current.id]);
       if(items.length===0||items.some(item=>!item.completedBy)||!current.notes?.trim())throw fail(409,'Completa el checklist y las observaciones antes de solicitar el cierre.');
+      await resolved(connection,current.id);
       await connection.execute("UPDATE work_orders SET status='ready',ready_at=UTC_TIMESTAMP(3) WHERE id=?",[current.id]);
       return {id:current.id,status:'ready'};
     });res.json({order});}catch(error){sendError(error,res,next);}
@@ -103,6 +106,7 @@ export function installWorkOrderRoutes(app,{db,authenticate}){
       const current=rows[0];if(!current)throw fail(404,'No se encontró la orden.');
       if(current.status==='closed')return {id:current.id,status:'closed',alreadyClosed:true};
       if(current.status!=='ready')throw fail(409,'El mecánico debe completar y presentar la orden antes del cierre.');
+      await resolved(connection,current.id);
       await connection.execute("UPDATE work_orders SET status='closed',closed_at=UTC_TIMESTAMP(3),closed_by=? WHERE id=?",[req.user.id,current.id]);
       await connection.execute('INSERT INTO maintenance_records (id,work_order_id,summary) VALUES (?,?,?)',[randomUUID(),current.id,current.notes]);
       return {id:current.id,status:'closed',alreadyClosed:false};

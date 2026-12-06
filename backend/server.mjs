@@ -11,8 +11,9 @@ import {installEstimateRoutes} from './estimates.mjs';
 import {installWorkOrderRoutes} from './work-orders.mjs';
 import {installCrmRoutes} from './crm.mjs';
 import {installBugReportRoutes} from './bug-reports.mjs';
+import {installSupplementRoutes} from './supplements.mjs';
 
-export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET}={}){
+export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET,supplementsEnabled=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true'}={}){
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
@@ -21,7 +22,8 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   installAppointmentRoutes(app,{db,authenticate:auth.authenticate});
   installServiceRoutes(app,{db,authenticate:auth.authenticate});
   installEstimateRoutes(app,{db,authenticate:auth.authenticate});
-  installWorkOrderRoutes(app,{db,authenticate:auth.authenticate});
+  installWorkOrderRoutes(app,{db,authenticate:auth.authenticate,supplementsEnabled});
+  if(supplementsEnabled)installSupplementRoutes(app,{db,authenticate:auth.authenticate});
   installCrmRoutes(app,{db,authenticate:auth.authenticate});
   installBugReportRoutes(app,{db,authenticate:auth.authenticate});
   app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
