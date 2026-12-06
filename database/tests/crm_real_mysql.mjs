@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {createDatabase} from '../../backend/auth.mjs';
+import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
+import {createApp} from '../../backend/server.mjs';
+
+// Solo desarrollo: crea cuentas y contactos QA identificables y los conserva.
+const db=createDatabase();assert.ok(db,'Configura MySQL.');
+const run=`crm${Date.now()}`,password=randomBytes(24).toString('hex');let server;
+try{
+  await bootstrapAdmin({db,email:`${run}.admin@example.test`,password,fullName:`QA ${run} Admin`});
+  server=createApp({db,jwtSecret:process.env.JWT_SECRET}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const call=async(path,{method='GET',body,cookie,expected=200}={})=>{
+    const response=await fetch(base+path,{method,headers:{'content-type':'application/json','x-mycar-request':'same-origin',...(cookie?{cookie}:{})},body:body?JSON.stringify(body):undefined});
+    const data=response.status===204?null:await response.json();assert.equal(response.status,expected,`${method} ${path}: ${data?.error||response.status}`);return {data,cookie:response.headers.get('set-cookie')?.split(';')[0]};
+  };
+  const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
+  const admin=await login(`${run}.admin@example.test`);
+  const ownerEmail=`${run}.owner@example.test`;
+  const user=(await call('/api/auth/register',{method:'POST',body:{email:ownerEmail,password,fullName:`QA ${run} Cliente`},expected:201})).data.user;
+  const owner=await login(ownerEmail);
+  await call('/api/staff/mechanics',{method:'POST',cookie:admin,body:{email:`${run}.mech@example.test`,password,fullName:`QA ${run} Mecánico`},expected:201});
+  const mechanic=await login(`${run}.mech@example.test`);
+  await call('/api/crm/contacts',{expected:401});
+  await call('/api/crm/contacts',{cookie:owner,expected:403});
+  await call('/api/crm/contacts',{cookie:mechanic,expected:403});
+  const vehicle=(await call('/api/vehicles',{method:'POST',cookie:owner,body:{make:'Toyota',model:'Corolla',modelYear:2022,plate:run.toUpperCase()},expected:201})).data.vehicle;
+  const found=await call(`/api/crm/contacts?q=${encodeURIComponent(run.toUpperCase())}`,{cookie:admin});
+  assert.ok(found.data.contacts.some(contact=>contact.userId===user.id));
+  const contactId=found.data.contacts.find(contact=>contact.userId===user.id).id;
+  assert.ok((await call(`/api/crm/contacts/${contactId}`,{cookie:admin})).data.vehicles.some(v=>v.id===vehicle.id));
+  await call(`/api/crm/contacts/${contactId}`,{cookie:owner,expected:403});
+  await call(`/api/crm/contacts/${contactId}`,{method:'PATCH',cookie:admin,body:{stage:'seguimiento'}});
+  assert.equal((await call('/api/crm/contacts?stage=seguimiento',{cookie:admin})).data.contacts.some(contact=>contact.id===contactId),true);
+  await call('/api/crm/contacts?offset=-1',{cookie:admin,expected:400});
+  await call(`/api/crm/contacts/${contactId}`,{method:'PATCH',cookie:admin,body:{stage:'inventado'},expected:400});
+  await call('/api/crm/contacts',{method:'POST',cookie:admin,body:{fullName:'Duplicado',email:ownerEmail},expected:409});
+  const prospectEmail=`${run}.prospect@example.test`;
+  const prospect=(await call('/api/crm/contacts',{method:'POST',cookie:admin,body:{fullName:`QA ${run} Prospecto`,email:prospectEmail,phone:'00000000'},expected:201})).data.contact;
+  await call(`/api/crm/contacts/${prospect.id}`,{method:'PUT',cookie:admin,body:{fullName:`QA ${run} Prospecto`,email:prospectEmail,phone:'00000001'}});
+  assert.equal((await call(`/api/crm/contacts/${prospect.id}`,{cookie:admin})).data.contact.phone,'00000001');
+  const note=(await call(`/api/crm/contacts/${prospect.id}/activities`,{method:'POST',cookie:admin,body:{kind:'nota',title:'Consulta de mantenimiento',body:'Nota interna QA'},expected:201})).data.activity;
+  await call(`/api/crm/contacts/${prospect.id}/activities/${note.id}/complete`,{method:'POST',cookie:admin,expected:409});
+  await call(`/api/crm/contacts/${prospect.id}/activities`,{method:'POST',cookie:admin,body:{kind:'tarea',title:'Sin vencimiento'},expected:400});
+  const task=(await call(`/api/crm/contacts/${prospect.id}/activities`,{method:'POST',cookie:admin,body:{kind:'tarea',title:'Llamar para seguimiento',dueAt:'2026-12-01T18:00:00Z'},expected:201})).data.activity;
+  assert.ok((await call('/api/crm/tasks',{cookie:admin})).data.tasks.some(t=>t.id===task.id));
+  await call(`/api/crm/contacts/${contactId}/activities/${task.id}/complete`,{method:'POST',cookie:admin,expected:404});
+  for(let i=0;i<2;i++)await call(`/api/crm/contacts/${prospect.id}/activities/${task.id}/complete`,{method:'POST',cookie:admin,expected:204});
+  assert.ok(!(await call('/api/crm/tasks',{cookie:admin})).data.tasks.some(t=>t.id===task.id));
+  await call(`/api/crm/contacts/${prospect.id}/link`,{method:'POST',cookie:admin,expected:409});
+  const linkedUser=(await call('/api/auth/register',{method:'POST',body:{email:prospectEmail,password,fullName:`QA ${run} Cuenta vinculada`},expected:201})).data.user;
+  await call(`/api/crm/contacts/${prospect.id}/link`,{method:'POST',cookie:admin});
+  const linked=(await call(`/api/crm/contacts/${prospect.id}`,{cookie:admin})).data;
+  assert.equal(linked.contact.userId,linkedUser.id);assert.equal(linked.activities.length,2);assert.equal(linked.contact.fullName,`QA ${run} Cuenta vinculada`);
+  await call(`/api/crm/contacts/${prospect.id}`,{method:'PUT',cookie:admin,body:{fullName:'Cambio indebido'},expected:409});
+  const [events]=await db.execute("SELECT COUNT(*) AS count FROM audit_events WHERE entity_id=? AND action='crm.task.completed'",[prospect.id]);assert.equal(events[0].count,1);
+  const [stored]=await db.execute('SELECT full_name,email,phone FROM crm_contacts WHERE id=?',[prospect.id]);assert.deepEqual(stored[0],{full_name:null,email:null,phone:null});
+  console.log(JSON.stringify({result:'PASS',run,database:process.env.DB_NAME,adminOnly:true,accountDirectory:true,plateSearch:true,prospectAndLink:true,notesAndTasks:true,completionIdempotent:true,audit:true}));
+}finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}

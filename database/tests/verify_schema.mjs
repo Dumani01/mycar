@@ -4,23 +4,23 @@ import {createHash} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
 
 // Solo SELECT: no aplica migraciones ni modifica datos o permisos.
-const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql'];
+const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql'];
 const migrations=await Promise.all(files.map(async file=>({file,sql:await readFile(new URL(`../migrations/${file}`,import.meta.url),'utf8')})));
-const initial=migrations[0].sql;
+const initial=migrations.map(migration=>migration.sql).join('\n');
 const expectedTables=[...initial.matchAll(/CREATE TABLE (\w+)\s*\(/g)].map(match=>match[1]).sort();
 const expectedChecks=migrations.flatMap(({sql})=>[...sql.matchAll(/CONSTRAINT (\w+) CHECK/g)].map(match=>match[1])).sort();
 const expectedRelations=[];
 for(const table of initial.matchAll(/CREATE TABLE (\w+)\s*\(([\s\S]*?)\) ENGINE=InnoDB;/g)){
   for(const relation of table[2].matchAll(/FOREIGN KEY \((\w+)\) REFERENCES (\w+)\((\w+)\)/g))expectedRelations.push(`${table[1]}.${relation[1]}->${relation[2]}.${relation[3]}`);
 }
-assert.equal(expectedTables.length,24,'Revisar expectativas: cambió la migración inicial.');
-assert.equal(expectedRelations.length,35,'Revisar relaciones esperadas.');
+assert.equal(expectedTables.length,27,'Revisar expectativas: cambió el contrato de migraciones.');
+assert.equal(expectedRelations.length,41,'Revisar relaciones esperadas.');
 const db=createDatabase();
 if(!db)throw new Error('Configura la conexión local antes de verificar el esquema.');
 try{
   const [[{schema}]]=await db.query('SELECT DATABASE() AS `schema`');
   const [tables]=await db.execute("SELECT TABLE_NAME AS name,ENGINE AS engine FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_TYPE='BASE TABLE'",[schema]);
-  assert.deepEqual(tables.map(table=>table.name).sort(),expectedTables,'Tablas diferentes de las migraciones 001–004.');
+  assert.deepEqual(tables.map(table=>table.name).sort(),expectedTables,'Tablas diferentes de las migraciones 001–006.');
   assert.ok(tables.every(table=>table.engine==='InnoDB'),'Las tablas deben usar InnoDB.');
   const [relations]=await db.execute('SELECT TABLE_NAME AS t,COLUMN_NAME AS c,REFERENCED_TABLE_NAME AS rt,REFERENCED_COLUMN_NAME AS rc,REFERENCED_TABLE_SCHEMA AS rs FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=? AND REFERENCED_TABLE_NAME IS NOT NULL',[schema]);
   assert.ok(relations.every(relation=>relation.rs===schema),'Relación hacia otra base.');

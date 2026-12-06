@@ -9,6 +9,8 @@ import {installAppointmentRoutes} from './appointments.mjs';
 import {installServiceRoutes} from './services.mjs';
 import {installEstimateRoutes} from './estimates.mjs';
 import {installWorkOrderRoutes} from './work-orders.mjs';
+import {installCrmRoutes} from './crm.mjs';
+import {installBugReportRoutes} from './bug-reports.mjs';
 
 export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET}={}){
   const app=express();
@@ -20,6 +22,8 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   installServiceRoutes(app,{db,authenticate:auth.authenticate});
   installEstimateRoutes(app,{db,authenticate:auth.authenticate});
   installWorkOrderRoutes(app,{db,authenticate:auth.authenticate});
+  installCrmRoutes(app,{db,authenticate:auth.authenticate});
+  installBugReportRoutes(app,{db,authenticate:auth.authenticate});
   app.get('/api/chat/status',(_req,res)=>res.json({configured:Boolean(apiKey&&model),provider:'gemini',scope:'automotive'}));
   const limits=new Map();
   app.post('/api/chat',async(req,res)=>{
