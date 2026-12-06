@@ -6,6 +6,8 @@
 .server-request-meta>span{display:inline-flex;align-items:center;gap:5px}
 .server-request-card>.primary,.server-request-card>.secondary{align-self:flex-start}
 .server-requests-message{color:var(--ring)}
+.server-requests .info-banner{flex-wrap:wrap;overflow-wrap:anywhere}
+.server-requests .info-banner>.secondary{flex-shrink:0}
 .server-estimate-form,.server-estimate{padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary)}
 .server-estimate-form>p,.server-estimate>p{color:var(--muted-foreground);font-size:.85rem}
 .server-estimate-item{display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -16,3 +18,18 @@
 .server-estimate-totals{flex-wrap:wrap;color:var(--ring)}
 .server-assignment{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:14px}
 .server-assignment label{min-width:220px}
+.appointment-changes{border-top:1px solid var(--border);padding-top:20px;margin-top:4px;min-width:0}
+.appointment-changes-heading,.appointment-change-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.appointment-changes-heading h4{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0}
+.appointment-change-form,.appointment-change-decision{margin-top:16px;max-width:720px}
+.appointment-change-form>p,.appointment-change-help,.appointment-change-history small{color:var(--muted-foreground);line-height:1.6;font-size:.875rem}
+.appointment-change-status{display:flex;align-items:center;gap:8px}
+.appointment-change-message{color:var(--foreground);line-height:1.6}
+.appointment-change-notice{border:1px solid var(--ring);border-radius:var(--radius);padding:12px 16px;line-height:1.6}
+.appointment-change-form>.primary{justify-self:start}
+.appointment-change-history{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:20px}
+.appointment-change-history>li{padding-top:16px;border-top:1px solid var(--border);min-width:0}
+.appointment-change-history small{display:block;margin-top:10px}
+.appointment-change-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.appointment-change-decision .dialog-actions{justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:540px){.appointment-changes-heading{align-items:stretch;flex-direction:column}.appointment-changes-heading>.secondary{align-self:start}.appointment-change-summary{align-items:flex-start;flex-direction:column}.appointment-change-form input,.appointment-change-form select,.appointment-change-form textarea,.appointment-change-decision textarea{font-size:16px;min-width:0}.appointment-change-decision .dialog-actions{align-items:stretch;flex-direction:column}}
