@@ -42,7 +42,8 @@ Pendiente para cerrar 2.3.2: aplicar/verificar 009 en la base habitual, interfaz
 
 ## Verificación del incremento
 
-`node --experimental-strip-types --test tests/supplement-policy.test.ts`: cuatro pruebas PASS con casos de titular ajeno, administrador intentando aprobar, mecánico ajeno, ejecución anticipada, orden cerrada/asignada, moneda distinta, precios/cantidades inválidos, partidas duplicadas, IVA, vencimiento e idempotencia. Compilación PASS. Estas pruebas no acreditan persistencia ni funcionamiento visual.
+
+ode --experimental-strip-types --test tests/supplement-policy.test.ts`: cuatro pruebas PASS con casos de titular ajeno, administrador intentando aprobar, mecánico ajeno, ejecución anticipada, orden cerrada/asignada, moneda distinta, precios/cantidades inválidos, partidas duplicadas, IVA, vencimiento e idempotencia. Compilación PASS. Estas pruebas no acreditan persistencia ni funcionamiento visual.
 
 ## Integración local y visual verificada
 
@@ -51,4 +52,6 @@ Pendiente para cerrar 2.3.2: aplicar/verificar 009 en la base habitual, interfaz
 verify:supplements-ui crea cuentas y orden QA nuevas, propone desde UI, aprueba con titular, documenta con mecánico y cierra con administrador; verifica un único historial SQL. Doce capturas cubren tres roles, dos temas y 390/1440 px. El cierre queda deshabilitado con pendientes o fallo de consulta; se ofrece Reintentar adicionales. Impeccable detect estático sin hallazgos y revisión de capturas realizadas; no acredita accesibilidad global ni teléfono físico.
 
 La prueba API/MySQL añade competencia entre emisión adicional y paso a listo: solo una operación puede ganar, nunca se acepta una propuesta en una orden lista ni se habilita cierre con una propuesta nueva pendiente. La fase global 2.3 conserva sus demás criterios.
-`nEvidencia final: UI qa1796600135107 PASS (12 capturas y fallo controlado de lectura con bloqueo/reintento), docs/evidence/supplements-2026-12-06/result.json. Recuperación con carrera de emisión/paso a listo: recovery1796600135545 PASS, database/evidence/recovery-supplements-ui-2026-12-06.json. Suite 47/47 y build PASS. El módulo 2.3.2 queda implementado en local; no implica cierre de la fase 2.3 completa.`n
+
+Evidencia final: UI qa1796600135107 PASS (12 capturas y fallo controlado de lectura con bloqueo/reintento), docs/evidence/supplements-2026-12-06/result.json. Recuperación con carrera de emisión/paso a listo: recovery1796600135545 PASS, database/evidence/recovery-supplements-ui-2026-12-06.json. Suite 47/47 y build PASS. El módulo 2.3.2 queda implementado en local; no implica cierre de la fase 2.3 completa.
+
