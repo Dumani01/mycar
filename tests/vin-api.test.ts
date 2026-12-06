@@ -58,6 +58,7 @@ test('upstream timeout, HTTP failure and malformed JSON are classified',async()=
 
 test('VIN endpoint requires authentication and offers manual entry on invalid or failed lookup',async()=>{
   const db={execute:async(sql)=>{
+    if(sql.startsWith('SELECT id FROM auth_sessions'))return [[{id:'00000000-0000-4000-8000-000000000001'}],[]];
     if(sql.startsWith('SELECT id,email'))return [[{id:'owner-1',email:'owner@example.test',full_name:'Owner',is_active:1,password_hash:'fixture-hash'}],[]];
     if(sql.startsWith('SELECT role_code'))return [[{role_code:'propietario'}],[]];
     throw new Error(`Unexpected SQL: ${sql}`);
@@ -70,7 +71,7 @@ test('VIN endpoint requires authentication and offers manual entry on invalid or
   const server=app.listen(0,'127.0.0.1');
   await new Promise(resolve=>server.once('listening',resolve));
   const base=`http://127.0.0.1:${server.address().port}`;
-  const token=jwt.sign({sub:'owner-1',credential:createHmac('sha256',secret).update('fixture-hash').digest('hex')},secret,{issuer:'mycar',audience:'mycar-web'});
+  const token=jwt.sign({sub:'owner-1',jti:'00000000-0000-4000-8000-000000000001',credential:createHmac('sha256',secret).update('fixture-hash').digest('hex')},secret,{issuer:'mycar',audience:'mycar-web'});
   const get=(path)=>fetch(base+path,{headers:{authorization:`Bearer ${token}`}});
   try{
     assert.equal((await fetch(`${base}/api/vin/${VIN}`)).status,401);

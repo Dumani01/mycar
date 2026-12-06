@@ -12,6 +12,7 @@ function fakeDatabase(){
   const order={id:null,mechanicId:ids.mechanic,status:null,notes:null,checks:[]};
   let records=0;
   const execute=async(sql,params=[])=>{
+    if(sql.startsWith('SELECT id FROM auth_sessions'))return [[{id:params[0]}],[]];
     if(sql.startsWith('SELECT id,email,full_name'))return [[{id:params[0],email:'user@example.test',full_name:'Test',is_active:1,password_hash:'fixture-hash'}],[]];
     if(sql.startsWith('SELECT role_code'))return [[{role_code:Object.keys(ids).find(key=>ids[key]===params[0])==='admin'?'administrador':Object.keys(ids).find(key=>ids[key]===params[0])==='mechanic'?'mecanico':'propietario'}],[]];
     if(sql.startsWith('SELECT id,request_id AS requestId,status FROM estimates'))return [[{id:estimateId,requestId:'request-1',status:'approved'}],[]];
@@ -44,7 +45,7 @@ test('asignación, ejecución y cierre respetan rol, checklist e idempotencia',a
   const server=createApp({db:fake.db,jwtSecret:secret}).listen(0,'127.0.0.1');
   await new Promise(resolve=>server.once('listening',resolve));
   const base=`http://127.0.0.1:${server.address().port}`;
-  const call=(path,role,body,method='POST')=>fetch(base+path,{method,headers:{authorization:`Bearer ${jwt.sign({sub:ids[role],credential:createHmac('sha256',secret).update('fixture-hash').digest('hex')},secret,{issuer:'mycar',audience:'mycar-web'})}`,'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+  const call=(path,role,body,method='POST')=>fetch(base+path,{method,headers:{authorization:`Bearer ${jwt.sign({sub:ids[role],jti:ids[role],credential:createHmac('sha256',secret).update('fixture-hash').digest('hex')},secret,{issuer:'mycar',audience:'mycar-web'})}`,'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
   try{
     assert.equal((await call(`/api/estimates/${estimateId}/work-order`,'owner',{mechanicId:ids.mechanic})).status,403);
     assert.equal((await call(`/api/estimates/${estimateId}/work-order`,'admin',{mechanicId:ids.owner})).status,422);
