@@ -44,7 +44,7 @@ try{
   }
   assert.ok(admin,`Tiempo de espera agotado para MySQL aislado (${lastConnectionCode}).`);
   await admin.query(`CREATE DATABASE ${source} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; CREATE DATABASE ${target} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; USE ${source};`);
-  const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql'];
+  const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql','007_appointment_changes.sql','008_auth_sessions.sql'];
   const migrations=[];
   for(const file of files){const sql=await readFile(join(root,'database','migrations',file),'utf8');await admin.query(sql);migrations.push({file,sha256:createHash('sha256').update(sql).digest('hex'),result:'PASS'});}
   const env={...process.env,DB_HOST:'127.0.0.1',DB_PORT:String(port),DB_USER:'root',DB_PASSWORD:password,DB_NAME:source,DB_SERVER_PUBLIC_KEY:serverPublicKey,JWT_SECRET:secret};
@@ -55,6 +55,10 @@ try{
   assert.match(crmFlow,/PASS/,'No se completó el recorrido CRM.');
   const reportFlow=await execute(process.execPath,['database/tests/bug_reports_real_mysql.mjs'],{env});
   assert.match(reportFlow,/PASS/,'No se completó el recorrido de reportes.');
+  const appointmentFlow=await execute(process.execPath,['database/tests/appointment_changes_real_mysql.mjs'],{env});
+  assert.match(appointmentFlow,/PASS/,'No se completó el recorrido de cambios de agenda.');
+  const sessionFlow=await execute(process.execPath,['database/tests/auth_sessions_real_mysql.mjs'],{env});
+  assert.match(sessionFlow,/PASS/,'No se completó la verificación de sesiones revocables.');
   const launch=async(database)=>{
     const db=mysql.createPool({host:'127.0.0.1',port,user:'root',password,serverPublicKey,database,timezone:'Z'});
     const server=createApp({db,jwtSecret:secret}).listen(0,'127.0.0.1');
@@ -93,7 +97,7 @@ try{
   const restoredLogin=await call(restoredApp,'/api/auth/login',{email,password:qaPassword});
   const restoredGarage=await call(restoredApp,'/api/vehicles',null,restoredLogin.cookie);
   assert.equal(restoredGarage.data.vehicles[0].plate,run.toUpperCase());
-  const report={result:'PASS',run,verifiedAt:new Date().toISOString(),isolatedInstance:true,normalDatabaseUntouched:true,migrations,schemaBefore,schemaAfter,apiFlow:flow.trim(),crmFlow:crmFlow.trim(),reportFlow:reportFlow.trim(),restoredDataRows:counts,backupSha256:createHash('sha256').update(dump).digest('hex'),restoreMs,restoredApiLoginAndGarage:true,totalMs:Date.now()-started};
+  const report={result:'PASS',run,verifiedAt:new Date().toISOString(),isolatedInstance:true,normalDatabaseUntouched:true,migrations,schemaBefore,schemaAfter,apiFlow:flow.trim(),crmFlow:crmFlow.trim(),reportFlow:reportFlow.trim(),appointmentFlow:appointmentFlow.trim(),sessionFlow:sessionFlow.trim(),restoredDataRows:counts,backupSha256:createHash('sha256').update(dump).digest('hex'),restoreMs,restoredApiLoginAndGarage:true,totalMs:Date.now()-started};
   await mkdir('docs/qa',{recursive:true});await writeFile(`docs/qa/${run}.json`,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
 }finally{

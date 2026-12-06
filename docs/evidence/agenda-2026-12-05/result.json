@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "run": "agenda1796517974668",
+  "requestId": "fa3cb1b4-14b2-4c5d-ac24-3f26b3a64f9e",
+  "ownerRequested": true,
+  "originalHeldUntilDecision": true,
+  "rejectionPreservedSchedule": true,
+  "rescheduleApprovedAndReloaded": true,
+  "cancellationApproved": true,
+  "unknownEstimatesBlockChanges": true,
+  "adminRejectionRemainsAvailable": true,
+  "staleAgendaBlocksActionsAndRetries": true,
+  "expiredConfirmationDisabled": true,
+  "screenshots": 8,
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "widths": [
+    1440,
+    390
+  ],
+  "pageErrors": []
+}

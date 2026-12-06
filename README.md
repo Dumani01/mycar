@@ -8,7 +8,7 @@ La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y t
 
 La API usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`. Registro, login, sesión y logout están conectados a la página. Las cuentas autenticadas disponen de vehículos, registro inicial por placa con datos manuales, consulta VIN NHTSA, citas, catálogo, presupuestos versionados CRC/USD con IVA 13 %, órdenes e historial mediante API. El administrador crea mecánicos y asigna trabajos aprobados; el mecánico registra checklist y observaciones; el administrador autoriza el cierre. La reserva ocupa un puesto por 24 horas y la propuesta tiene vigencia de 15 días. El resumen y otros paneles locales siguen separados de los datos persistentes.
 
-La base local `mycar` tiene 27 tablas, 197 campos y 41 relaciones; las migraciones 001–006 están aplicadas. El backend ya conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. No acredita todavía una revisión visual completa de todas las pantallas. Faltan recuperación de cuenta, suplementos de trabajo adicional, cancelación/reprogramación, privacidad y retención de 12 meses implementada, agentes, n8n, hardware OBD y despliegue. El código completo está publicado tanto en `develop` como en `main`.
+La base local `mycar` tiene 29 tablas, 215 campos, 46 relaciones y 35 CHECK; las migraciones 001–008 están aplicadas. El backend conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. El propietario ya puede solicitar cancelación o reprogramación; el administrador decide y se conserva el horario hasta su aprobación. Las sesiones se revocan en SQL al salir o cambiar contraseña; el acceso tiene límites de intentos por proceso. Véase [agenda, sesiones y evidencia](docs/AGENDA_Y_SESIONES_2026-12-05.md). Faltan recuperación de cuenta por correo, suplementos de trabajo adicional, recorrido visual completo por roles, privacidad y retención de 12 meses implementada, RAG, agentes, n8n, hardware OBD y despliegue. El código completo está publicado tanto en `develop` como en `main`.
 
 El CRM interno está en **Mi taller → CRM · Clientes**, exclusivo del administrador. Los usuarios autenticados pueden enviar y seguir problemas en **Asistencia → Reportar un problema**; el administrador gestiona la bandeja. Véase [alcance, seguridad y evidencia](docs/CRM_Y_REPORTES_2026-12-05.md).
 
@@ -27,7 +27,7 @@ Para activar la pasarela de chat en otra terminal:
 
 ```powershell
 # Solo la primera vez, si backend/.env no existe:
-Copy-Item backend/.env.example backend/.env
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 npm run api
 ```
 
@@ -40,7 +40,7 @@ npm test
 npm run build
 ```
 
-La última suite ejecutada pasó 35 pruebas y la compilación. El 04/12/2026 también pasó `node --env-file=backend/.env database/tests/api_real_mysql.mjs`: credenciales inválidas, titularidad cruzada, reserva, presupuesto, aprobación, asignación, ejecución y cierre sobre MySQL real. Esta prueba crea registros QA identificables y debe ejecutarse únicamente en una base de desarrollo. Evidencia en [verificación local](database/VERIFICACION_LOCAL_2026-12-04.md).
+La última suite ejecutada pasó 43 pruebas y la compilación. El ensayo `npm run verify:recovery` instala 001–008 en MySQL aislado y comprueba el flujo principal, CRM, reportes, cambios de cita y revocación de sesiones; restaura todas las tablas y compara sus filas. `npm run verify:agenda-ui` verifica cambios de cita con propietario y administrador, claro/oscuro y 390/1440 px. Estas pruebas crean registros QA identificables y deben ejecutarse únicamente en desarrollo. No acreditan todas las pantallas ni un despliegue productivo. Evidencia en [agenda y sesiones](docs/AGENDA_Y_SESIONES_2026-12-05.md) y [verificación local histórica](database/VERIFICACION_LOCAL_2026-12-04.md).
 
 ## Fuentes y plan
 

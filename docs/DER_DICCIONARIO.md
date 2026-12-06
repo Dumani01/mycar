@@ -543,3 +543,30 @@ La base actual contiene 27 tablas, 197 campos, 41 relaciones y 30 CHECK activos,
 | bug_reports | id PK; reporter_id FK; client_key; title, description, category, status; created_at, updated_at | Reporte por id y clave alternativa usuario/reintento. Texto plano y estado por reporte; no se copia identidad del usuario |
 
 No se introducen grupos repetidos ni dependencias parciales sobre las claves alternativas bajo estas reglas. Las listas de vehículos/servicios del CRM son consultas a entidades existentes. Referencia ejecutable: migraciones 005 y 006; evidencia de instalación y restauración: `database/evidence/recovery-crm-reports-2026-12-05.json`.
+
+## Ampliación 007–008: cambios de agenda y sesiones (5/12/2026)
+
+Contrato verificado con MySQL: **29 tablas, 215 campos, 46 relaciones y 35 CHECK activos**. Se añaden 18 campos; los cortes anteriores se conservan como históricos. Evidencia: `database/evidence/recovery-agenda-sessions-2026-12-05.json`.
+
+| Tabla y campo | Tipo / nulabilidad | Clave y finalidad |
+| --- | --- | --- |
+| appointment_changes.id | CHAR(36), no nulo | PK de la petición |
+| appointment_changes.request_id | CHAR(36), no nulo | FK a service_requests; solicitud afectada |
+| appointment_changes.base_appointment_id | CHAR(36), no nulo | FK a appointments; versión concreta que se propone cambiar |
+| appointment_changes.requested_by | CHAR(36), no nulo | FK a users; actor solicitante |
+| appointment_changes.kind | VARCHAR(12), no nulo | cancel o reschedule |
+| appointment_changes.scheduled_at | DATETIME(3), nulo | Fecha destino UTC, obligatoria solo al reprogramar |
+| appointment_changes.reason | VARCHAR(1500), no nulo | Motivo en texto plano, entre 5 y 1500 caracteres sin espacios laterales |
+| appointment_changes.status | VARCHAR(12), no nulo | pending, approved o rejected |
+| appointment_changes.decision_note | VARCHAR(2000), nulo | Respuesta administrativa en texto plano |
+| appointment_changes.decided_by | CHAR(36), nulo | FK a users; actor de la decisión |
+| appointment_changes.decided_at | DATETIME(3), nulo | Fecha UTC de decisión |
+| appointment_changes.created_at | DATETIME(3), no nulo | Fecha UTC de solicitud; la API escribe UTC explícito |
+| appointment_changes.pending_request_id | CHAR(36), generado almacenado | request_id solo si pending; UNIQUE permite una petición pendiente por solicitud |
+| auth_sessions.id | CHAR(36), no nulo | PK UUID; jti del JWT, sin guardar el token |
+| auth_sessions.user_id | CHAR(36), no nulo | FK a users; titular de la sesión |
+| auth_sessions.expires_at | DATETIME(3), no nulo | Vencimiento UTC, posterior a creación |
+| auth_sessions.revoked_at | DATETIME(3), nulo | Revocación UTC; no anterior a creación |
+| auth_sessions.created_at | DATETIME(3), no nulo | Creación UTC explícita |
+
+Cada petición conserva su propia decisión; la referencia a la cita base permite rechazar aprobaciones sobre versiones ya reemplazadas. La columna generada de unicidad es una proyección técnica del estado, no un dato editable ni una copia manual del hecho. La sesión es una emisión individual: su expiración y revocación no se derivan únicamente del usuario. No se repiten perfiles ni se almacenan JWT completos. Las transiciones, titularidad y capacidad se verifican en la API, no por la normalización.

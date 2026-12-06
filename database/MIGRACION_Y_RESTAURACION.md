@@ -39,3 +39,9 @@ El ensayo se reproduce con `npm run verify:recovery` en Windows con MySQL Server
 ## Ampliación 005–006 verificada el 5/12/2026
 
 El contrato vigente del verificador y del ensayo incluye CRM y reportes: 27 tablas, 197 campos, 41 relaciones y 30 CHECK. La instalación completa 001–006 y restauración se aprobaron en recovery1796515324809. El informe anterior se conserva como prueba histórica 001–004; la evidencia actual está en `evidence/recovery-crm-reports-2026-12-05.json`. Los procedimientos siguen siendo los mismos; cambian el último archivo aplicado y los recuentos esperados. El ensayo también ejecuta las pruebas CRM y reportes, incluida concurrencia del límite de envíos.
+
+## Ampliación 007–008 verificada el 5/12/2026
+
+El contrato vigente pasa a **29 tablas, 215 campos, 46 relaciones y 35 CHECK**. Aplicar 001–008, en orden, en el ensayo limpio; en una instalación existente aplicar únicamente las pendientes. Las migraciones 007 y 008 crean dos tablas, sin reescribir contraseñas ni citas previas. Aplicar 008 antes de iniciar el nuevo backend: los tokens anteriores sin jti requieren nuevo login.
+
+Ensayo `recovery1796517892389`: instalación, cinco recorridos API/MySQL (flujo principal, CRM, reportes, agenda y sesiones), respaldo consistente, comparación de todas las filas y arranque/login/garaje sobre la restaurada PASS. Las 29 tablas se comparan por hash de filas; la duración observada de restauración SQL fue 889 ms sobre datos QA pequeños. Evidencia: `evidence/recovery-agenda-sessions-2026-12-05.json`. La carpeta temporal con credenciales y dump permanece excluida de Git. El ensayo no conecta con MYSQL80 ni acredita tiempos de producción.

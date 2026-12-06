@@ -1,17 +1,17 @@
 # Trazabilidad actual de MyCar
 
-4 de diciembre de 2026. Complementa y actualiza los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
+Actualizado el 5 de diciembre de 2026. Complementa los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
 
 | ID | Estado vigente / evidencia | Falta para cierre |
 | --- | --- | --- |
-| RF-01 | Registro/login/me/logout conectados; auth-api y MySQL real pasan | Recorrido visual y expiración |
+| RF-01 | Registro/login/me/logout y sesiones SQL revocables; vencimiento, replay tras logout y límites de acceso probados | Auditoría visual completa del acceso/roles y recuperación |
 | RF-02 | Perfil local | Recuperación y perfil persistente |
 | RF-03 | Alta de mecánicos por administrador; prueba real | Gestión completa de personal y UI |
 | RF-04 | Vehículos API; titularidad comprobada en MySQL | Edición y recorrido visual |
 | RF-05 | Kilometraje declarado en API/SQL y garaje autenticado; prueba real rechaza retroceso y acceso ajeno | Garaje UI y recarga verificados; gestión de rectificaciones pendiente |
 | RF-06 | VIN vPIC desde backend; pruebas válidas/vacías/fallo | Recorrido visual del formulario |
-| RF-07 | Reserva de cita persistente; 24 h, un puesto | Cancelación y reprogramación |
-| RF-08 | Confirmación administrativa persistente | Recorrido visual y cambios de agenda |
+| RF-07 | Reserva 24 h/un puesto; cancelación y reprogramación solicitadas por titular, decisión administrativa, conflictos e historial probados API/SQL/UI | Recorrido visual integral del flujo y notificaciones externas |
+| RF-08 | Confirmación y cambios de agenda persistentes; fechas pasadas y reservas vencidas rechazadas | Auditoría integral de agenda y accesibilidad |
 | RF-09 | Catálogo y precios CRC/USD por administrador | Edición/gestión completa y UI |
 | RF-10 | Presupuesto versionado, IVA servidor y moneda; MySQL real | Suplementos de trabajo adicional |
 | RF-11 | Decisión del titular comprobada; rechazo con nota | Recorrido visual |
@@ -27,14 +27,14 @@
 | RF-21 | Solicitudes de privacidad locales | Consentimiento y gestión persistente |
 | RF-22 | Indicadores y logs locales | Reportes autorizados desde SQL |
 | RF-23 | Vista OBD-II beta sin datos | Adaptador, conexión y lectura real |
-| RNF-01 | bcrypt/JWT, cookie, CSRF y titularidad probados | Recuperación, expiración y revisión integral |
+| RNF-01 | bcrypt/JWT jti, sesión revocable SQL, cookie, CSRF, titularidad y límites por proceso probados | Recuperación por correo, limitador distribuido antes de varias instancias y revisión integral |
 | RNF-02 | Configuración en .env excluida de Git; usuario DB limitado | Revisión de seguridad y paquete final |
 | RNF-03 | 24 tablas, 35 relaciones y transacciones reales | Instalación/restauración aislada y comparación de datos PASS; 169 campos y revisión 3FN documentados para 001–004 |
 | RNF-04 | CSS responsive y revisiones anteriores | Capturas nuevas de todas las vistas |
 | RNF-05 | Foco/teclado y movimiento reducido parciales | Auditoría integral |
 | RNF-06 | VIN con timeout y entrada manual; chat con errores | Revisión integral de integraciones |
 | RNF-07 | Frontend, backend y SQL conectados | Completar capas y módulos pendientes |
-| RNF-08 | 32 pruebas y build; recorrido API/MySQL PASS | Recorrido visual UI/SQL y matriz por rol |
+| RNF-08 | 43 pruebas y build; cinco recorridos API/MySQL y restauración 001–008 PASS; agenda UI ambos temas/anchos | Recorrido visual integral y matriz completa por rol |
 | RNF-09 | Entorno local | HTTPS público, backups y restauración |
 | RNF-10 | Sin medición operativa concluida | Umbrales y rendimiento |
 | RNF-11 | Retención de 12 meses decidida | Inicio del plazo, excepciones y ejecución |
@@ -44,3 +44,5 @@ Evidencia principal: `database/VERIFICACION_LOCAL_2026-12-04.md`, `database/test
 ## Requisitos adicionales aprobados el 5/12/2026
 
 Por solicitud expresa se añade RF-CRM (directorio administrativo, prospectos, historial de vehículos/servicios, notas y tareas) y RF-REPORTES (formulario autenticado de problemas y bandeja administrativa privada). Implementación y evidencia: docs/CRM_Y_REPORTES_2026-12-05.md. Los 34 requisitos iniciales conservan su numeración; estas ampliaciones no se consideran cierres automáticos de privacidad, integraciones o del flujo de agenda.
+
+Incremento 007–008: cambios de agenda y sesiones SQL, alcance y evidencia en `docs/AGENDA_Y_SESIONES_2026-12-05.md`. El modelo ampliado tiene 29 tablas, 215 campos, 46 relaciones y 35 CHECK; RNF-03 conserva arriba el corte histórico 001–004. La restauración vigente compara todas las filas y vuelve a iniciar la API sobre la base restaurada.

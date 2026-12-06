@@ -14,8 +14,8 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
 | 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
-| 2.2 Identidad | En curso | Auth y empleados conectados; cambio de contraseña y revocación de sesiones API/MySQL y UI PASS. Recuperación por correo y recorrido completo de roles pendientes |
-| 2.3 Flujo | En curso | Recorrido API/MySQL completo PASS; suplementos, cancelación/reprogramación y UI pendientes |
+| 2.2 Identidad | En curso | Cambio de contraseña, sesiones SQL revocables, logout selectivo y límites de login/registro verificados. Recuperación por correo y recorrido completo de roles pendientes |
+| 2.3 Flujo | En curso | Flujo API/MySQL hasta cierre PASS. Cancelación/reprogramación por solicitud del titular y decisión administrativa implementadas y probadas en UI. Faltan suplementos y recorrido visual completo del taller |
 | 2.4 Privacidad/reportes | Parcial | Reportes de problemas privados y auditados implementados. Consentimiento, retención, privacidad e indicadores globales siguen pendientes |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
 | 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
@@ -23,7 +23,7 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | Última suite: 35 pruebas/build; prueba adicional API/MySQL; UI/accesibilidad integral pendiente |
+| 4.1 Calidad | Parcial | 43 pruebas/build; instalación/restauración 001–008 y cinco recorridos API/MySQL PASS. UI agenda 390/1440 claro/oscuro; UI/accesibilidad integral pendiente |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
@@ -37,4 +37,4 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 
 Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
 
-Ampliación 005–006: base actual de 27 tablas, 197 campos, 41 relaciones y 30 CHECK. Ver docs/CRM_Y_REPORTES_2026-12-05.md y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004.
+Ampliaciones 005–008: base actual de 29 tablas, 215 campos, 46 relaciones y 35 CHECK. Ver `docs/CRM_Y_REPORTES_2026-12-05.md`, `docs/AGENDA_Y_SESIONES_2026-12-05.md` y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004. El siguiente incremento del flujo es el desglose adicional con aprobación del propietario; no se considera ejecutable un trabajo nuevo por haber sido detectado.
