@@ -1,6 +1,6 @@
 # Trabajos adicionales: contrato de dominio
 
-6 de diciembre de 2026. Subfase 2.3.2 en curso. Reglas puras, migración 009 y API implementadas y verificadas en MySQL aislado. **La migración no está aplicada a la base habitual ni hay controles visibles conectados**. El presupuesto original no cambia. El módulo se mantiene desactivado por defecto; no se considera terminado el flujo de adicionales en la página.
+6 de diciembre de 2026. Subfase 2.3.2 en curso. Reglas puras, migración 009 y API implementadas y verificadas en MySQL aislado. La migración ya está aplicada a la base habitual y ServerSupplements está conectado a las órdenes de los tres roles. El presupuesto original no cambia. El código conserva activación explícita; la configuración local ya la habilita. Los apartados anteriores de integración conservan el plan y su evidencia histórica; el estado vigente se detalla al final.
 
 ## Reglas implementadas
 
@@ -43,3 +43,12 @@ Pendiente para cerrar 2.3.2: aplicar/verificar 009 en la base habitual, interfaz
 ## Verificación del incremento
 
 `node --experimental-strip-types --test tests/supplement-policy.test.ts`: cuatro pruebas PASS con casos de titular ajeno, administrador intentando aprobar, mecánico ajeno, ejecución anticipada, orden cerrada/asignada, moneda distinta, precios/cantidades inválidos, partidas duplicadas, IVA, vencimiento e idempotencia. Compilación PASS. Estas pruebas no acreditan persistencia ni funcionamiento visual.
+
+## Integración local y visual verificada
+
+009 aplicada mediante MySQL Workbench y verify:schema PASS: 31 tablas, 240 campos, 53 relaciones, 44 CHECK. Activación persistida en backend/.env ignorado; API reiniciada. Administrador emite desde Órdenes de trabajo; propietario decide en Mis servicios; mecánico documenta en Mis órdenes. El adicional aparece también al consultar órdenes cerradas. Botones y texto usan los tokens existentes, ambos temas y bordes redondeados.
+
+verify:supplements-ui crea cuentas y orden QA nuevas, propone desde UI, aprueba con titular, documenta con mecánico y cierra con administrador; verifica un único historial SQL. Doce capturas cubren tres roles, dos temas y 390/1440 px. El cierre queda deshabilitado con pendientes o fallo de consulta; se ofrece Reintentar adicionales. Impeccable detect estático sin hallazgos y revisión de capturas realizadas; no acredita accesibilidad global ni teléfono físico.
+
+La prueba API/MySQL añade competencia entre emisión adicional y paso a listo: solo una operación puede ganar, nunca se acepta una propuesta en una orden lista ni se habilita cierre con una propuesta nueva pendiente. La fase global 2.3 conserva sus demás criterios.
+`nEvidencia final: UI qa1796600135107 PASS (12 capturas y fallo controlado de lectura con bloqueo/reintento), docs/evidence/supplements-2026-12-06/result.json. Recuperación con carrera de emisión/paso a listo: recovery1796600135545 PASS, database/evidence/recovery-supplements-ui-2026-12-06.json. Suite 47/47 y build PASS. El módulo 2.3.2 queda implementado en local; no implica cierre de la fase 2.3 completa.`n

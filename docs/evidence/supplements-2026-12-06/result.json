@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "run": "qa1796600135107",
+  "orderId": "8a4d812f-6b55-4d44-9e9e-9a157542c259",
+  "adminCreated": true,
+  "ownerApproved": true,
+  "mechanicCompleted": true,
+  "closureBlockedUntilCompleted": true,
+  "readFailureBlocksClosureAndRetries": true,
+  "adminClosed": true,
+  "records": 1,
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "widths": [
+    390,
+    1440
+  ],
+  "screenshots": 12,
+  "pageErrors": []
+}
