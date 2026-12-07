@@ -1,6 +1,6 @@
 # Trazabilidad actual de MyCar
 
-Actualizado el 6 de diciembre de 2026. Complementa los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
+Actualizado el 7 de diciembre de 2026. Complementa los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
 
 | ID | Estado vigente / evidencia | Falta para cierre |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Actualizado el 6 de diciembre de 2026. Complementa los estados históricos de la
 | RNF-08 | 43 pruebas y build; cinco recorridos API/MySQL y restauración 001–008 PASS; agenda UI ambos temas/anchos | Recorrido visual integral y matriz completa por rol |
 | RNF-09 | Entorno local | HTTPS público, backups y restauración |
 | RNF-10 | Sin medición operativa concluida | Umbrales y rendimiento |
-| RNF-11 | Retención de 12 meses decidida | Inicio del plazo, excepciones y ejecución |
+| RNF-11 | Retención de 12 meses desde el cierre del último servicio, confirmada el 7/12 | Excepciones, alcance del procedimiento y ejecución; borrado automático desactivado |
 
 Evidencia principal: `database/VERIFICACION_LOCAL_2026-12-04.md`, `database/tests/api_real_mysql.mjs`, `tests/`, componentes `ServerGarage`, `ServerRequests`, `ServerWorkOrders`, `ServerTeam` y `ServerCatalog`. La prueba real conserva registros QA y no debe ejecutarse en producción.
 

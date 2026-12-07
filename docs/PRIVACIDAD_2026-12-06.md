@@ -32,7 +32,7 @@ Configuración local ignorada por Git: `MYCAR_PRIVACY_ENABLED=true`, activada de
 ## Pendiente antes de cerrar 2.4
 
 - Texto y versiones de políticas, aceptación y revocación de consentimientos.
-- Inicio y excepciones de la retención de 12 meses, incluida la revisión de obligaciones aplicables. La pregunta de negocio permanece pendiente; el transcurso del tiempo no se toma como respuesta.
+- Excepciones y procedimiento de retención, incluida la revisión de obligaciones aplicables. Actualización del 7/12: Bernny confirmó que los 12 meses comienzan al cerrar el último servicio. La purga continúa desactivada.
 - Procedimiento real para aplicar rectificaciones, entregar datos o ejecutar una baja después de revisión, sin borrar obligaciones o historial por registrar un estado.
 - Auditoría transversal e indicadores del taller sobre datos persistentes; los contadores de este incremento cubren solo privacidad.
 

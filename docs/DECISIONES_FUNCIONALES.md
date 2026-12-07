@@ -1,6 +1,6 @@
 # MyCar — decisiones funcionales
 
-Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si procede de una indicación explícita de Bernny o de una regla oficial del curso.
+Actualizado: 7 de diciembre de 2026. Una decisión solo se marca confirmada si procede de una indicación explícita de Bernny o de una regla oficial del curso.
 
 | Tema | Decisión o estado | Procedencia | Consecuencia técnica |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 | Disponibilidad y duración | Un puesto simultáneo; duración tomada del catálogo del servicio | Bernny, 2/12/2026 | Rechazar solapamientos de reservas vigentes y citas confirmadas; servicios sin duración no son reservables |
 | Vigencia de presupuesto | 15 días desde su envío | Bernny, 2/12/2026 | Guardar `valid_until`; decisión posterior exige nueva versión |
 | Notificaciones | Internas y por correo | Bernny, 2/12/2026 | Registrar envíos, errores y deduplicación; correo requiere proveedor configurado |
-| Privacidad y retención | Conservación de 12 meses; el curso exige consentimiento, rectificación y supresión | Bernny, 2/12/2026 y enunciado FWD | Diseñar vencimiento, aviso y supresión de datos; definir inicio del plazo y excepciones antes de activar purga automática |
+| Privacidad y retención | Conservación de 12 meses desde el cierre del último servicio; consentimiento, rectificación y supresión mantienen su alcance | Bernny, 2/12/2026 y enunciado FWD | Diseñar vencimiento, aviso y supresión de datos; inicio confirmado por Bernny el 7/12/2026; definir excepciones y procedimiento antes de activar una purga |
 | OBD-II | Extensión experimental, solo lectura | Contexto y conversación | Una simulación se etiqueta; lecturas reales requieren adaptador compatible |
 | Referencia visual | La página actual; los mockups originales no se usarán | Bernny, 2/12/2026 | No bloquear la interfaz por archivos históricos |
 | Cobertura preventiva por modelo | Empezar por modelos populares es una propuesta del video, sin lista aprobada | `VIDEO_JEFE_CURSO_2026-12-02.md` | Mostrar cobertura explícita y permitir datos manuales |
@@ -31,7 +31,7 @@ Actualizado: 2 de diciembre de 2026. Una decisión solo se marca confirmada si p
 
 El esquema SQL usará `DECIMAL` para dinero y códigos `CRC`/`USD`, sin conversión implícita. Las partidas guardarán la tasa de IVA que se aplicó al emitir el presupuesto. Los totales se recalcularán en el servidor, no se aceptarán de la petición del cliente. La presencia de una tabla o un botón no acredita implementación del flujo completo.
 
-Quedan por confirmar métricas, inicio y excepciones del plazo de retención, además de los manuales, mercados y versiones aplicables a cada ficha preventiva. La reserva sin confirmar vence a las 24 horas; al vencer debe dejar de bloquear el puesto. Las fichas preventivas no deben atribuir intervalos a un vehículo sin verificar su versión.
+Quedan por confirmar métricas y excepciones del plazo de retención, además de los manuales, mercados y versiones aplicables a cada ficha preventiva. La reserva sin confirmar vence a las 24 horas; al vencer debe dejar de bloquear el puesto. Las fichas preventivas no deben atribuir intervalos a un vehículo sin verificar su versión.
 
 ## Transiciones y casos límite
 
@@ -45,3 +45,8 @@ Quedan por confirmar métricas, inicio y excepciones del plazo de retención, ad
 | Presupuesto en CRC o USD | Administrador prepara | Propietario acepta o rechaza | Una moneda por presupuesto, precios independientes e IVA 13 % calculado en servidor; no convertir sin tasa aprobada. |
 
 Ejemplo de conflicto: si ya hay una reserva activa para las 09:00, una segunda solicitud que ocupe el mismo puesto no debe aparecer como confirmada ni garantizar ese horario. Ejemplo de costo adicional: una inspección descubre otra pieza dañada; el administrador conserva el presupuesto aprobado y envía un desglose nuevo con la pieza y la mano de obra, sin inventar el precio antes de consultarlo.
+
+## Confirmaciones del 7/12/2026
+
+- Bernny confirmó: los 12 meses se cuentan desde el cierre del último servicio. No se deducen excepciones ni autorización de borrado automático de esta respuesta.
+- Correo elegido: Outlook / Microsoft 365. Preparación mediante OAuth delegado y SMTP con TLS; cuenta corporativa del taller confirmada; falta autorizar al remitente y verificar entrega externa. Ver MICROSOFT_CORREO_2026-12-07.md.

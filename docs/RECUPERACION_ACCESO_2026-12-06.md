@@ -34,3 +34,7 @@ Las cuotas son por proceso: 20 solicitudes por IP/15 minutos y tres por correo n
 El correo QA se genera mediante transporte de memoria de Nodemailer. Queda por validar conexión SMTP, remitente y recepción externa antes de marcar el criterio completo de recuperación. Las pruebas de acceso por los tres roles de `FLUJO_COMPLETO_UI_2026-12-06.md` complementan esta evidencia; no convierten todo registro, perfil o personal en un módulo terminado.
 
 Referencias: [OWASP, Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) y [SMTP de Nodemailer](https://nodemailer.com/smtp), consultadas el 6/12/2026.
+
+## Actualización del 7/12
+
+Bernny eligió Microsoft 365 del taller. OAuth delegado y renovación en memoria preparados, con 53 pruebas vigentes. Falta cuenta/autorización y entrega externa. La ruta actual de configuración está en [correo Microsoft](MICROSOFT_CORREO_2026-12-07.md); la lista SMTP con contraseña de este corte histórico se aplica solo al transporte genérico.

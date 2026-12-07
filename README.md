@@ -40,7 +40,7 @@ npm test
 npm run build
 ```
 
-La última suite ejecutada pasó 51 pruebas y la compilación. El ensayo `npm run verify:recovery` instala 001–010 en MySQL aislado y comprueba el flujo principal, CRM, reportes, cambios de cita, revocación de sesiones, recuperación de contraseña y privacidad; restaura todas las tablas y compara sus filas. `npm run verify:agenda-ui` verifica cambios de cita con propietario y administrador, claro/oscuro y 390/1440 px. Estas pruebas crean registros QA identificables y deben ejecutarse únicamente en desarrollo. No acreditan todas las pantallas ni un despliegue productivo. Evidencia en [agenda y sesiones](docs/AGENDA_Y_SESIONES_2026-12-05.md) y [verificación local histórica](database/VERIFICACION_LOCAL_2026-12-04.md).
+La última suite ejecutada pasó 53 pruebas y la compilación. El ensayo `npm run verify:recovery` instala 001–010 en MySQL aislado y comprueba el flujo principal, CRM, reportes, cambios de cita, revocación de sesiones, recuperación de contraseña y privacidad; restaura todas las tablas y compara sus filas. `npm run verify:agenda-ui` verifica cambios de cita con propietario y administrador, claro/oscuro y 390/1440 px. Estas pruebas crean registros QA identificables y deben ejecutarse únicamente en desarrollo. No acreditan todas las pantallas ni un despliegue productivo. Evidencia en [agenda y sesiones](docs/AGENDA_Y_SESIONES_2026-12-05.md) y [verificación local histórica](database/VERIFICACION_LOCAL_2026-12-04.md).
 
 ## Fuentes y plan
 
