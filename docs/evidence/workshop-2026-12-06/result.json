@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "run": "workshop1796607142384",
+  "setup": "Solo bootstrap de administrador y dos propietarios por API. Equipo y catálogo creados desde UI.",
+  "workflow": "Vehículo, cita, confirmación, propuesta/rechazo/nueva propuesta/aprobación, asignación, inicio, checklist, guardado, recarga, listo, cierre e historial desde UI.",
+  "cases": [
+    {
+      "width": 1440,
+      "theme": "dark",
+      "currency": "CRC",
+      "requestId": "50b27398-572e-4c42-a908-032855176f7f",
+      "orderId": "af0f924f-bf0e-4038-891c-6ab329769c29",
+      "versions": 2,
+      "historyRows": 1,
+      "total": "2542.50",
+      "reopenedSession": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "currency": "USD",
+      "requestId": "98b3abce-35e5-44e4-a167-80cd9a128d71",
+      "orderId": "4f7fa918-2226-4ecf-b456-7b66f57cfc74",
+      "versions": 2,
+      "historyRows": 1,
+      "total": "5.09",
+      "reopenedSession": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "currency": "CRC",
+      "requestId": "4bdba1e1-4124-4f32-bd4a-995b8c6ace72",
+      "orderId": "2d633399-bb92-419b-80fa-5986cf1b59f9",
+      "versions": 2,
+      "historyRows": 1,
+      "total": "2542.50",
+      "reopenedSession": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "currency": "USD",
+      "requestId": "457ada5c-ff49-4e14-b8c7-79f1693a2517",
+      "orderId": "720a0786-d5a7-49cf-a6b1-10a17f9994ca",
+      "versions": 2,
+      "historyRows": 1,
+      "total": "5.09",
+      "reopenedSession": true
+    }
+  ],
+  "screenshots": [
+    "workshop-presupuesto-0-1440-theme.png",
+    "workshop-mecanico-0-1440-theme.png",
+    "workshop-historial-0-1440-theme.png",
+    "workshop-presupuesto-1-1440-theme.png",
+    "workshop-mecanico-1-1440-theme.png",
+    "workshop-historial-1-1440-theme.png",
+    "workshop-presupuesto-2-390-theme.png",
+    "workshop-mecanico-2-390-theme.png",
+    "workshop-historial-2-390-theme.png",
+    "workshop-presupuesto-3-390-theme.png",
+    "workshop-mecanico-3-390-theme.png",
+    "workshop-historial-3-390-theme.png"
+  ],
+  "pageErrors": [],
+  "otherOwnerIsolated": true,
+  "orderRefreshFailureAndRecovery": true,
+  "initialFailureNotShownAsEmpty": true
+}

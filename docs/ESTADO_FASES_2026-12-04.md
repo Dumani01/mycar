@@ -1,6 +1,6 @@
 # Estado de fases MyCar
 
-Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del corte inicial). Corte de sincronización entre repositorio, MySQL local y Trello.
+Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del corte inicial). Corte de sincronización entre repositorio, MySQL local y Trello.
 
 | Fase | Estado | Evidencia y pendiente principal |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
 | 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
 | 2.2 Identidad | En curso | Cambio de contraseña, sesiones SQL revocables, logout selectivo y límites de login/registro verificados. Recuperación por correo y recorrido completo de roles pendientes |
-| 2.3 Flujo | En curso | Flujo API/MySQL hasta cierre PASS. Cancelación/reprogramación por solicitud del titular y decisión administrativa implementadas y probadas en UI. Adicionales implementados y verificados en SQL y UI; falta recorrido visual completo del flujo original del taller |
+| 2.3 Flujo | Hecho en local (alcance funcional) | Flujo completo UI/API/SQL PASS en 390/1440, claro/oscuro y CRC/USD: registro, cita, confirmación, propuestas, rechazo/aprobación, asignación, ejecución, cierre e historial tras nuevo login. Agenda y adicionales también verificados. Ver FLUJO_COMPLETO_UI_2026-12-06.md |
 | 2.4 Privacidad/reportes | Parcial | Reportes de problemas privados y auditados implementados. Consentimiento, retención, privacidad e indicadores globales siguen pendientes |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
 | 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
@@ -23,7 +23,7 @@ Actualizado el 5 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | 47 pruebas/build; instalación/restauración 001–008 y cinco recorridos API/MySQL PASS. UI agenda 390/1440 claro/oscuro; UI/accesibilidad integral pendiente |
+| 4.1 Calidad | Parcial | 47 pruebas/build, restauración 001–009, UI del flujo original y adicionales PASS. Accesibilidad integral, contraste y dispositivo físico pendientes |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
@@ -42,3 +42,5 @@ Ampliaciones 005–008: base actual de 29 tablas, 215 campos, 46 relaciones y 35
 Avance del 6/12: política, migración 009 y API de adicionales implementadas y probadas en MySQL aislado, con bloqueo de cierre, decisiones concurrentes, partidas y auditoría. Recovery1796597349542 PASS: 31 tablas/240 campos/53 relaciones/44 CHECK en QA. Base habitual aún 001–008, módulo desactivado por defecto; faltan migración habitual y UI de tres roles. Contrato en `docs/ADICIONALES_2026-12-06.md`. La fase 2.3 continúa abierta; no hay adicionales habilitados en la página aún.
 
 Integración local del 6/12: migración 009 aplicada, adicionales activados y pantallas de tres roles conectadas. Recorrido UI de propuesta, aprobación, realización y cierre probado en 390/1440 y ambos temas. 2.3 sigue abierta por recorrido visual completo del flujo original y otros criterios globales, no por el módulo de adicionales. Ver ADICIONALES_2026-12-06.md.
+
+Cierre funcional 2.3, 6/12: workshop1796607142384 PASS. Cuatro recorridos desde página hasta SQL, con dos versiones por propuesta, recarga y nuevo login; un historial por orden. Se corrigió recuperación de consultas de órdenes. 2.2, 2.4 e integraciones conservan sus pendientes. Ver FLUJO_COMPLETO_UI_2026-12-06.md.

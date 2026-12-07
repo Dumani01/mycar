@@ -1,6 +1,6 @@
 # Trazabilidad actual de MyCar
 
-Actualizado el 5 de diciembre de 2026. Complementa los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
+Actualizado el 6 de diciembre de 2026. Complementa los estados históricos de la matriz del 2/12; conserva sus fuentes y códigos. Existencia de código no equivale a cierre académico ni operación productiva.
 
 | ID | Estado vigente / evidencia | Falta para cierre |
 | --- | --- | --- |
@@ -46,3 +46,7 @@ Evidencia principal: `database/VERIFICACION_LOCAL_2026-12-04.md`, `database/test
 Por solicitud expresa se añade RF-CRM (directorio administrativo, prospectos, historial de vehículos/servicios, notas y tareas) y RF-REPORTES (formulario autenticado de problemas y bandeja administrativa privada). Implementación y evidencia: docs/CRM_Y_REPORTES_2026-12-05.md. Los 34 requisitos iniciales conservan su numeración; estas ampliaciones no se consideran cierres automáticos de privacidad, integraciones o del flujo de agenda.
 
 Incremento 007–008: cambios de agenda y sesiones SQL, alcance y evidencia en `docs/AGENDA_Y_SESIONES_2026-12-05.md`. El modelo ampliado tiene 29 tablas, 215 campos, 46 relaciones y 35 CHECK; RNF-03 conserva arriba el corte histórico 001–004. La restauración vigente compara todas las filas y vuelve a iniciar la API sobre la base restaurada.
+
+## Cierre funcional del flujo 2.3 (6/12)
+
+RF-03–04 y RF-07–14: altas de equipo/catálogo/vehículo, citas, presupuestos, aprobación/asignación y ejecución/cierre comprobados desde UI en cuatro configuraciones. RF-15: historial persistente tras salir y entrar; prevención por manual continúa pendiente. RF-16: navegación y acciones del flujo probadas por rol, sin convertir los resúmenes locales en datos SQL. Evidencia: FLUJO_COMPLETO_UI_2026-12-06.md y workshop1796607142384. Los pendientes transversales de la matriz no se cierran automáticamente.
