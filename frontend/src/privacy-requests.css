@@ -1,0 +1,13 @@
+.privacy-requests{margin-top:32px}
+.privacy-requests h2{display:flex;align-items:center;gap:10px}
+.privacy-requests label{display:flex;flex-direction:column;gap:8px}
+.privacy-requests select,.privacy-requests textarea{width:100%;min-height:44px;font:inherit}
+.privacy-requests textarea{resize:vertical}
+.privacy-requests small{overflow-wrap:anywhere;line-height:1.6}
+.privacy-list article{padding:24px 0;border-bottom:1px solid var(--border)}
+.privacy-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.privacy-list .panel-title{align-items:flex-start;flex-wrap:wrap}
+.privacy-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.privacy-requests .primary,.privacy-requests .secondary{min-height:44px;border-radius:999px}
+.privacy-requests .info-banner{align-items:flex-start;flex-wrap:wrap}
+.privacy-metrics{line-height:1.7}

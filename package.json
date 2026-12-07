@@ -19,7 +19,9 @@
     "verify:supplements-ui": "node --env-file-if-exists=backend/.env scripts/verify-supplements-ui.mjs",
     "verify:workshop-ui": "node --env-file-if-exists=backend/.env scripts/verify-workshop-ui.mjs",
     "verify:recovery-api": "node --env-file-if-exists=backend/.env database/tests/password_recovery_real_mysql.mjs",
-    "verify:recovery-ui": "node --env-file-if-exists=backend/.env scripts/verify-recovery-ui.mjs"
+    "verify:recovery-ui": "node --env-file-if-exists=backend/.env scripts/verify-recovery-ui.mjs",
+    "verify:privacy-api": "node --env-file-if-exists=backend/.env database/tests/privacy_real_mysql.mjs",
+    "verify:privacy-ui": "node --env-file-if-exists=backend/.env scripts/verify-privacy-ui.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

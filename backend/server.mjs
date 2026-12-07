@@ -13,13 +13,15 @@ import {installCrmRoutes} from './crm.mjs';
 import {installBugReportRoutes} from './bug-reports.mjs';
 import {installSupplementRoutes} from './supplements.mjs';
 import {installRecoveryRoutes,createRecoveryMailer} from './password-recovery.mjs';
+import {installPrivacyRoutes} from './privacy.mjs';
 
-export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET,supplementsEnabled=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true',recoveryMailer=createRecoveryMailer()}={}){
+export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET,supplementsEnabled=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true',privacyEnabled=process.env.MYCAR_PRIVACY_ENABLED==='true',recoveryMailer=createRecoveryMailer()}={}){
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
   const recovery=installRecoveryRoutes(app,{db,mailer:recoveryMailer});
   app.locals.drainRecovery=recovery.drain;
+  installPrivacyRoutes(app,{db,authenticate:auth.authenticate,enabled:privacyEnabled});
   installVehicleRoutes(app,{db,authenticate:auth.authenticate,fetchImpl});
   installVinRoutes(app,{authenticate:auth.authenticate,fetchImpl});
   installAppointmentRoutes(app,{db,authenticate:auth.authenticate});
