@@ -11,10 +11,10 @@ Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 1.2 Propietario | Parcial | Garaje API y registro por placa de la cuenta; consulta registral externa no integrada; prevención documentada pendiente |
 | Garaje UI | Verificado en alcance parcial | Sesión real, foto y km desde la página, recarga, 390/1440, claro/oscuro. Evidencia en VERIFICACION_GARAJE_UI_2026-12-04.md; no cierra todo 1.2/2.2/2.3 |
 | RF-05 Kilometraje | API/SQL implementado | Garaje autenticado registra lecturas declaradas; rechaza retroceso y acceso ajeno. Prueba real qa1796407716538 PASS; edición y recarga del garaje verificadas en UI |
-| 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido visual completo pendiente |
+| 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido funcional completo verificado en 2.3. Auditoría integral de interfaz pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
 | 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
-| 2.2 Identidad | En curso | Cambio de contraseña, sesiones SQL revocables, logout selectivo y límites de login/registro verificados. Recuperación por correo y recorrido completo de roles pendientes |
+| 2.2 Identidad | En curso | Cambio de contraseña, sesiones SQL revocables, logout selectivo y límites de login/registro verificados. Acceso de tres roles comprobado en 2.3; recuperación por correo y cobertura restante de identidad pendientes |
 | 2.3 Flujo | Hecho en local (alcance funcional) | Flujo completo UI/API/SQL PASS en 390/1440, claro/oscuro y CRC/USD: registro, cita, confirmación, propuestas, rechazo/aprobación, asignación, ejecución, cierre e historial tras nuevo login. Agenda y adicionales también verificados. Ver FLUJO_COMPLETO_UI_2026-12-06.md |
 | 2.4 Privacidad/reportes | Parcial | Reportes de problemas privados y auditados implementados. Consentimiento, retención, privacidad e indicadores globales siguen pendientes |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
@@ -33,13 +33,13 @@ Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del cort
 - `database/VERIFICACION_LOCAL_2026-12-04.md` y `database/tests/api_real_mysql.mjs`.
 - `docs/TRAZABILIDAD_ACTUAL_2026-12-04.md`: 23 RF y 11 RNF.
 - `docs/entregables/`: documentos de diseño; el anteproyecto mantiene su fecha original y no afirma el estado nuevo.
-- Trello: https://trello.com/b/SjD3GAOY/mycar. 2.1 cierra el alcance del modelo 001–004; 2.2 y 2.3 siguen abiertas. Las funciones de esas fases no se consideran completas por cerrar el modelo.
+- Trello: https://trello.com/b/SjD3GAOY/mycar. 2.1 cierra el alcance del modelo 001–004. El 6/12, 2.3 pasó a Hecho con sus dos checklists al 100%, evidencia enlazada y guardado comprobado tras recargar Chrome. 2.2 sigue abierta; cerrar el flujo no acredita recuperación por correo.
 
 Los secretos locales de conexión y JWT se excluyen de Git. Los registros de QA permanecen en MySQL para inspección y no se confunden con datos de clientes. El código versionado permite reconstruir la estructura; no incluye una exportación de credenciales o de datos personales.
 
-Ampliaciones 005–008: base actual de 29 tablas, 215 campos, 46 relaciones y 35 CHECK. Ver `docs/CRM_Y_REPORTES_2026-12-05.md`, `docs/AGENDA_Y_SESIONES_2026-12-05.md` y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004. El siguiente incremento del flujo es el desglose adicional con aprobación del propietario; no se considera ejecutable un trabajo nuevo por haber sido detectado.
+Histórico del 5/12, ampliaciones 005–008: 29 tablas, 215 campos, 46 relaciones y 35 CHECK. Ver `docs/CRM_Y_REPORTES_2026-12-05.md`, `docs/AGENDA_Y_SESIONES_2026-12-05.md` y evidencia de restauración del 5/12. La fila 2.1 conserva el alcance histórico 001–004. En ese corte, el siguiente incremento era el desglose adicional; el cierre funcional del 6/12 se registra abajo.
 
-Avance del 6/12: política, migración 009 y API de adicionales implementadas y probadas en MySQL aislado, con bloqueo de cierre, decisiones concurrentes, partidas y auditoría. Recovery1796597349542 PASS: 31 tablas/240 campos/53 relaciones/44 CHECK en QA. Base habitual aún 001–008, módulo desactivado por defecto; faltan migración habitual y UI de tres roles. Contrato en `docs/ADICIONALES_2026-12-06.md`. La fase 2.3 continúa abierta; no hay adicionales habilitados en la página aún.
+Primer corte del 6/12, superado por la integración posterior: política, migración 009 y API de adicionales probadas en MySQL aislado, con bloqueo de cierre, decisiones concurrentes, partidas y auditoría. Recovery1796597349542 PASS: 31 tablas/240 campos/53 relaciones/44 CHECK en QA. En ese momento faltaban migración habitual e interfaz. Contrato en `docs/ADICIONALES_2026-12-06.md`.
 
 Integración local del 6/12: migración 009 aplicada, adicionales activados y pantallas de tres roles conectadas. Recorrido UI de propuesta, aprobación, realización y cierre probado en 390/1440 y ambos temas. 2.3 sigue abierta por recorrido visual completo del flujo original y otros criterios globales, no por el módulo de adicionales. Ver ADICIONALES_2026-12-06.md.
 
