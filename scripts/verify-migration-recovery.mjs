@@ -44,10 +44,10 @@ try{
   }
   assert.ok(admin,`Tiempo de espera agotado para MySQL aislado (${lastConnectionCode}).`);
   await admin.query(`CREATE DATABASE ${source} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; CREATE DATABASE ${target} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci; USE ${source};`);
-  const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql','007_appointment_changes.sql','008_auth_sessions.sql','009_supplements.sql','010_privacy_requests.sql'];
+  const files=['001_initial.sql','002_appointment_holds.sql','003_estimate_details.sql','004_vehicle_variant.sql','005_crm.sql','006_bug_reports.sql','007_appointment_changes.sql','008_auth_sessions.sql','009_supplements.sql','010_privacy_requests.sql','011_rag_sources.sql'];
   const migrations=[];
   for(const file of files){const sql=await readFile(join(root,'database','migrations',file),'utf8');await admin.query(sql);migrations.push({file,sha256:createHash('sha256').update(sql).digest('hex'),result:'PASS'});}
-  const env={...process.env,MYCAR_SUPPLEMENTS_ENABLED:'true',MYCAR_PRIVACY_ENABLED:'true',DB_HOST:'127.0.0.1',DB_PORT:String(port),DB_USER:'root',DB_PASSWORD:password,DB_NAME:source,DB_SERVER_PUBLIC_KEY:serverPublicKey,JWT_SECRET:secret};
+  const env={...process.env,MYCAR_SUPPLEMENTS_ENABLED:'true',MYCAR_PRIVACY_ENABLED:'true',MYCAR_RAG_ENABLED:'true',DB_HOST:'127.0.0.1',DB_PORT:String(port),DB_USER:'root',DB_PASSWORD:password,DB_NAME:source,DB_SERVER_PUBLIC_KEY:serverPublicKey,JWT_SECRET:secret};
   const schemaBefore=JSON.parse(await execute(process.execPath,['database/tests/verify_schema.mjs'],{env}));
   const flow=await execute(process.execPath,['database/tests/api_real_mysql.mjs'],{env});
   assert.match(flow,/PASS/,'No se completó el flujo API en base aislada.');
@@ -63,6 +63,8 @@ try{
   assert.match(passwordRecoveryFlow,/PASS/,'No se completó la recuperación de acceso.');
   const privacyFlow=await execute(process.execPath,['database/tests/privacy_real_mysql.mjs'],{env});
   assert.match(privacyFlow,/PASS/,'No se completaron las solicitudes de privacidad.');
+  const ragFlow=await execute(process.execPath,['database/tests/rag_real_mysql.mjs'],{env});
+  assert.match(ragFlow,/PASS/,'No se completó la recuperación documental.');
   const launch=async(database)=>{
     const db=mysql.createPool({host:'127.0.0.1',port,user:'root',password,serverPublicKey,database,timezone:'Z'});
     const server=createApp({db,jwtSecret:secret,supplementsEnabled:true}).listen(0,'127.0.0.1');
@@ -101,7 +103,7 @@ try{
   const restoredLogin=await call(restoredApp,'/api/auth/login',{email,password:qaPassword});
   const restoredGarage=await call(restoredApp,'/api/vehicles',null,restoredLogin.cookie);
   assert.equal(restoredGarage.data.vehicles[0].plate,run.toUpperCase());
-  const report={result:'PASS',run,verifiedAt:new Date().toISOString(),isolatedInstance:true,normalDatabaseUntouched:true,migrations,schemaBefore,schemaAfter,apiFlow:flow.trim(),crmFlow:crmFlow.trim(),reportFlow:reportFlow.trim(),appointmentFlow:appointmentFlow.trim(),sessionFlow:sessionFlow.trim(),passwordRecoveryFlow:passwordRecoveryFlow.trim(),privacyFlow:privacyFlow.trim(),restoredDataRows:counts,backupSha256:createHash('sha256').update(dump).digest('hex'),restoreMs,restoredApiLoginAndGarage:true,totalMs:Date.now()-started};
+  const report={result:'PASS',run,verifiedAt:new Date().toISOString(),isolatedInstance:true,normalDatabaseUntouched:true,migrations,schemaBefore,schemaAfter,apiFlow:flow.trim(),crmFlow:crmFlow.trim(),reportFlow:reportFlow.trim(),appointmentFlow:appointmentFlow.trim(),sessionFlow:sessionFlow.trim(),passwordRecoveryFlow:passwordRecoveryFlow.trim(),privacyFlow:privacyFlow.trim(),ragFlow:ragFlow.trim(),restoredDataRows:counts,backupSha256:createHash('sha256').update(dump).digest('hex'),restoreMs,restoredApiLoginAndGarage:true,totalMs:Date.now()-started};
   await mkdir('docs/qa',{recursive:true});await writeFile(`docs/qa/${run}.json`,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
 }finally{

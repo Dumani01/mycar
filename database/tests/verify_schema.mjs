@@ -9,6 +9,8 @@ const expanded=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true';
 if(expanded)files.push('009_supplements.sql');
 const privacy=process.env.MYCAR_PRIVACY_ENABLED==='true';
 if(privacy){assert.ok(expanded,'010 requiere 009.');files.push('010_privacy_requests.sql');}
+const rag=process.env.MYCAR_RAG_ENABLED==='true';
+if(rag){assert.ok(privacy,'011 requiere 010.');files.push('011_rag_sources.sql');}
 const migrations=await Promise.all(files.map(async file=>({file,sql:await readFile(new URL(`../migrations/${file}`,import.meta.url),'utf8')})));
 const initial=migrations.map(migration=>migration.sql).join('\n');
 const expectedTables=[...initial.matchAll(/CREATE TABLE (\w+)\s*\(/g)].map(match=>match[1]).sort();
@@ -17,8 +19,8 @@ const expectedRelations=[];
 for(const table of initial.matchAll(/CREATE TABLE (\w+)\s*\(([\s\S]*?)\) ENGINE=InnoDB;/g)){
   for(const relation of table[2].matchAll(/FOREIGN KEY \((\w+)\) REFERENCES (\w+)\((\w+)\)/g))expectedRelations.push(`${table[1]}.${relation[1]}->${relation[2]}.${relation[3]}`);
 }
-assert.equal(expectedTables.length,expanded?31:29,'Revisar expectativas: cambió el contrato de migraciones.');
-assert.equal(expectedRelations.length,expanded?53:46,'Revisar relaciones esperadas.');
+assert.equal(expectedTables.length,rag?34:expanded?31:29,'Revisar expectativas: cambió el contrato de migraciones.');
+assert.equal(expectedRelations.length,rag?58:expanded?53:46,'Revisar relaciones esperadas.');
 const db=createDatabase();
 if(!db)throw new Error('Configura la conexión local antes de verificar el esquema.');
 try{
@@ -33,7 +35,11 @@ try{
   assert.deepEqual(checks.map(check=>check.name).sort(),expectedChecks,'Restricciones CHECK distintas.');
   assert.ok(checks.every(check=>check.enforced==='YES'),'Hay restricciones CHECK desactivadas.');
   const [columns]=await db.execute('SELECT TABLE_NAME AS t,COLUMN_NAME AS c,COLUMN_TYPE AS type,IS_NULLABLE AS nullable FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=?',[schema]);
-  assert.equal(columns.length,privacy?243:expanded?240:215,'Revisar campos del contrato de migraciones.');
+  assert.equal(columns.length,rag?280:privacy?243:expanded?240:215,'Revisar campos del contrato de migraciones.');
+  if(rag){
+    const [fulltext]=await db.execute("SELECT INDEX_TYPE AS type,COLUMN_NAME AS name FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=? AND TABLE_NAME='rag_chunks' AND INDEX_NAME='ft_rag_content'",[schema]);
+    assert.deepEqual(fulltext,[{type:'FULLTEXT',name:'content'}],'Falta índice FULLTEXT de fragmentos.');
+  }
   for(const [name,type,nullable] of [
     ['appointments.expires_at','datetime(3)','YES'],
     ['service_catalog.category','varchar(20)','NO'],
