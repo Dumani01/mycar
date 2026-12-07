@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {randomBytes,randomUUID} from 'node:crypto';
+import sharp from 'sharp';
+import {createDatabase} from '../../backend/auth.mjs';
+import {createApp} from '../../backend/server.mjs';
+const db=createDatabase();assert.ok(db);const run=`market${Date.now()}`,password=randomBytes(24).toString('hex');let server;
+try{
+  server=createApp({db,marketplaceEnabled:true}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));const base=`http://127.0.0.1:${server.address().port}`;
+  const call=async(path,{method='GET',body,cookie,expected=200,raw,type='image/png',csrf=true}={})=>{const response=await fetch(base+path,{method,headers:{'content-type':raw?type:'application/json',...(csrf?{'x-mycar-request':'same-origin'}:{}),...(cookie?{cookie}:{})},body:raw||body&&JSON.stringify(body)});const data=await response.json().catch(()=>null);assert.equal(response.status,expected,`${method} ${path}: ${data?.error||response.status}`);return {data,cookie:response.headers.get('set-cookie')?.split(';')[0]};};
+  const register=async suffix=>{const email=`${run}.${suffix}@example.test`;const {data:{user}}=await call('/api/auth/register',{method:'POST',body:{email,password,fullName:`QA ${run} ${suffix}`},expected:201});const cookie=(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;return {user,cookie};};
+  const owner=await register('owner'),other=await register('other');
+  const car=(await call('/api/vehicles',{method:'POST',cookie:owner.cookie,body:{make:`QA ${run}`,model:'Corolla',modelYear:2022,plate:`QM${Date.now()}`,vin:'1HGCM82633A004352',market:'PRIVADO',trimName:'PRIVADO'},expected:201})).data.vehicle;
+  const source={vehicleId:car.id,clientKey:randomUUID(),title:`QA ${run} sin venta real`,description:'<script>window.marketAttack=true</script> Anuncio sintético, no comprar.',price:'1250000.50',currency:'CRC',location:'QA San José',contactKind:'email',contactValue:'qa@example.test',includeMileage:false};
+  await call('/api/marketplace/mine',{expected:401});await call('/api/marketplace/mine',{method:'POST',cookie:other.cookie,body:source,expected:404});await call('/api/marketplace/mine',{method:'POST',cookie:owner.cookie,body:source,csrf:false,expected:403});
+  const id=(await call('/api/marketplace/mine',{method:'POST',cookie:owner.cookie,body:source,expected:201})).data.id;
+  assert.equal((await call('/api/marketplace/mine',{method:'POST',cookie:owner.cookie,body:source})).data.id,id);assert.equal((await call('/api/marketplace/mine',{cookie:other.cookie})).data.listings.length,0);
+  await call('/api/marketplace/mine',{method:'POST',cookie:owner.cookie,body:{...source,price:'1.00'},expected:409});
+  await call(`/api/marketplace/${id}`,{expected:404});
+  const mine=async()=>{const list=(await call('/api/marketplace/mine',{cookie:owner.cookie})).data.listings;return list.find(l=>l.id===id);};
+  const status=async(state,expected=200,acknowledge=true,revision)=>call(`/api/marketplace/mine/${id}`,{method:'PATCH',cookie:owner.cookie,body:{status:state,revision:revision??(await mine()).revision,acknowledge},expected});
+  await status('published',400,false);await status('published',409);
+  const raw=await sharp({create:{width:800,height:500,channels:3,background:'#e3af35'}}).png().withExif({IFD0:{Artist:'privado QA'}}).toBuffer();
+  await call(`/api/marketplace/mine/${id}/photos`,{method:'POST',cookie:other.cookie,raw,expected:404});await call(`/api/marketplace/mine/${id}/photos`,{method:'POST',cookie:owner.cookie,raw:Buffer.from('<script>bad image</script>'),expected:400});
+  const photoId=(await call(`/api/marketplace/mine/${id}/photos`,{method:'POST',cookie:owner.cookie,raw,expected:201})).data.id;
+  assert.equal((await call(`/api/marketplace/mine/${id}/photos`,{method:'POST',cookie:owner.cookie,raw})).data.id,photoId);
+  await call(`/api/marketplace/${id}/photos/${photoId}`,{expected:404});await status('published');
+  const listing=(await call(`/api/marketplace/${id}`)).data.listing;assert.equal(listing.price,'1250000.50');assert.equal(listing.contactValue,'qa@example.test');assert.equal(listing.description,source.description);assert.equal(listing.mileageKm,null);
+  for(const key of ['plate','vin','vehicleId','sellerId','email','ownerId','market','trimName','notes'])assert.equal(listing[key],undefined,`Dato privado expuesto: ${key}`);
+  const photoResponse=await fetch(base+`/api/marketplace/${id}/photos/${photoId}`);assert.equal(photoResponse.status,200);assert.equal(photoResponse.headers.get('content-type'),'image/webp');const metadata=await sharp(Buffer.from(await photoResponse.arrayBuffer())).metadata();assert.equal(metadata.exif,undefined);
+  const query=new URLSearchParams({q:run,currency:'CRC',min:'1200000',max:'1300000',year:'2022',sort:'price_asc'});assert.equal((await call('/api/marketplace?'+query)).data.listings.length,1);
+  await call('/api/marketplace?min=1',{expected:400});await call(`/api/marketplace/mine/${id}`,{method:'PATCH',cookie:other.cookie,body:{status:'sold',revision:2},expected:404});
+  await status('paused');await call(`/api/marketplace/${id}`,{expected:404});await call(`/api/marketplace/${id}/photos/${photoId}`,{expected:404});
+  const draft=await mine();await call(`/api/marketplace/mine/${id}`,{method:'PUT',cookie:owner.cookie,body:{...source,price:'1300000.00',revision:draft.revision-1},expected:409});
+  await call(`/api/marketplace/mine/${id}`,{method:'PUT',cookie:owner.cookie,body:{...source,price:'1300000.00',revision:draft.revision}});await status('published');await status('sold');await call(`/api/marketplace/${id}`,{expected:404});await status('published',409);
+  const [audit]=await db.execute("SELECT action FROM audit_events WHERE entity_type='marketplace_listing' AND entity_id=?",[id]);assert.ok(audit.some(a=>a.action==='marketplace.published'));assert.ok(audit.some(a=>a.action==='marketplace.sold'));
+  console.log(JSON.stringify({result:'PASS',run,fixture:'Synthetic QA, sold and hidden',ownership:true,csrf:true,privateDataNotPublished:true,explicitContact:true,priceExact:true,draftHidden:true,publishPauseSold:true,staleEditRejected:true,photoValidated:true,photoExifRemoved:true,photoIdempotent:true,filters:true,audit:true}));
+}finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}

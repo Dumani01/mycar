@@ -25,7 +25,9 @@
     "verify:vin-ui": "node --env-file-if-exists=backend/.env scripts/verify-vin-ui.mjs",
     "verify:mail": "node --env-file-if-exists=backend/.env scripts/verify-mail.mjs",
     "verify:rag-api": "node --env-file-if-exists=backend/.env database/tests/rag_real_mysql.mjs",
-    "verify:rag-ui": "node --env-file-if-exists=backend/.env scripts/verify-rag-ui.mjs"
+    "verify:rag-ui": "node --env-file-if-exists=backend/.env scripts/verify-rag-ui.mjs",
+    "verify:marketplace-api": "node --env-file-if-exists=backend/.env database/tests/marketplace_real_mysql.mjs",
+    "verify:marketplace-ui": "node --env-file-if-exists=backend/.env scripts/verify-marketplace-ui.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -36,7 +38,8 @@
     "mysql2": "^3.26.0",
     "nodemailer": "^10.6.4",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
