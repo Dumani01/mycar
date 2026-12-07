@@ -14,7 +14,7 @@ Las cuentas autenticadas conectan identidad, vehículos, fotos acreditadas, kilo
 
 Actualización del 4/12/2026: ante la solicitud posterior de actualizar Trello sin controlar la PC, se verificaron lectura y escritura del conector sobre la tarjeta 2.1. Preferir el conector mientras responda; Google Chrome mediante control de PC queda como alternativa si vuelve a fallar. Esta decisión sustituye la preferencia inicial de usar Chrome exclusivamente. GitHub se gestiona mediante Git desde el entorno. Verificar guardado leyendo la tarjeta después y conservar abiertos los criterios incompletos.
 
-RAG es requisito explícito desde el 4/12/2026: seguir las subfases de `docs/RAG_MYCAR.md`. Todavía no está implementado. No confundir chat, prompts o tarjetas de agentes con recuperación documental real. No afirmar proveedor generativo real, n8n, hardware OBD ni despliegue sin evidencia.
+RAG es requisito explícito desde el 4/12/2026: seguir las subfases de `docs/RAG_MYCAR.md`. La base documental y recuperación léxica está implementada desde el 7/12; ver docs/RAG_BASE_2026-12-07.md. Faltan manuales reales aprobados, PDF y generación con citas. No confundir chat, prompts o tarjetas de agentes con recuperación documental real. No afirmar proveedor generativo real, n8n, hardware OBD ni despliegue sin evidencia.
 
 
 
@@ -37,3 +37,5 @@ Privacidad, 6/12: 010 aplicada mediante Workbench y MYCAR_PRIVACY_ENABLED=true e
 VIN 3.1, 6/12: vinui1796612669420 PASS, consulta externa y cuatro recorridos UI controlados con SQL. ServerGarage cancela consultas al editar/cerrar y rechaza respuestas antiguas; guardar queda bloqueado mientras consulta. Ver docs/VIN_UI_2026-12-06.md. El cierre de vPIC no acredita placa registral, mercado, versión o prevención por manuales.
 
 Decisiones del 7/12: retención de 12 meses desde el cierre del último servicio; excepciones y purga pendientes. Correo: Microsoft 365 corporativo del taller. OAuth delegado preparado con endpoint fijo, TLS y renovación en memoria; falta autorización del remitente y entrega externa. Ver docs/MICROSOFT_CORREO_2026-12-07.md. No pedir ni publicar secretos por chat/Trello.
+
+RAG, 7/12: 011 aplicada y MYCAR_RAG_ENABLED=true local. 34 tablas/280 campos/58 FK/52 CHECK. Biblioteca autenticada de fuentes generales, borradores/aprobación/retirada, páginas y recuperación FULLTEXT por cobertura exacta. No hay manuales reales aprobados ni generación conectada; nunca enviar expedientes al chat público. Ver RAG_BASE_2026-12-07.md. Marketplace de vehículos solicitado después de este incremento; conservar datos privados fuera de las publicaciones.

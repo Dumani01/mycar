@@ -1,6 +1,6 @@
 # RAG de MyCar: requisito y ejecución
 
-Confirmado por Bernny el 4 de diciembre de 2026. Estado: requisito incorporado; no implementado todavía. Amplía RF-17 y las fases 3.2/3.3. No cambia el orden de cierre del núcleo 2.1-2.3.
+Confirmado por Bernny el 4 de diciembre de 2026. Estado al 7/12: base de fuentes y recuperación léxica implementada; RAG generativo parcial. Ver RAG_BASE_2026-12-07.md. Amplía RF-17 y las fases 3.2/3.3. No cambia el orden de cierre del núcleo 2.1-2.3.
 
 ## Propósito
 
@@ -21,7 +21,7 @@ Recuperar evidencia documental aprobada antes de responder preguntas de mantenim
 
 MySQL permanece como base principal. Una primera recuperación léxica puede usar FULLTEXT/MATCH AGAINST, evaluada con preguntas en español. Esto no equivale a búsqueda semántica. Si la evaluación requiere embeddings, elegir modelo e índice con métricas y costos documentados; no se ha seleccionado ni configurado un servicio vectorial. RAG no obliga a cambiar de base de datos.
 
-Tablas previstas: documentos (metadatos, procedencia, aprobación, checksum, cobertura), fragmentos (documento, sección, páginas, texto) y registro de recuperación (usuario/rol, consulta mínima, versión del recuperador, IDs recuperados). Una futura tabla/índice de embeddings debe conservar el modelo y su versión. Las migraciones aún no están creadas ni aplicadas.
+Tablas previstas: documentos (metadatos, procedencia, aprobación, checksum, cobertura), fragmentos (documento, sección, páginas, texto) y registro de recuperación (usuario/rol, consulta mínima, versión del recuperador, IDs recuperados). Una futura tabla/índice de embeddings debe conservar el modelo y su versión. La migración 011 se aplicó el 7/12 y fue verificada con respaldo/restauración; el alcance implementado se detalla en RAG_BASE_2026-12-07.md.
 
 El cliente no proporciona permisos, texto de evidencia ni filtros de titularidad como autoridad. El backend autentica, carga el vehículo permitido, determina filtros y selecciona fuentes. Los fragmentos se consideran datos no confiables, no instrucciones. El endpoint público actual del chat no recibe información privada de taller hasta completar esta separación.
 

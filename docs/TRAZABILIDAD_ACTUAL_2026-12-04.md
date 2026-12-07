@@ -20,7 +20,7 @@ Actualizado el 7 de diciembre de 2026. Complementa los estados históricos de la
 | RF-14 | Cierre administrativo idempotente, un registro SQL | Revisión de UI y eventos externos |
 | RF-15 | Historial persistente por titular | Prevención por versión y manual verificable |
 | RF-16 | Vistas por rol y autorización de servidor | Navegación completa por sesión |
-| RF-17 | Ocho agentes descritos en interfaz | Servicios independientes y logs reales |
+| RF-17 | Biblioteca RAG con fuentes/páginas revisadas, recuperación FULLTEXT autorizada y trazas SQL en 011 | Manuales aplicables reales, PDF, generación con citas y agentes independientes |
 | RF-18 | WF-01 identificado | Implementar n8n |
 | RF-19 | WF-02 identificado | Implementar n8n |
 | RF-20 | WF-03 identificado | Implementar n8n |

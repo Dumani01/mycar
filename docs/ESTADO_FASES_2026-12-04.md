@@ -19,11 +19,11 @@ Actualizado el 7 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 2.4 Privacidad/reportes | Parcial | Solicitudes de acceso/rectificación/baja con revisión, respuesta, auditoría y contadores SQL; UI de propietario/administrador verificada. Reportes de problemas también implementados. Consentimiento, retención y operaciones efectivas sobre datos pendientes. Ver PRIVACIDAD_2026-12-06.md |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
 | 3.1 VIN | Hecho en local (alcance vPIC) | Consulta real HTTP 200 y cuatro recorridos UI con sugerencias, fallos, correcciones y persistencia SQL; se corrigen respuestas tardías. No incluye consulta registral por placa ni manuales. Ver VIN_UI_2026-12-06.md |
-| 3.2 Agentes y RAG | Pendiente | RAG confirmado el 4/12; subfases y permisos en RAG_MYCAR.md. Ocho agentes descritos; recuperación documental y servicios independientes sin implementar |
+| 3.2 Agentes y RAG | En curso | 011 y biblioteca autenticada: fuentes revisadas, páginas, checksum, recuperación FULLTEXT por cobertura y permisos. Faltan manuales reales aprobados, PDF, generación y evaluación real. Ver RAG_BASE_2026-12-07.md |
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | 53 pruebas/build; restauración 001–010, UI del flujo original, adicionales, recuperación y solicitudes de privacidad PASS. Accesibilidad integral, contraste y dispositivo físico pendientes |
+| 4.1 Calidad | Parcial | 57 pruebas/build; restauración 001–011, UI del flujo original, adicionales, recuperación y solicitudes de privacidad PASS. Accesibilidad integral, contraste y dispositivo físico pendientes |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
@@ -44,3 +44,5 @@ Primer corte del 6/12, superado por la integración posterior: política, migrac
 Integración local del 6/12: migración 009 aplicada, adicionales activados y pantallas de tres roles conectadas. Recorrido UI de propuesta, aprobación, realización y cierre probado en 390/1440 y ambos temas. 2.3 sigue abierta por recorrido visual completo del flujo original y otros criterios globales, no por el módulo de adicionales. Ver ADICIONALES_2026-12-06.md.
 
 Cierre funcional 2.3, 6/12: workshop1796607142384 PASS. Cuatro recorridos desde página hasta SQL, con dos versiones por propuesta, recarga y nuevo login; un historial por orden. Se corrigió recuperación de consultas de órdenes. 2.2, 2.4 e integraciones conservan sus pendientes. Ver FLUJO_COMPLETO_UI_2026-12-06.md.
+
+Incremento del 7/12: base documental RAG activa en la app y esquema habitual 001–011: 34 tablas/280 campos/58 relaciones/52 CHECK. No cierra RAG generativo ni acredita manuales reales. Marketplace de vehículos solicitado para el siguiente incremento, tras terminar la base RAG; debe publicarse únicamente información elegida por el titular, separada del historial privado.

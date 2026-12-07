@@ -23,6 +23,7 @@ import {BugReports} from './BugReports';
 import {ChangePassword} from './ChangePassword';
 import {PasswordRecovery} from './PasswordRecovery';
 import {PrivacyRequests} from './PrivacyRequests';
+import {RagLibrary} from './RagLibrary';
 import {ObdBeta} from './ObdBeta';
 import {getAccount,registerOwner,signIn,signOut,type AccountUser} from './auth-client';
 
@@ -196,6 +197,7 @@ function App() {
   function pageContent() {
     if (page === 'inicio' && account && role === 'propietario') return <ServerGarage role={role}/>;
     if (page === 'inicio') return role === 'propietario' ? ownerDashboard() : operationalDashboard();
+    if (page === 'ia' && account) return <RagLibrary admin={account.roles.includes('administrador')}/>;
     if (page === 'ia') return agentView();
     if (page === 'cuenta') return accountView();
     if (page === 'vehiculos' && account) return <ServerGarage role={role}/>;
@@ -255,7 +257,7 @@ function App() {
 
   return <div className="app-shell"><MeshBackground/>
     <div className="main-shell"><Navbar2 groups={navbarGroups} open={mobileOpen} onOpenChange={setMobileOpen} onHome={()=>navigate('inicio')} panelRef={sidebarRef} menuRef={menuButtonRef} preview={account?undefined:<VehiclePhoto vehicle={vehicle} compact/>} ctaLabel={role==='propietario'?'Solicitar cita':role==='mecanico'?'Mis órdenes':'Ver agenda'} onAction={()=>role==='propietario'?(account?navigate('vehiculos'):setModal({kind:vehicle?'appointment':'vehicle'})):navigate(role==='mecanico'?'ordenes':'citas')} actions={<div className="topbar-right"><ThemeToggle theme={theme} onChange={setTheme}/><NotificationInboxPopover notices={notices} onRead={id=>setStore(prev=>({...prev,notices:prev.notices.map(notice=>notice.id===id?{...notice,read:true}:notice)}))} onReadAll={()=>setStore(prev=>({...prev,notices:prev.notices.map(notice=>notice.ownerId===OWNER?{...notice,read:true}:notice)}))}/><button className="navbar2-access" onClick={async()=>{if(account){try{await signOut();setAccount(null);setRole('propietario');navigate('inicio');notify('Sesión cerrada.');}catch(error){notify(error instanceof Error?error.message:'No se pudo cerrar sesión.');}}else setAuth('login');}}>{account?'Salir':'Acceder'}</button></div>}/>
-    <main id="main-content">{account&&<div className="info-banner"><ShieldCheck size={18}/><span>Sesión de {account.fullName} activa. {['vehiculos','citas','presupuestos','ordenes','historial','catalogo','equipo','cuenta','crm','fallos'].includes(page)||(page==='inicio'&&role==='propietario')?'Esta sección consulta los datos de tu cuenta en el servidor.':'Esta sección conserva información local; consulta las secciones del taller para ver tus registros del servidor.'}</span></div>}{storageError && <div className="info-banner error"><CircleAlert size={18}/>No se pueden guardar los cambios. Permanecerán solo durante esta sesión.</div>}{pageContent()}</main><PrismSilkFooter className="mycar-silk-footer" showContent={false} name="MyCar" socials={[]} columns={[]} credit={null} preset="nocturne" height="300px" stageMinHeight="300px" grain={.35} fontFamily="var(--font-sans)"
+    <main id="main-content">{account&&<div className="info-banner"><ShieldCheck size={18}/><span>Sesión de {account.fullName} activa. {['vehiculos','citas','presupuestos','ordenes','historial','catalogo','equipo','cuenta','crm','fallos','ia'].includes(page)||(page==='inicio'&&role==='propietario')?'Esta sección consulta los datos de tu cuenta en el servidor.':'Esta sección conserva información local; consulta las secciones del taller para ver tus registros del servidor.'}</span></div>}{storageError && <div className="info-banner error"><CircleAlert size={18}/>No se pueden guardar los cambios. Permanecerán solo durante esta sesión.</div>}{pageContent()}</main><PrismSilkFooter className="mycar-silk-footer" showContent={false} name="MyCar" socials={[]} columns={[]} credit={null} preset="nocturne" height="300px" stageMinHeight="300px" grain={.35} fontFamily="var(--font-sans)"
       palette={{paperTop:'#09090b',paperLow:'#101013',glow:'#3a2100',ink:'#fafafa',muted:'#a1a1aa',line:'rgba(255,255,255,.14)',chip:'#1c1c21',heart:'#e3af35',silk:['#e3af35','#ffffff','#ffd400','#7a4e05','#d92d20'],dark:true}} /></div><CarChat open={chatOpen} onClose={() => setChatOpen(false)} triggerId="mycar-ai-trigger"/><div className="ai-dock"><LiquidCollar radius={16} ringWidth={6} strength={0.95}><button type="button" id="mycar-ai-trigger" className="ai-dock-button" aria-label="Abrir chat MyCar AI" aria-expanded={chatOpen} aria-controls="mycar-chat" onClick={() => setChatOpen(!chatOpen)}><Sparkles size={20} aria-hidden="true"/><span>MyCar AI</span></button></LiquidCollar></div>{renderModal()}{toast && <div className="toast" role="status"><CircleAlert size={19}/><span>{toast}</span><button className="icon-button" aria-label="Cerrar aviso" onClick={() => setToast('')}><X size={17}/></button></div>}
   </div>;
 }
