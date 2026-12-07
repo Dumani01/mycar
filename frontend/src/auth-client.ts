@@ -41,3 +41,11 @@ export async function changePassword(currentPassword:string,newPassword:string):
 export async function registerOwner(fullName:string,email:string,password:string):Promise<AccountUser>{
   return (await request<{user:AccountUser}>('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fullName,email,password})})).user;
 }
+
+export async function requestPasswordRecovery(email:string):Promise<string>{
+  return (await request<{message:string}>('/api/auth/recovery/request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})})).message;
+}
+
+export async function resetPassword(token:string,newPassword:string):Promise<void>{
+  await request('/api/auth/recovery/reset',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token,newPassword})});
+}

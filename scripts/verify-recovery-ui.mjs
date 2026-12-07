@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+import nodemailer from 'nodemailer';
+import {createDatabase} from '../backend/auth.mjs';
+import {createApp} from '../backend/server.mjs';
+import {createRecoveryMailer} from '../backend/password-recovery.mjs';
+
+const db=createDatabase();assert.ok(db,'Configura backend/.env.');
+const messages=[],run=`recoveryui${Date.now()}`;
+const stream=nodemailer.createTransport({streamTransport:true,buffer:true});
+const mailer=createRecoveryMailer({MYCAR_PUBLIC_ORIGIN:'http://127.0.0.1:5173',SMTP_HOST:'smtp.example.test',SMTP_USER:'qa',SMTP_PASSWORD:'qa',SMTP_FROM:'mycar@example.test'},()=>({sendMail:async mail=>{messages.push(mail);return stream.sendMail(mail);}}));
+const app=createApp({db,recoveryMailer:mailer});
+const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+const base=`http://127.0.0.1:${server.address().port}`;mailer.origin=base;
+let browser;const screenshots=[],pageErrors=[];
+const output='docs/qa/recovery';await mkdir(output,{recursive:true});
+const post=(path,body)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+try{
+  browser=await chromium.launch({channel:'chrome',headless:true});
+  let index=0;
+  for(const width of [1440,390])for(const theme of ['dark','light']){
+    const context=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
+    await context.addInitScript(value=>localStorage.setItem('mycar-theme',value),theme);
+    const page=await context.newPage();page.on('pageerror',error=>pageErrors.push(error.message));
+    const owner={email:`${run}-${index++}@example.test`,password:randomBytes(24).toString('hex'),fullName:'QA recuperación MyCar'};
+    assert.equal((await post('/api/auth/register',owner)).status,201);
+    const login=await post('/api/auth/login',owner);const cookie=login.headers.get('set-cookie').split(';')[0];
+    await page.goto(base,{waitUntil:'networkidle'});
+    await page.getByRole('button',{name:'Acceder',exact:true}).click();
+    await page.getByRole('button',{name:'¿Olvidaste tu contraseña?',exact:true}).click();
+    await page.getByRole('heading',{name:'Recupera tu acceso',exact:true}).waitFor();
+    await page.getByLabel('Correo electrónico',{exact:true}).fill(owner.email);
+    await page.getByRole('button',{name:'Enviar enlace de recuperación',exact:true}).click();
+    await page.getByRole('status').filter({hasText:'Si la cuenta existe'}).waitFor();
+    await app.locals.drainRecovery();
+    const path=`${output}/request-${width}-${theme}.png`;await page.screenshot({path,fullPage:true});screenshots.push(path);
+    const link=messages.filter(mail=>mail.to===owner.email&&mail.text.includes('#recover=')).at(-1).text.match(/http[^\s]+/)[0];
+    await page.goto(link,{waitUntil:'networkidle'});
+    await page.getByRole('heading',{name:'Crea una nueva contraseña',exact:true}).waitFor();
+    assert.equal(new URL(page.url()).hash,'');
+    assert.equal(await page.evaluate(()=>sessionStorage.length),0);
+    const next=randomBytes(24).toString('hex');
+    await page.getByLabel('Nueva contraseña',{exact:true}).fill(next);
+    await page.getByLabel('Confirmar nueva contraseña',{exact:true}).fill('mismatched-password');
+    await page.getByRole('button',{name:'Guardar nueva contraseña',exact:true}).click();
+    await page.getByRole('alert').filter({hasText:'no coinciden'}).waitFor();
+    assert.equal(await page.getByLabel('Nueva contraseña',{exact:true}).inputValue(),next);
+    await page.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(next);
+    const formShot=`${output}/reset-${width}-${theme}.png`;await page.screenshot({path:formShot,fullPage:true});screenshots.push(formShot);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await page.getByRole('button',{name:'Guardar nueva contraseña',exact:true}).click();
+    await page.getByRole('heading',{name:'Contraseña actualizada',exact:true}).waitFor();
+    assert.equal((await fetch(base+'/api/auth/me',{headers:{cookie}})).status,401);
+    assert.equal((await post('/api/auth/login',owner)).status,401);
+    await page.getByRole('button',{name:'Ir a iniciar sesión',exact:true}).click();
+    await page.getByLabel('Correo electrónico',{exact:true}).fill(owner.email);
+    await page.getByLabel('Contraseña',{exact:true}).fill(next);
+    await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();
+    await page.getByRole('heading',{name:'Mis vehículos',exact:true}).waitFor();
+    // Reutilización desde el navegador: mensaje recuperable y opción de pedir otro enlace.
+    await page.goto(link,{waitUntil:'networkidle'});
+    await page.getByLabel('Nueva contraseña',{exact:true}).fill(owner.password);
+    await page.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(owner.password);
+    await page.getByRole('button',{name:'Guardar nueva contraseña',exact:true}).click();
+    await page.getByRole('alert').filter({hasText:'no es válido o venció'}).waitFor();
+    await page.getByRole('button',{name:'Solicitar otro enlace',exact:true}).click();
+    await page.getByLabel('Correo electrónico',{exact:true}).waitFor();
+    // Fallo de status no muestra un formulario habilitado ni un estado vacío; reintento recupera.
+    await page.route('**/api/auth/recovery/status',route=>route.fulfill({status:503,json:{error:'controlled'}}));
+    await page.getByRole('button',{name:'Volver al acceso',exact:true}).click();
+    await page.getByRole('button',{name:'¿Olvidaste tu contraseña?',exact:true}).click();
+    await page.getByRole('alert').filter({hasText:'No se pudo comprobar'}).waitFor();
+    await page.unroute('**/api/auth/recovery/status');
+    await page.getByRole('button',{name:'Reintentar consulta',exact:true}).click();
+    await page.getByLabel('Correo electrónico',{exact:true}).waitFor();
+    await page.route('**/api/auth/recovery/status',route=>route.fulfill({status:200,json:{configured:false}}));
+    await page.getByRole('button',{name:'Volver al acceso',exact:true}).click();
+    await page.getByRole('button',{name:'¿Olvidaste tu contraseña?',exact:true}).click();
+    await page.getByRole('status').filter({hasText:'aún no está configurada'}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Enviar enlace de recuperación',exact:true}).count(),0);
+    await context.close();
+  }
+  assert.deepEqual(pageErrors,[]);
+  const result={result:'PASS',run,widths:[1440,390],themes:['dark','light'],flows:4,screenshots:screenshots.map(path=>path.split('/').at(-1)),overflow:false,pageErrors,confirmationValidation:true,tokenRemovedFromAddress:true,reusedLinkRejected:true,statusRetry:true,unconfiguredHonest:true,oldSessionsRevoked:true,newUiLogin:true,externalDelivery:false};
+  await writeFile(`${output}/result.json`,JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}finally{await browser?.close();await app.locals.drainRecovery();await new Promise(resolve=>server.close(resolve));await db.end();}

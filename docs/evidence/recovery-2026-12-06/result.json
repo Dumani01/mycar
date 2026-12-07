@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "run": "recoveryui1796609941236",
+  "widths": [
+    1440,
+    390
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "flows": 4,
+  "screenshots": [
+    "request-1440-dark.png",
+    "reset-1440-dark.png",
+    "request-1440-light.png",
+    "reset-1440-light.png",
+    "request-390-dark.png",
+    "reset-390-dark.png",
+    "request-390-light.png",
+    "reset-390-light.png"
+  ],
+  "overflow": false,
+  "pageErrors": [],
+  "confirmationValidation": true,
+  "tokenRemovedFromAddress": true,
+  "reusedLinkRejected": true,
+  "statusRetry": true,
+  "unconfiguredHonest": true,
+  "oldSessionsRevoked": true,
+  "newUiLogin": true,
+  "externalDelivery": false
+}

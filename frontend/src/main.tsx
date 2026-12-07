@@ -21,6 +21,7 @@ import {ServerTeam} from './ServerTeam';
 import {ServerCrm} from './ServerCrm';
 import {BugReports} from './BugReports';
 import {ChangePassword} from './ChangePassword';
+import {PasswordRecovery} from './PasswordRecovery';
 import {ObdBeta} from './ObdBeta';
 import {getAccount,registerOwner,signIn,signOut,type AccountUser} from './auth-client';
 
@@ -59,6 +60,8 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
 }
 
 function App() {
+  const [resetToken,setResetToken]=useState(()=>new URLSearchParams(window.location.hash.slice(1)).get('recover')?.slice(0,256)||'');
+  useEffect(()=>{if(resetToken)window.history.replaceState(null,'',window.location.pathname+window.location.search);},[resetToken]);
   const [theme,setTheme]=useState<'dark'|'light'>(()=>localStorage.getItem('mycar-theme')==='light'?'light':'dark');
   useEffect(()=>{document.documentElement.classList.toggle('light',theme==='light');document.documentElement.classList.toggle('dark',theme==='dark');document.documentElement.style.colorScheme=theme;localStorage.setItem('mycar-theme',theme);},[theme]);
   const [store, setStore] = useState<Store>(load);
@@ -92,7 +95,12 @@ function App() {
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); menuButtonRef.current?.focus(); };
   }, [mobileOpen]);
-  const [auth, setAuth] = useState<null | 'login' | 'register' | 'recover'>(null);
+  const [auth, setAuth] = useState<null | 'login' | 'register' | 'recover'>(resetToken?'recover':null);
+  useEffect(()=>{
+    const receiveRecovery=()=>{const token=new URLSearchParams(window.location.hash.slice(1)).get('recover');if(token){setResetToken(token.slice(0,256));setAuth('recover');}};
+    window.addEventListener('hashchange',receiveRecovery);
+    return()=>window.removeEventListener('hashchange',receiveRecovery);
+  },[]);
   const [search, setSearch] = useState('');
   const [agent, setAgent] = useState<string | null>(null);
   const [answer, setAnswer] = useState('');
@@ -240,6 +248,7 @@ function App() {
     return <Modal title="Explora MyCar" onClose={close}><div className="prose"><h3>Un mismo flujo, tres perspectivas</h3><p>Usa el selector de vista del menú superior para recorrer propietario, administrador y mecánico. Es un modo de revisión visual; no representa un inicio de sesión real.</p><h3>Prueba el recorrido completo</h3><p>Crea una cita como propietario. Confírmala y prepara el presupuesto como administrador. Apruébalo como propietario. Asígnalo como administrador y completa el trabajo como mecánico. El administrador realiza el cierre y el propietario puede consultar el historial.</p><p>Los datos se conservan en este navegador. IA, NHTSA, autenticación, SQL y n8n todavía requieren integración con el backend.</p></div></Modal>;
   }
 
+  if (auth === 'recover') return <PasswordRecovery key={resetToken||'request'} token={resetToken} onLogin={()=>{setResetToken('');setAccount(null);setAuth('login');}} onRequestNew={()=>setResetToken('')}/>;
   if (auth === 'login') return <Login3 role={role} onRoleChange={setRole} onEnter={async(email,password)=>{const user=await signIn(email,password);setAccount(user);setRole(user.roles.includes('administrador')?'administrador':user.roles.includes('mecanico')?'mecanico':'propietario');setAuth(null);navigate(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');notify(`Sesión iniciada como ${user.fullName}.`);}} onExplore={()=>{setAuth(null);navigate('inicio');notify(`Vista local de ${roleNames[role].toLowerCase()} abierta.`);}} onRegister={()=>setAuth('register')} onRecover={()=>setAuth('recover')} onClose={()=>setAuth(null)}/>;
   if (auth) return <div className="auth-layout"><MeshBackground/><div className="auth-story"><Brand/><h1>Tu vehículo, en buenas manos.</h1><p>Organiza cada cuidado desde un mismo lugar.</p><VehiclePhoto/></div><div className="auth-form"><button className="text-button" onClick={()=>setAuth('login')}><X size={17}/> Volver al acceso</button><div className="panel"><h2>{auth === 'register' ? 'Crea tu cuenta' : 'Recupera tu acceso'}</h2><p className="muted">{auth==='register'?'El registro crea una cuenta de propietario en el servidor configurado.':'La recuperación por correo aún no está disponible.'}</p>{auth==='register'?<form className="stack-form" onSubmit={async event=>{event.preventDefault();const data=new FormData(event.currentTarget);try{await registerOwner(String(data.get('name')),String(data.get('email')),String(data.get('password')));setAuth('login');notify('Cuenta creada. Inicia sesión para continuar.');}catch(error){notify(error instanceof Error?error.message:'No se pudo crear la cuenta.');}}}><label>Nombre<input name="name" required autoComplete="name"/></label><label>Correo electrónico<input name="email" type="email" required autoComplete="email" placeholder="tu@correo.com"/></label><label>Contraseña<input name="password" type="password" minLength={12} required autoComplete="new-password"/></label><button className="primary" type="submit">Crear cuenta</button></form>:<button className="secondary" onClick={()=>setAuth('login')}>Volver al acceso</button>}</div></div>{toast&&<div className="toast" role="status">{toast}</div>}</div>;
 

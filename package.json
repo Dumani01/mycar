@@ -17,7 +17,9 @@
     "verify:crm-reports-ui": "node --env-file-if-exists=backend/.env scripts/verify-crm-reports-ui.mjs",
     "verify:agenda-ui": "node --env-file-if-exists=backend/.env scripts/verify-appointment-changes-ui.mjs",
     "verify:supplements-ui": "node --env-file-if-exists=backend/.env scripts/verify-supplements-ui.mjs",
-    "verify:workshop-ui": "node --env-file-if-exists=backend/.env scripts/verify-workshop-ui.mjs"
+    "verify:workshop-ui": "node --env-file-if-exists=backend/.env scripts/verify-workshop-ui.mjs",
+    "verify:recovery-api": "node --env-file-if-exists=backend/.env database/tests/password_recovery_real_mysql.mjs",
+    "verify:recovery-ui": "node --env-file-if-exists=backend/.env scripts/verify-recovery-ui.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -26,6 +28,7 @@
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.468.0",
     "mysql2": "^3.26.0",
+    "nodemailer": "^10.6.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

@@ -14,7 +14,7 @@ Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 1.3 Taller | Parcial | Paneles API de equipo, catálogo, presupuesto y órdenes; recorrido funcional completo verificado en 2.3. Auditoría integral de interfaz pendiente |
 | 1.4 Chat | Parcial | Dominio automotriz y correcciones de foco/móvil; auditoría integral pendiente |
 | 2.1 Modelo | Hecho (alcance del modelo 001–004) | MySQL real: 24 tablas, 35 relaciones, 22 CHECK. Instalación aislada 001–004, respaldo/restauración, comparación de filas y arranque API restaurada PASS; diccionario de 169 campos y revisión 3FN documentados. Evidencia en database/evidence/recovery-2026-12-04.json |
-| 2.2 Identidad | En curso | Cambio de contraseña, sesiones SQL revocables, logout selectivo y límites de login/registro verificados. Acceso de tres roles comprobado en 2.3; recuperación por correo y cobertura restante de identidad pendientes |
+| 2.2 Identidad | En curso | Recuperación implementada y verificada con MySQL y correo de memoria: hash, 20 minutos, uso único, sesiones revocadas y UI en ambos temas/anchos. Falta entrega SMTP externa y cobertura restante de identidad. Ver RECUPERACION_ACCESO_2026-12-06.md |
 | 2.3 Flujo | Hecho en local (alcance funcional) | Flujo completo UI/API/SQL PASS en 390/1440, claro/oscuro y CRC/USD: registro, cita, confirmación, propuestas, rechazo/aprobación, asignación, ejecución, cierre e historial tras nuevo login. Agenda y adicionales también verificados. Ver FLUJO_COMPLETO_UI_2026-12-06.md |
 | 2.4 Privacidad/reportes | Parcial | Reportes de problemas privados y auditados implementados. Consentimiento, retención, privacidad e indicadores globales siguen pendientes |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
@@ -23,7 +23,7 @@ Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |
 | 3.5 OBD-II | Beta visual | Vista inicial de solo lectura y sin mediciones; hardware pendiente |
-| 4.1 Calidad | Parcial | 47 pruebas/build, restauración 001–009, UI del flujo original y adicionales PASS. Accesibilidad integral, contraste y dispositivo físico pendientes |
+| 4.1 Calidad | Parcial | 50 pruebas/build; restauración 001–009, UI del flujo original, adicionales y recuperación PASS. Accesibilidad integral, contraste y dispositivo físico pendientes |
 | 4.2 Documentación | Parcial | PDF/DOCX de anteproyecto histórico, mockups y libro de marca; cotejo FWD y actualización del anteproyecto pendientes |
 | 4.3 Despliegue | Pendiente | Sin operación pública, restauración ni rollback comprobados |
 | 4.4 Migración | Parcial | ZIP de avance y ZIP de documentos; paquete final actualizado y arranque limpio pendientes |
