@@ -1,4 +1,4 @@
-import {useEffect,useState,type FormEvent} from 'react';
+import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {CalendarDays,CarFront,ExternalLink,LoaderCircle,Plus,Search} from 'lucide-react';
 import type {Role} from './domain';
 import {VehicleMileage} from './VehicleMileage';
@@ -33,6 +33,8 @@ export function ServerGarage({role}: {role:Role}){
   const [editing,setEditing]=useState(false);
   const [saving,setSaving]=useState(false);
   const [decoding,setDecoding]=useState(false);
+  const lookup=useRef<{sequence:number;controller:AbortController|null}>({sequence:0,controller:null});
+  useEffect(()=>()=>{lookup.current.sequence++;lookup.current.controller?.abort();},[]);
   const [vin,setVin]=useState('');
   const [make,setMake]=useState('');
   const [model,setModel]=useState('');
@@ -57,13 +59,17 @@ export function ServerGarage({role}: {role:Role}){
   },[role]);
   if(role!=='propietario')return <section className="panel server-garage"><h2>Mis vehículos</h2><p>Esta sección requiere una cuenta de propietario.</p></section>;
   const decode=async()=>{
+    lookup.current.controller?.abort();
+    const sequence=++lookup.current.sequence;
+    const controller=new AbortController();lookup.current.controller=controller;
     setMessage('');setSource(null);
     const normalized=vin.trim().toUpperCase();
     if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(normalized)){setMessage('Escribe un VIN válido de 17 caracteres o completa los datos manualmente.');return;}
     setDecoding(true);
     try{
       const query=modelYear?`?modelYear=${encodeURIComponent(modelYear)}`:'';
-      const result=await api<VinResult>(`/api/vin/${normalized}${query}`);
+      const result=await api<VinResult>(`/api/vin/${normalized}${query}`,{signal:controller.signal});
+      if(sequence!==lookup.current.sequence)return;
       setSource(result.source);
       if(result.found){
         if(result.suggestions.make)setMake(result.suggestions.make);
@@ -71,11 +77,12 @@ export function ServerGarage({role}: {role:Role}){
         if(result.suggestions.modelYear)setModelYear(String(result.suggestions.modelYear));
         setMessage('Sugerencias cargadas. Revisa y corrige los campos antes de guardar.');
       }else setMessage('No hubo datos suficientes. Completa los campos manualmente.');
-    }catch(cause){setMessage(`${cause instanceof Error?cause.message:'No se pudo consultar el VIN.'} Puedes continuar manualmente.`);}
-    finally{setDecoding(false);}
+    }catch(cause){if(sequence===lookup.current.sequence)setMessage(`${cause instanceof Error?cause.message:'No se pudo consultar el VIN.'} Puedes continuar manualmente.`);}
+    finally{if(sequence===lookup.current.sequence)setDecoding(false);}
   };
+  const cancelLookup=()=>{lookup.current.sequence++;lookup.current.controller?.abort();setDecoding(false);setSource(null);};
   const save=async(event:FormEvent<HTMLFormElement>)=>{
-    event.preventDefault();setSaving(true);setError('');
+    event.preventDefault();if(saving||decoding)return;setSaving(true);setError('');
     try{
       const result=await api<{vehicle:SavedVehicle}>('/api/vehicles',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({make,model,modelYear:Number(modelYear),plate,vin,market,trimName})});
       setVehicles(previous=>[result.vehicle,...previous]);
@@ -93,10 +100,10 @@ export function ServerGarage({role}: {role:Role}){
     finally{setBooking(false);}
   };
   return <div className="server-garage">
-    <div className="section-title"><div><span className="eyebrow">CUENTA DEL TALLER</span><h2>Mis vehículos</h2><p>Registros asociados a tu cuenta. Las fotos solo se muestran si fueron guardadas con fuente y licencia.</p></div><button className="primary" type="button" onClick={()=>setEditing(value=>!value)}><Plus size={17}/>{editing?'Cerrar formulario':'Agregar vehículo'}</button></div>
+    <div className="section-title"><div><span className="eyebrow">CUENTA DEL TALLER</span><h2>Mis vehículos</h2><p>Registros asociados a tu cuenta. Las fotos solo se muestran si fueron guardadas con fuente y licencia.</p></div><button className="primary" type="button" disabled={saving} onClick={()=>{cancelLookup();setEditing(value=>!value);}}><Plus size={17}/>{editing?'Cerrar formulario':'Agregar vehículo'}</button></div>
     {error&&<div className="info-banner error" role="alert">{error}</div>}
     {message&&<p className="server-garage-note" role="status">{message}</p>}
-    {editing&&<form className="panel stack-form server-garage-form" onSubmit={save}>
+    {editing&&<form className="panel stack-form server-garage-form" onSubmit={save} onChangeCapture={()=>{cancelLookup();setMessage('');}}>
       <h3>Registra tu vehículo por placa</h3>
       <label>Placa<input value={plate} onChange={event=>{setPlate(event.target.value.toUpperCase());setPlateChecked(false);}} maxLength={24} required placeholder="Número de placa"/></label>
       <button className="secondary" type="button" onClick={()=>{const saved=vehicles.find(vehicle=>vehicle.plate===plate.trim().toUpperCase());setPlateChecked(true);setMessage(saved?`${saved.make} ${saved.model} ${saved.modelYear} ya está registrado en tu cuenta.`:'No encontramos esta placa en tu cuenta. Completa la ficha del vehículo; la consulta registral externa aún no está conectada.');}} disabled={!/^[A-Z0-9 -]{2,24}$/.test(plate.trim())}><Search size={16}/> Buscar en mi garaje</button>
@@ -108,7 +115,7 @@ export function ServerGarage({role}: {role:Role}){
       <div className="form-grid"><label>Marca<input value={make} onChange={event=>setMake(event.target.value)} maxLength={80} required/></label><label>Modelo<input value={model} onChange={event=>setModel(event.target.value)} maxLength={80} required/></label></div>
       <div className="form-grid"><label>Año<input type="number" value={modelYear} onChange={event=>setModelYear(event.target.value)} min={1886} max={2100} required/></label><label>Mercado de origen<input value={market} onChange={event=>setMarket(event.target.value)} maxLength={80} placeholder="Por confirmar"/></label></div>
       <label>Versión o acabado<input value={trimName} onChange={event=>setTrimName(event.target.value)} maxLength={120} placeholder="Por confirmar"/></label>
-      <button className="primary" type="submit" disabled={saving}>{saving?<LoaderCircle size={16} className="loading-icon"/>:<CarFront size={16}/>} {saving?'Guardando…':'Guardar vehículo'}</button>
+      <button className="primary" type="submit" disabled={saving||decoding}>{saving?<LoaderCircle size={16} className="loading-icon"/>:<CarFront size={16}/>} {saving?'Guardando…':'Guardar vehículo'}</button>
       </>}
     </form>}
     {appointmentVehicle&&<form className="panel stack-form server-garage-form" onSubmit={reserve}>
