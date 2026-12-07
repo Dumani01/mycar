@@ -46,3 +46,5 @@ Integración local del 6/12: migración 009 aplicada, adicionales activados y pa
 Cierre funcional 2.3, 6/12: workshop1796607142384 PASS. Cuatro recorridos desde página hasta SQL, con dos versiones por propuesta, recarga y nuevo login; un historial por orden. Se corrigió recuperación de consultas de órdenes. 2.2, 2.4 e integraciones conservan sus pendientes. Ver FLUJO_COMPLETO_UI_2026-12-06.md.
 
 Incremento del 7/12: base documental RAG activa en la app y esquema habitual 001–011: 34 tablas/280 campos/58 relaciones/52 CHECK. No cierra RAG generativo ni acredita manuales reales. Marketplace de vehículos solicitado para el siguiente incremento, tras terminar la base RAG; debe publicarse únicamente información elegida por el titular, separada del historial privado.
+
+Marketplace 5.1, 7/12: m�dulo local implementado y probado en ambos temas/anchos. 012 aplicada; 36 tablas/310 campos/62 FK/60 CHECK. Ver MARKETPLACE_2026-12-07.md. Moderaci�n, pol�ticas y despliegue p�blico permanecen abiertos.
