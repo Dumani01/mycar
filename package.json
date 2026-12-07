@@ -22,7 +22,8 @@
     "verify:recovery-ui": "node --env-file-if-exists=backend/.env scripts/verify-recovery-ui.mjs",
     "verify:privacy-api": "node --env-file-if-exists=backend/.env database/tests/privacy_real_mysql.mjs",
     "verify:privacy-ui": "node --env-file-if-exists=backend/.env scripts/verify-privacy-ui.mjs",
-    "verify:vin-ui": "node --env-file-if-exists=backend/.env scripts/verify-vin-ui.mjs"
+    "verify:vin-ui": "node --env-file-if-exists=backend/.env scripts/verify-vin-ui.mjs",
+    "verify:mail": "node --env-file-if-exists=backend/.env scripts/verify-mail.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

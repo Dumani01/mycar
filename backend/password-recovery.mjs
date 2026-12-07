@@ -1,6 +1,7 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import bcrypt from 'bcrypt';
 import nodemailer from 'nodemailer';
+import {createMicrosoftTokenProvider} from './microsoft-mail-token.mjs';
 
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOKEN=/^[A-Za-z0-9_-]{43}$/;
@@ -20,14 +21,26 @@ export function recoveryOrigin(value,production=false){
 export function createRecoveryMailer(env=process.env,transportFactory=nodemailer.createTransport){
   const origin=recoveryOrigin(env.MYCAR_PUBLIC_ORIGIN,env.NODE_ENV==='production');
   const port=Number(env.SMTP_PORT||587);
-  if(!origin||!env.SMTP_HOST||/[\r\n]/.test(env.SMTP_HOST)||!EMAIL.test(env.SMTP_FROM||'')||![465,587].includes(port)||!env.SMTP_USER||!env.SMTP_PASSWORD)return null;
-  const transport=transportFactory({host:env.SMTP_HOST,port,secure:port===465,requireTLS:true,auth:{user:env.SMTP_USER,pass:env.SMTP_PASSWORD},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:15000,disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false});
+  if(!origin||!env.SMTP_HOST||/[\r\n]/.test(env.SMTP_HOST)||!EMAIL.test(env.SMTP_FROM||'')||/[<>,;:]/.test(env.SMTP_FROM)||![465,587].includes(port)||!env.SMTP_USER)return null;
+  let auth;
+  if(env.SMTP_AUTH_MODE==='microsoft-oauth2'){
+    const provisionCallback=createMicrosoftTokenProvider(env);
+    if(!provisionCallback||port!==587||!['smtp.office365.com','smtp-mail.outlook.com'].includes(env.SMTP_HOST.toLowerCase())||env.SMTP_FROM.toLowerCase()!==env.SMTP_USER.toLowerCase())return null;
+    auth={type:'OAuth2',user:env.SMTP_USER,provisionCallback};
+  }else{
+    if(env.SMTP_AUTH_MODE&&env.SMTP_AUTH_MODE!=='password'||!env.SMTP_PASSWORD)return null;
+    auth={user:env.SMTP_USER,pass:env.SMTP_PASSWORD};
+  }
+  const transport=transportFactory({host:env.SMTP_HOST,port,secure:port===465,requireTLS:true,tls:{minVersion:'TLSv1.2'},auth,connectionTimeout:10000,greetingTimeout:10000,socketTimeout:15000,disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false});
   return {
     origin,
+    verify:()=>transport.verify(),
     async sendReset(to,link){
+      if(!EMAIL.test(to)||/[<>,;:]/.test(to))throw new Error('Destino de correo inválido.');
       await transport.sendMail({from:env.SMTP_FROM,to,subject:'Recupera tu acceso a MyCar',text:`Recibimos una solicitud para recuperar tu acceso a MyCar.\n\nAbre este enlace para crear una nueva contraseña:\n${link}\n\nVence en 20 minutos y solo se puede usar una vez. Solo funciona el enlace más reciente.\nSi no lo solicitaste, ignora este correo. Tu contraseña no ha cambiado.`});
     },
     async sendConfirmation(to){
+      if(!EMAIL.test(to)||/[<>,;:]/.test(to))throw new Error('Destino de correo inválido.');
       await transport.sendMail({from:env.SMTP_FROM,to,subject:'Tu contraseña de MyCar cambió',text:'Tu contraseña de MyCar se ha restablecido y se cerraron todas las sesiones anteriores.\nSi no realizaste este cambio, solicita otro enlace de recuperación y contacta al taller.'});
     },
   };
