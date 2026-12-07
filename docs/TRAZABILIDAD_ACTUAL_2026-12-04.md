@@ -9,7 +9,7 @@ Actualizado el 6 de diciembre de 2026. Complementa los estados históricos de la
 | RF-03 | Alta de mecánicos por administrador; prueba real | Gestión completa de personal y UI |
 | RF-04 | Vehículos API; titularidad comprobada en MySQL | Edición y recorrido visual |
 | RF-05 | Kilometraje declarado en API/SQL y garaje autenticado; prueba real rechaza retroceso y acceso ajeno | Garaje UI y recarga verificados; gestión de rectificaciones pendiente |
-| RF-06 | VIN vPIC desde backend; pruebas válidas/vacías/fallo | Recorrido visual del formulario |
+| RF-06 | VIN vPIC verificado API/UI/SQL; consulta externa y cuatro recorridos con fallos y correcciones manuales | Cobertura depende del proveedor; placa externa y manuales aplicables conservan su alcance separado |
 | RF-07 | Reserva 24 h/un puesto; cancelación y reprogramación solicitadas por titular, decisión administrativa, conflictos e historial probados API/SQL/UI | Recorrido visual integral del flujo y notificaciones externas |
 | RF-08 | Confirmación y cambios de agenda persistentes; fechas pasadas y reservas vencidas rechazadas | Auditoría integral de agenda y accesibilidad |
 | RF-09 | Catálogo y precios CRC/USD por administrador | Edición/gestión completa y UI |

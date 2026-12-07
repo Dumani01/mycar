@@ -5,7 +5,7 @@ Estado verificado el 6/12/2026: MySQL local activo, migraciones 001–010, 31 ta
 ## Instalación
 
 1. Crear una base vacía `mycar` con `utf8mb4` desde la administración de MySQL o Workbench. Seleccionarla antes de ejecutar SQL.
-2. Ejecutar una sola vez, en orden, `migrations/001_initial.sql`, `002_appointment_holds.sql`, `003_estimate_details.sql`, `004_vehicle_variant.sql`, `005_crm.sql`, `006_bug_reports.sql`, `007_appointment_changes.sql` `008_auth_sessions.sql`, `009_supplements.sql` y `010_privacy_requests.sql`. En instalaciones existentes, aplicar únicamente las pendientes; estos archivos no son idempotentes.
+2. Ejecutar una sola vez, en orden, `migrations/001_initial.sql`, `002_appointment_holds.sql`, `003_estimate_details.sql`, `004_vehicle_variant.sql`, `005_crm.sql`, `006_bug_reports.sql`, `007_appointment_changes.sql`, `008_auth_sessions.sql`, `009_supplements.sql` y `010_privacy_requests.sql`. En instalaciones existentes, aplicar únicamente las pendientes; estos archivos no son idempotentes.
 3. Configurar un usuario de aplicación con SELECT, INSERT, UPDATE y DELETE. Las migraciones necesitan otro usuario con permisos DDL. No guardar credenciales en Git ni pasarlas como argumento de comandos.
 4. Configurar localmente `backend/.env` con conexión y `JWT_SECRET`. Ejecutar `npm run verify:schema` para comprobar la estructura sin escribir datos.
 

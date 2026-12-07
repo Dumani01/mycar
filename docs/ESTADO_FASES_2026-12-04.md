@@ -18,7 +18,7 @@ Actualizado el 6 de diciembre de 2026 (se conserva el nombre de archivo del cort
 | 2.3 Flujo | Hecho en local (alcance funcional) | Flujo completo UI/API/SQL PASS en 390/1440, claro/oscuro y CRC/USD: registro, cita, confirmación, propuestas, rechazo/aprobación, asignación, ejecución, cierre e historial tras nuevo login. Agenda y adicionales también verificados. Ver FLUJO_COMPLETO_UI_2026-12-06.md |
 | 2.4 Privacidad/reportes | Parcial | Solicitudes de acceso/rectificación/baja con revisión, respuesta, auditoría y contadores SQL; UI de propietario/administrador verificada. Reportes de problemas también implementados. Consentimiento, retención y operaciones efectivas sobre datos pendientes. Ver PRIVACIDAD_2026-12-06.md |
 | 2.5 CRM (nuevo alcance) | Implementado en local | Directorio, prospectos, vínculos, vehículos/servicios, notas y tareas. API/MySQL y UI 390/1440, claro/oscuro PASS; sin mensajería automática |
-| 3.1 VIN | Parcial | vPIC backend y pruebas de fallo; recorrido visual pendiente |
+| 3.1 VIN | Hecho en local (alcance vPIC) | Consulta real HTTP 200 y cuatro recorridos UI con sugerencias, fallos, correcciones y persistencia SQL; se corrigen respuestas tardías. No incluye consulta registral por placa ni manuales. Ver VIN_UI_2026-12-06.md |
 | 3.2 Agentes y RAG | Pendiente | RAG confirmado el 4/12; subfases y permisos en RAG_MYCAR.md. Ocho agentes descritos; recuperación documental y servicios independientes sin implementar |
 | 3.3 Chat generativo | Parcial | Gateway; proveedor real sin configurar/verificar |
 | 3.4 n8n | Pendiente | Tres workflows sin ejecución verificada |

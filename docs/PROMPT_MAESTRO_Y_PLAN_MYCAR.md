@@ -65,8 +65,8 @@ Reportes privados de problemas implementados. Solicitudes de acceso, rectificaci
 
 ## Fase 3 — Integraciones y automatización
 
-### 3.1 VIN NHTSA — Pendiente
-Consulta desde backend con timeout y captura/corrección manual. **Cierre:** VIN válido, sin resultado y fallo externo probados. RF-06; RNF-06.
+### 3.1 Consulta VIN NHTSA — Hecho en local (6/12/2026)
+Consulta real a vPIC y cuatro recorridos autenticados en 390/1440, claro/oscuro, con respuesta válida/vacía/fallo/timeout, correcciones y persistencia SQL. Las consultas tardías se cancelan al editar o cerrar; no sobrescriben correcciones. Fuente y fecha visibles, campos editables. No acredita placa registral ni versión, mercado o manuales. Evidencia: VIN_UI_2026-12-06.md. RF-06; RNF-06.
 
 ### 3.2 Ocho agentes de IA — Pendiente
 Implementar AG-01 mantenimiento, AG-02 clasificación, AG-03 presupuestos, AG-04 resumen, AG-05 asistente automotriz, AG-06 planificación, AG-07 análisis y AG-08 auditoría documental. Definir entradas, salidas, permisos, fuentes y registro por agente. **Cierre:** pruebas con datos autorizados, fallos y revisión humana donde corresponda. RF-17.

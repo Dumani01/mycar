@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "run": "vinui1796612669420",
+  "flows": 4,
+  "widths": [
+    1440,
+    390
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "liveProbe": {
+    "status": 200,
+    "source": "NHTSA vPIC",
+    "sampleVin": "1HGCM82633A004352",
+    "make": "HONDA",
+    "model": "Accord",
+    "modelYear": 2003
+  },
+  "uiProvider": "controlled responses based on one live query",
+  "screenshots": [
+    "suggestions-1440-dark.png",
+    "suggestions-1440-light.png",
+    "suggestions-390-dark.png",
+    "suggestions-390-light.png"
+  ],
+  "invalidVinAvoidsUpstream": true,
+  "emptyAndFailureAndTimeoutManualEntry": true,
+  "staleResultDoesNotOverwriteEdits": true,
+  "closeCancelsLookup": true,
+  "saveBlockedDuringLookup": true,
+  "persistenceAndReload": true,
+  "overflow": false,
+  "pageErrors": []
+}
