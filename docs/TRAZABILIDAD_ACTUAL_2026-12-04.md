@@ -24,8 +24,8 @@ Actualizado el 6 de diciembre de 2026. Complementa los estados históricos de la
 | RF-18 | WF-01 identificado | Implementar n8n |
 | RF-19 | WF-02 identificado | Implementar n8n |
 | RF-20 | WF-03 identificado | Implementar n8n |
-| RF-21 | Solicitudes de privacidad locales | Consentimiento y gestión persistente |
-| RF-22 | Indicadores y logs locales | Reportes autorizados desde SQL |
+| RF-21 | Solicitudes privadas en SQL, revisión y respuesta administrativa; UI 390/1440 en ambos temas | Consentimiento, retención y aplicación efectiva de rectificación/baja; una resolución no borra datos |
+| RF-22 | Contadores de privacidad por estado reproducibles en SQL; auditoría de ese flujo y otros módulos | Indicadores globales y auditoría transversal del taller |
 | RF-23 | Vista OBD-II beta sin datos | Adaptador, conexión y lectura real |
 | RNF-01 | bcrypt/JWT jti, sesión revocable SQL, cookie, CSRF, titularidad y límites por proceso probados | Recuperación por correo, limitador distribuido antes de varias instancias y revisión integral |
 | RNF-02 | Configuración en .env excluida de Git; usuario DB limitado | Revisión de seguridad y paquete final |

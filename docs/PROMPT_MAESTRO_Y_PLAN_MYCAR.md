@@ -60,8 +60,8 @@ Registro de propietario, login bcrypt/JWT, cookie HttpOnly, roles/titularidad, a
 ### 2.3 API del flujo principal — Hecho en local (6/12/2026)
 El flujo vehículo → solicitud → confirmación → presupuesto de catálogo → decisión del titular → asignación → ejecución → cierre e historial está conectado a API/MySQL. La prueba workshop1796607142384 completa cuatro recorridos desde UI, con rechazo y v2, CRC/USD, ambos temas y 390/1440 px; verifica aislamiento del segundo propietario, nuevo login e historial único. Agenda y adicionales tienen evidencia adicional. Esquema y autorización necesarios disponibles; recuperación por correo sigue pendiente en 2.2. Alcance y límites: FLUJO_COMPLETO_UI_2026-12-06.md. No acredita despliegue ni accesibilidad integral. RF-04–15 en el alcance del flujo.
 
-### 2.4 Privacidad, auditoría y reportes — Pendiente
-Políticas y consentimientos reales, rectificación/baja, bitácoras e indicadores sobre datos persistentes. **Cierre:** permisos, conservación y cálculos documentados y probados. RF-21–22; RNF-11.
+### 2.4 Privacidad, auditoría y reportes — Parcial
+Reportes privados de problemas implementados. Solicitudes de acceso, rectificación y baja persistentes con revisión administrativa, respuesta, auditoría y contadores SQL: API/MySQL y cuatro recorridos UI PASS; migración 010 aplicada y restauración 001–010 probada. No modifica perfiles ni borra datos al registrar una resolución. Faltan políticas/consentimientos, inicio y excepciones de retención, aplicación efectiva de solicitudes e indicadores globales. Ver PRIVACIDAD_2026-12-06.md. **Cierre:** permisos, conservación y cálculos documentados y probados. RF-21–22; RNF-11.
 
 ## Fase 3 — Integraciones y automatización
 

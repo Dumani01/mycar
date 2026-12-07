@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "run": "privacyui1796611476169",
+  "flows": 4,
+  "widths": [
+    1440,
+    390
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "screenshots": [
+    "owner-1440-dark.png",
+    "admin-1440-dark.png",
+    "owner-1440-light.png",
+    "admin-1440-light.png",
+    "owner-390-dark.png",
+    "admin-390-dark.png",
+    "owner-390-light.png",
+    "admin-390-light.png"
+  ],
+  "overflow": false,
+  "pageErrors": [],
+  "creationPersistence": true,
+  "adminReviewAndResolution": true,
+  "ownerSeesAnswer": true,
+  "literalScriptNotExecuted": true,
+  "failedSubmissionPreservesForm": true,
+  "failedReloadBlocksActions": true,
+  "retryDoesNotDuplicate": true,
+  "noAutomaticDeletion": true
+}
