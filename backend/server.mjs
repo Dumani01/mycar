@@ -5,6 +5,7 @@ import {replyToCarQuestion} from './chat-service.mjs';
 import {createDatabase,installAuthRoutes} from './auth.mjs';
 import {installVehicleRoutes} from './vehicles.mjs';
 import {installVinRoutes} from './vin.mjs';
+import {installPlateRoutes} from './plate-lookup.mjs';
 import {installAppointmentRoutes} from './appointments.mjs';
 import {installServiceRoutes} from './services.mjs';
 import {installEstimateRoutes} from './estimates.mjs';
@@ -17,7 +18,7 @@ import {installPrivacyRoutes} from './privacy.mjs';
 import {installRagRoutes} from './rag.mjs';
 import {installMarketplaceRoutes} from './marketplace.mjs';
 
-export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET,supplementsEnabled=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true',privacyEnabled=process.env.MYCAR_PRIVACY_ENABLED==='true',ragEnabled=process.env.MYCAR_RAG_ENABLED==='true',marketplaceEnabled=process.env.MYCAR_MARKETPLACE_ENABLED==='true',recoveryMailer=createRecoveryMailer()}={}){
+export function createApp({plateApiKey=process.env.MYCAR_PLATE_API_KEY,apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL,fetchImpl=fetch,db=createDatabase(),jwtSecret=process.env.JWT_SECRET,supplementsEnabled=process.env.MYCAR_SUPPLEMENTS_ENABLED==='true',privacyEnabled=process.env.MYCAR_PRIVACY_ENABLED==='true',ragEnabled=process.env.MYCAR_RAG_ENABLED==='true',marketplaceEnabled=process.env.MYCAR_MARKETPLACE_ENABLED==='true',recoveryMailer=createRecoveryMailer()}={}){
   const app=express();
   app.disable('x-powered-by');app.use(express.json({limit:'64kb'}));
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
@@ -28,6 +29,7 @@ export function createApp({apiKey=process.env.GEMINI_API_KEY,model=process.env.G
   installMarketplaceRoutes(app,{db,authenticate:auth.authenticate,enabled:marketplaceEnabled});
   installVehicleRoutes(app,{db,authenticate:auth.authenticate,fetchImpl});
   installVinRoutes(app,{authenticate:auth.authenticate,fetchImpl});
+  installPlateRoutes(app,{authenticate:auth.authenticate,apiKey:plateApiKey,fetchImpl});
   installAppointmentRoutes(app,{db,authenticate:auth.authenticate});
   installServiceRoutes(app,{db,authenticate:auth.authenticate});
   installEstimateRoutes(app,{db,authenticate:auth.authenticate});
