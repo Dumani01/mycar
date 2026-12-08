@@ -9,3 +9,7 @@ La interfaz permite consultar explícitamente, muestra nombres, fuente, fecha y 
 Referencia de contrato consultada: https://rnp.egobytes.com/docs . El proveedor no es el Registro Nacional ni emite aquí una certificación. Pendiente: acceso autorizado, confirmar cobertura/condiciones del proveedor y verificar consultas reales con una placa autorizada antes de habilitar el servicio al público. Los límites son por proceso, no distribuidos.
 
 Validación: pruebas de adaptación/minimización, falta de clave, formatos, discrepancia de placa, autenticación, roles, encabezado y cuota. UI con respuestas controladas y sesiones MySQL reales en 1440/390, claro/oscuro; no acredita datos registrales reales.
+
+## Activación local 8/12/2026
+
+Credencial creada con confirmación del titular y guardada exclusivamente en backend/.env ignorado. API reiniciada. Prueba directa del sandbox DEMO001: HTTP 200, ficha y nombres de prueba presentes, cobrada=false. Esto valida autenticación y contrato de prueba, no una placa real ni exactitud registral. Pendiente comprobar una placa real autorizada y disponibilidad/cobertura en producción. No se subieron claves ni respuestas con datos personales.
