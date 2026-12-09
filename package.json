@@ -27,7 +27,8 @@
     "verify:rag-api": "node --env-file-if-exists=backend/.env database/tests/rag_real_mysql.mjs",
     "verify:rag-ui": "node --env-file-if-exists=backend/.env scripts/verify-rag-ui.mjs",
     "verify:marketplace-api": "node --env-file-if-exists=backend/.env database/tests/marketplace_real_mysql.mjs",
-    "verify:marketplace-ui": "node --env-file-if-exists=backend/.env scripts/verify-marketplace-ui.mjs"
+    "verify:marketplace-ui": "node --env-file-if-exists=backend/.env scripts/verify-marketplace-ui.mjs",
+    "verify:marketplace-audit": "node --env-file-if-exists=backend/.env scripts/verify-marketplace-audit.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
