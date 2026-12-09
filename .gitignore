@@ -10,3 +10,7 @@ MyCar.html
 MANIFEST.json
 .mysql-test/
 /.mysql-*/
+/.migration-private/
+backend/.env.supabase
+backend/.env.postgres
+supabase/.temp/

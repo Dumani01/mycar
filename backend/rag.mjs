@@ -52,6 +52,7 @@ export function prepareRagDocument(body){
 
 const docFields=`id,title,manufacturer,source_url AS sourceUrl,origin_label AS originLabel,edition,market,make,model,model_year AS modelYear,trim_name AS trimName,language_code AS languageCode,source_date AS sourceDate,content_sha256 AS contentSha256,status,created_at AS createdAt,reviewed_at AS reviewedAt,review_note AS reviewNote`;
 export function installRagRoutes(app,{db,authenticate,enabled=false}){
+  const VERSION=db?.dialect==='postgres'?'postgres-tsvector-simple-v1':'mysql-fulltext-es-v1';
   const limits=new Map();
   const route=handler=>async(req,res,next)=>{
     res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
