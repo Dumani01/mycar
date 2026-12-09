@@ -1,5 +1,8 @@
 # Instrucciones de MyCar
 
+Actualizacion 9/12/2026: Supabase/PostgreSQL es el motor activo local. Consultar docs/MIGRACION_SUPABASE_2026-12-09.md y docs/evidence/supabase-migration-2026-12-09.json. Esquema privado mycar, rol backend limitado, TLS verificado, identidad propia conservada. 36 tablas/310 columnas/62 FK/83 CHECK, RLS 36/36; 1.482 registros comparados antes del cambio. Configuraciones .env.supabase/.env.postgres y .migration-private excluidas de Git. npm run api carga PostgreSQL si existe su archivo; api:mysql es recuperacion historica y requiere reconciliar escrituras nuevas. No ejecutar fixtures con escrituras sobre el esquema mycar: usar el runner QA separado. Nueve grupos API, 67 pruebas, build y comprobacion visual parcial PASS. Las referencias MySQL anteriores son historicas.
+
+
 Para trabajos de interfaz, usar Impeccable (crítica y auditoría según el alcance) cuando esté instalado en el entorno local. La copia local se encuentra en `.agents/skills/impeccable/SKILL.md` y no forma parte del repositorio. Esta preferencia fue solicitada por el usuario el 27 de noviembre de 2026.
 
 La paleta negro/dorado y la tipografía del sistema son decisiones explícitas del usuario. El botón inferior debe decir **MyCar AI**, usar el collar suministrado adaptado a dorado y abrir la asistencia del rol actual. Preservar accesibilidad, reducción de movimiento, alternativa sin WebGL y navegación móvil por teclado.

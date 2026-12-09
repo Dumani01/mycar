@@ -1,5 +1,17 @@
 # MyCar
 
+## Estado vigente · 9 de diciembre de 2026
+
+La aplicación local utiliza **Supabase/PostgreSQL** en la organización y proyecto independientes **MyCar**. Se trasladaron y compararon campo a campo 36 tablas, 310 columnas y 1.482 registros al momento del cambio. MySQL permanece intacto como respaldo. Las cuentas y contraseñas de MyCar se conservan; el servidor mantiene su autenticación y autorización propias.
+
+`npm run api` carga primero `backend/.env` y después, si existe, `backend/.env.postgres`. La segunda configuración contiene el usuario PostgreSQL limitado y nunca se incluye en Git. `npm run api:mysql` conserva el arranque anterior. **Después de escribir datos nuevos en Supabase, volver a MySQL requiere reconciliarlos antes:** no es una réplica automática.
+
+`npm run verify:schema` comprueba el motor activo; `verify:schema:mysql` inspecciona únicamente el respaldo MySQL. Las migraciones PostgreSQL están en `supabase/migrations/`; las migraciones MySQL históricas se conservan en `database/migrations/`. Los ensayos con escrituras deben ejecutarse en un esquema QA independiente, no sobre las cuentas del taller.
+
+Pasan 67 pruebas y build. Nueve recorridos API en PostgreSQL real con usuario limitado, y repetición de los cuatro afectados por búsquedas/acentos. Login del propietario, sesión tras recargar, ambos temas y foto del marketplace revisados en Chrome. No equivale a una auditoría visual completa o a despliegue público.
+
+Procedimiento, evidencias y recuperación: [migración Supabase](docs/MIGRACION_SUPABASE_2026-12-09.md). Los cortes históricos siguientes conservan contexto; sus cifras de MySQL y pendientes técnicos no sustituyen este corte ni los documentos posteriores.
+
 MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
 
 ## Estado verificado el 5 de diciembre de 2026
