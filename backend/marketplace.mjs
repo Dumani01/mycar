@@ -54,8 +54,20 @@ export function installMarketplaceRoutes(app,{db,authenticate,enabled=false}){
     res.json({listings,total,offset:Number(offset),limit:24,makes:makes.map(v=>v.make)});
   }));
   app.get('/api/marketplace/mine',authenticate,route(async(req,res)=>{
-    owner(req);const [listings]=await db.execute(`SELECT ${fields},l.vehicle_id AS vehicleId,l.contact_kind AS contactKind,l.contact_value AS contactValue FROM marketplace_listings l WHERE seller_id=? ORDER BY updated_at DESC LIMIT 100`,[req.user.id]);
-    for(const l of listings)l.photos=await photos(db,l.id);res.json({listings,limit:100});
+    owner(req);
+    const {offset='0',limit='24'}=req.query;
+    if(typeof offset!=='string'||typeof limit!=='string'||!/^\d{1,10}$/.test(offset)||Number(offset)>2147483647||!/^\d{1,3}$/.test(limit)||Number(limit)<1||Number(limit)>100)throw fail(400,'Indica un desplazamiento válido y un tamaño de página entre 1 y 100.');
+    const start=Number(offset),size=Number(limit);
+    const [listings]=await db.execute(`SELECT ${fields},l.vehicle_id AS vehicleId,l.contact_kind AS contactKind,l.contact_value AS contactValue FROM marketplace_listings l WHERE seller_id=? ORDER BY updated_at DESC,l.id DESC LIMIT ${size} OFFSET ${start}`,[req.user.id]);
+    const [[{total}]]=await db.execute('SELECT COUNT(*) AS total FROM marketplace_listings WHERE seller_id=?',[req.user.id]);
+    const grouped=new Map(listings.map(l=>[l.id,[]]));
+    if(listings.length){
+      const [rows]=await db.execute(`SELECT listing_id AS listingId,id,position_no AS position,width_px AS width,height_px AS height FROM marketplace_photos WHERE listing_id IN (${listings.map(()=>'?').join(',')}) ORDER BY listing_id,position_no,id`,listings.map(l=>l.id));
+      for(const {listingId,...photo}of rows)grouped.get(listingId)?.push(photo);
+    }
+    for(const listing of listings)listing.photos=grouped.get(listing.id);
+    const hasMore=start+listings.length<Number(total);
+    res.json({listings,total:Number(total),offset:start,limit:size,hasMore,nextOffset:hasMore?start+listings.length:null});
   }));
   app.post('/api/marketplace/mine',authenticate,route(async(req,res)=>{
     owner(req);const input=validateListing(req.body);const connection=await db.getConnection();let begun=false;
