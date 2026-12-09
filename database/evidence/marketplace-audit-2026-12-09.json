@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "run": "marketaudit1796827509064",
+  "records": 105,
+  "tiedTimestamps": true,
+  "photoQueriesPerPage": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "paginationNoDuplicates": true,
+  "lastPage": true,
+  "garageFailureIndependent": true,
+  "mineFailureIndependent": true,
+  "laterFailurePreservesList": true,
+  "duplicateRequestsBlocked": true,
+  "widths": [
+    1440,
+    390
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "shots": [
+    "docs/qa/marketplace-audit/retry-1440-dark.png",
+    "docs/qa/marketplace-audit/retry-1440-light.png",
+    "docs/qa/marketplace-audit/retry-390-dark.png",
+    "docs/qa/marketplace-audit/retry-390-light.png"
+  ],
+  "errors": []
+}

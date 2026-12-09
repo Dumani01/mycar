@@ -1,0 +1,197 @@
+{
+  "result": "PASS",
+  "run": "recovery1796827396338",
+  "verifiedAt": "2026-12-09T14:44:02.669Z",
+  "isolatedInstance": true,
+  "normalDatabaseUntouched": true,
+  "migrations": [
+    {
+      "file": "001_initial.sql",
+      "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0",
+      "result": "PASS"
+    },
+    {
+      "file": "002_appointment_holds.sql",
+      "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491",
+      "result": "PASS"
+    },
+    {
+      "file": "003_estimate_details.sql",
+      "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f",
+      "result": "PASS"
+    },
+    {
+      "file": "004_vehicle_variant.sql",
+      "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865",
+      "result": "PASS"
+    },
+    {
+      "file": "005_crm.sql",
+      "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521",
+      "result": "PASS"
+    },
+    {
+      "file": "006_bug_reports.sql",
+      "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a",
+      "result": "PASS"
+    },
+    {
+      "file": "007_appointment_changes.sql",
+      "sha256": "c8c6b513a799db12af5cb28f05501d263945c15cd92d70b867bab23adc438ac7",
+      "result": "PASS"
+    },
+    {
+      "file": "008_auth_sessions.sql",
+      "sha256": "733fd9eace35488df505afe8b4d6ab386282746fc8e71851e2178653b26d255b",
+      "result": "PASS"
+    },
+    {
+      "file": "009_supplements.sql",
+      "sha256": "fec6ad5612479bb02078668f609a3ee07f164a5d421361a5b85e723ece7eed64",
+      "result": "PASS"
+    },
+    {
+      "file": "010_privacy_requests.sql",
+      "sha256": "8e9be3bb424536f6aa046bb565be119b4290dfbec0484695b53161c9a3d453e0",
+      "result": "PASS"
+    },
+    {
+      "file": "011_rag_sources.sql",
+      "sha256": "8846da3165e5a01f0dc934ee93b905206ed627cdb9dbf6373b7db95f60f56a51",
+      "result": "PASS"
+    },
+    {
+      "file": "012_marketplace.sql",
+      "sha256": "b3b69f290303154f0e99c18158e89263b21dc08d6e28ec30dbebc57c77149160",
+      "result": "PASS"
+    }
+  ],
+  "schemaBefore": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-09T14:43:24.328Z",
+    "tables": 36,
+    "columns": 310,
+    "foreignKeys": 62,
+    "enforcedChecks": 60,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "pendingChangeUnique": true,
+    "sessionIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      },
+      {
+        "file": "005_crm.sql",
+        "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521"
+      },
+      {
+        "file": "006_bug_reports.sql",
+        "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a"
+      },
+      {
+        "file": "007_appointment_changes.sql",
+        "sha256": "c8c6b513a799db12af5cb28f05501d263945c15cd92d70b867bab23adc438ac7"
+      },
+      {
+        "file": "008_auth_sessions.sql",
+        "sha256": "733fd9eace35488df505afe8b4d6ab386282746fc8e71851e2178653b26d255b"
+      },
+      {
+        "file": "009_supplements.sql",
+        "sha256": "fec6ad5612479bb02078668f609a3ee07f164a5d421361a5b85e723ece7eed64"
+      },
+      {
+        "file": "010_privacy_requests.sql",
+        "sha256": "8e9be3bb424536f6aa046bb565be119b4290dfbec0484695b53161c9a3d453e0"
+      },
+      {
+        "file": "011_rag_sources.sql",
+        "sha256": "8846da3165e5a01f0dc934ee93b905206ed627cdb9dbf6373b7db95f60f56a51"
+      },
+      {
+        "file": "012_marketplace.sql",
+        "sha256": "b3b69f290303154f0e99c18158e89263b21dc08d6e28ec30dbebc57c77149160"
+      }
+    ]
+  },
+  "schemaAfter": {
+    "result": "PASS",
+    "verifiedAt": "2026-12-09T14:44:02.359Z",
+    "tables": 36,
+    "columns": 310,
+    "foreignKeys": 62,
+    "enforcedChecks": 60,
+    "incrementalColumns": 6,
+    "activeWindowIndex": true,
+    "pendingChangeUnique": true,
+    "sessionIndex": true,
+    "readOnly": true,
+    "migrations": [
+      {
+        "file": "001_initial.sql",
+        "sha256": "1f123762283bb0ce744cebf194d13523d2e761f7495d7d630b7df763dfcaf1d0"
+      },
+      {
+        "file": "002_appointment_holds.sql",
+        "sha256": "78bd780c1ff822ce0cd394c87b978f6001f097a1ecfafab8e444e49474474491"
+      },
+      {
+        "file": "003_estimate_details.sql",
+        "sha256": "e4bdce035ed52323a16bfcdb7c6e9fcd448133741c1624e1182ec8b366441b8f"
+      },
+      {
+        "file": "004_vehicle_variant.sql",
+        "sha256": "16ac7392e917bf7e8c5e2c99a94968b76ee9c9def6c9ebdaa281c9818927e865"
+      },
+      {
+        "file": "005_crm.sql",
+        "sha256": "e77f1869188fe0039187cdfdfecf7b2531b253de196a968d6e52e39573fbd521"
+      },
+      {
+        "file": "006_bug_reports.sql",
+        "sha256": "b5a0d132b5a3fe67f1ad1c613154efa4389a0af200342b4d51ad6983f527ab6a"
+      },
+      {
+        "file": "007_appointment_changes.sql",
+        "sha256": "c8c6b513a799db12af5cb28f05501d263945c15cd92d70b867bab23adc438ac7"
+      },
+      {
+        "file": "008_auth_sessions.sql",
+        "sha256": "733fd9eace35488df505afe8b4d6ab386282746fc8e71851e2178653b26d255b"
+      },
+      {
+        "file": "009_supplements.sql",
+        "sha256": "fec6ad5612479bb02078668f609a3ee07f164a5d421361a5b85e723ece7eed64"
+      },
+      {
+        "file": "010_privacy_requests.sql",
+        "sha256": "8e9be3bb424536f6aa046bb565be119b4290dfbec0484695b53161c9a3d453e0"
+      },
+      {
+        "file": "011_rag_sources.sql",
+        "sha256": "8846da3165e5a01f0dc934ee93b905206ed627cdb9dbf6373b7db95f60f56a51"
+      },
+      {
+        "file": "012_marketplace.sql",
+        "sha256": "b3b69f290303154f0e99c18158e89263b21dc08d6e28ec30dbebc57c77149160"
+      }
+    ]
+  },
+  "restoredApiLoginAndGarage": true,
+  "backupSha256": "92d0712b998287cc8bdc8630552e59d967a6371c776149aaea8c63aca19068f3"
+}
