@@ -50,4 +50,5 @@ try{
     }
   }
   console.log(JSON.stringify({result:'PASS',engine:'PGlite (local; not hosted concurrency proof)',tables:manifest.tables.length,rows:total,foreignKeys:62,comparison:'Every field compared; source SHA-256 verified'}));
-}finally{await db.close();}
+}catch(error){console.error(JSON.stringify({result:'FAIL',code:error.code||'SNAPSHOT_MISMATCH',message:'Local verification failed; private field values omitted.'}));process.exitCode=1;}
+finally{await db.close();}
