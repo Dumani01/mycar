@@ -3,13 +3,17 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite frontend --host 127.0.0.1",
     "build": "tsc --noEmit && vite build frontend --outDir ../dist --emptyOutDir",
+    "build:vercel": "tsc --noEmit && vite build frontend --outDir ../public --emptyOutDir",
     "preview": "vite preview frontend --outDir ../dist --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "api": "node --env-file-if-exists=backend/.env --env-file-if-exists=backend/.env.postgres backend/server.mjs",
-    "api:mysql": "node --env-file-if-exists=backend/.env backend/server.mjs",
+    "api:mysql": "node --env-file-if-exists=backend/.env backend/start-mysql.mjs",
     "api:postgres": "node --env-file-if-exists=backend/.env --env-file=backend/.env.postgres backend/server.mjs",
     "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs",
     "verify:garage-ui": "node scripts/verify-garage-ui.mjs",

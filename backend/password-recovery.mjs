@@ -2,6 +2,7 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import bcrypt from 'bcrypt';
 import nodemailer from 'nodemailer';
 import {createMicrosoftTokenProvider} from './microsoft-mail-token.mjs';
+import {withDatabaseContext} from './postgres.mjs';
 
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOKEN=/^[A-Za-z0-9_-]{43}$/;
@@ -75,13 +76,16 @@ export function installRecoveryRoutes(app,{db,mailer=createRecoveryMailer(),cloc
     // La respuesta no espera búsquedas ni SMTP: no revela cuentas por tiempo o contenido.
     res.status(202).json({message:GENERIC});
     background(async()=>{
-      let connection,begun=false,id;
+      let connection,begun=false,id,userId;
       const token=randomBytes(32).toString('base64url');
       try{
-        connection=await db.getConnection();await connection.beginTransaction();begun=true;
-        const [users]=await connection.execute('SELECT id,email,is_active FROM users WHERE email=? FOR UPDATE',[email]);
+        const [candidates]=await withDatabaseContext({scope:'recovery_email',lookupEmail:email},()=>db.execute('SELECT id FROM users WHERE email=?',[email]));
+        const candidate=candidates[0];if(!candidate)return;
+        connection=await db.getConnection();await withDatabaseContext({userId:candidate.id,scope:'user'},()=>connection.beginTransaction());begun=true;
+        const [users]=await connection.execute('SELECT id,email,is_active FROM users WHERE id=? FOR UPDATE',[candidate.id]);
         const user=users[0];
-        if(!user?.is_active){await connection.rollback();begun=false;return;}
+        if(!user?.is_active||user.email!==email){await connection.rollback();begun=false;return;}
+        userId=user.id;
         id=randomUUID();
         await connection.execute('UPDATE password_reset_tokens SET used_at=UTC_TIMESTAMP(3) WHERE user_id=? AND used_at IS NULL',[user.id]);
         await connection.execute('INSERT INTO password_reset_tokens (id,user_id,token_hash,expires_at,created_at) VALUES (?,?,?,DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 20 MINUTE),UTC_TIMESTAMP(3))',[id,user.id,digest(token)]);
@@ -90,7 +94,7 @@ export function installRecoveryRoutes(app,{db,mailer=createRecoveryMailer(),cloc
       finally{connection?.release();}
       const link=new URL('/',mailer.origin);link.hash=`recover=${token}`;
       try{await mailer.sendReset(email,link.href);}
-      catch(error){await db.execute('UPDATE password_reset_tokens SET used_at=COALESCE(used_at,UTC_TIMESTAMP(3)) WHERE id=?',[id]);throw error;}
+      catch(error){await withDatabaseContext({userId,scope:'user'},()=>db.execute('UPDATE password_reset_tokens SET used_at=COALESCE(used_at,UTC_TIMESTAMP(3)) WHERE id=?',[id]));throw error;}
     });
   });
   app.post('/api/auth/recovery/reset',async(req,res,next)=>{
@@ -102,10 +106,10 @@ export function installRecoveryRoutes(app,{db,mailer=createRecoveryMailer(),cloc
     let connection,begun=false,email;
     try{
       connection=await db.getConnection();
-      const [candidates]=await connection.execute('SELECT user_id FROM password_reset_tokens WHERE token_hash=?',[digest(token)]);
+      const [candidates]=await withDatabaseContext({scope:'recovery_token',lookupHash:digest(token)},()=>connection.execute('SELECT user_id FROM password_reset_tokens WHERE token_hash=?',[digest(token)]));
       if(!candidates.length)return res.status(400).json({error:INVALID});
       const userId=candidates[0].user_id;
-      await connection.beginTransaction();begun=true;
+      await withDatabaseContext({userId,scope:'user'},()=>connection.beginTransaction());begun=true;
       // Mismo orden de bloqueos que cambio de contraseña y login: usuario, luego token.
       const [users]=await connection.execute('SELECT email,password_hash,is_active FROM users WHERE id=? FOR UPDATE',[userId]);
       const [tokens]=await connection.execute('SELECT id FROM password_reset_tokens WHERE user_id=? AND token_hash=? AND used_at IS NULL AND expires_at>UTC_TIMESTAMP(3) FOR UPDATE',[userId,digest(token)]);

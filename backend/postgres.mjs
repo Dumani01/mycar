@@ -1,5 +1,10 @@
 import pg from 'pg';
 import {readFileSync} from 'node:fs';
+import {AsyncLocalStorage} from 'node:async_hooks';
+
+const databaseContext=new AsyncLocalStorage();
+export function withDatabaseContext(context,callback){return databaseContext.run(context||{},callback);}
+export function withDatabaseScope(scope,callback){return databaseContext.run({...databaseContext.getStore(),scope},callback);}
 
 // Preserve the existing repository execute()/transaction contract while PostgreSQL
 // handles actual storage. This compiler accepts application SQL, never user SQL.
@@ -47,8 +52,16 @@ export function createPostgresDatabase(env=process.env){
   const initialized=new WeakSet();
   async function connection(){
     const client=await pool.connect();let released=false;const locks=new Set();
+    let transactionOpen=false,contextInstalled=false;
     try{if(!initialized.has(client)){await client.query(`SET search_path TO "${schema}", pg_catalog; SET TIME ZONE 'UTC'`);initialized.add(client);}}
     catch(error){client.release(true);throw mappedError(error);}
+    const installContext=async()=>{
+      const context=databaseContext.getStore()||{};
+      await client.query("SELECT set_config('mycar.user_id',$1,true),set_config('mycar.roles',$2,true),set_config('mycar.scope',$3,true),set_config('mycar.lookup_email',$4,true),set_config('mycar.lookup_hash',$5,true)",[
+        context.userId||'',Array.isArray(context.roles)?context.roles.join(','):'',context.scope||'',context.lookupEmail||'',context.lookupHash||'',
+      ]);
+      contextInstalled=true;
+    };
     const execute=async(sql,args=[])=>{
       try{
         if(/^SELECT GET_LOCK\(\?,5\) AS acquired$/.test(sql)){
@@ -60,11 +73,24 @@ export function createPostgresDatabase(env=process.env){
           const {rows}=await client.query('SELECT pg_advisory_unlock(hashtextextended($1,0)) AS released',args);locks.delete(args[0]);return [[{released:rows[0].released?1:0}],[]];
         }
         const compiled=postgresSql(sql);if(compiled.parameters!==args.length)throw new Error('SQL parameter count mismatch');
-        const result=await client.query(compiled.text,args);
-        return [result.command==='SELECT'||result.command==='SHOW'?result.rows:{affectedRows:result.rowCount},result.fields];
+        const ownsTransaction=!transactionOpen;
+        if(ownsTransaction){await client.query('BEGIN');transactionOpen=true;contextInstalled=false;}
+        try{
+          if(!contextInstalled)await installContext();
+          const result=await client.query(compiled.text,args);
+          if(ownsTransaction){await client.query('COMMIT');transactionOpen=false;contextInstalled=false;}
+          return [result.command==='SELECT'||result.command==='SHOW'?result.rows:{affectedRows:result.rowCount},result.fields];
+        }catch(error){if(ownsTransaction){await client.query('ROLLBACK').catch(()=>{});transactionOpen=false;contextInstalled=false;}throw error;}
       }catch(error){throw mappedError(error);}
     };
-    return {execute,query:execute,beginTransaction:()=>client.query('BEGIN'),commit:()=>client.query('COMMIT'),rollback:()=>client.query('ROLLBACK'),release:()=>{if(!released){released=true;client.release(locks.size>0);}}};
+    const beginTransaction=async()=>{
+      if(transactionOpen)throw new Error('A transaction is already active');
+      await client.query('BEGIN');transactionOpen=true;contextInstalled=false;
+      try{await installContext();}catch(error){await client.query('ROLLBACK').catch(()=>{});transactionOpen=false;contextInstalled=false;throw mappedError(error);}
+    };
+    const commit=async()=>{if(transactionOpen){await client.query('COMMIT');transactionOpen=false;contextInstalled=false;}};
+    const rollback=async()=>{if(transactionOpen){await client.query('ROLLBACK');transactionOpen=false;contextInstalled=false;}};
+    return {execute,query:execute,beginTransaction,commit,rollback,release:()=>{if(!released){released=true;client.release(locks.size>0);}}};
   }
   const execute=async(sql,args)=>{const c=await connection();try{return await c.execute(sql,args);}finally{c.release();}};
   return {dialect:'postgres',getConnection:connection,execute,query:execute,end:()=>pool.end()};

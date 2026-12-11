@@ -20,12 +20,15 @@ try{
   await admin.query(baseline.replace(/\bmycar\b/g,schema));created=true;
   const searchMigration=await readFile('supabase/migrations/20261209164827_mycar_search_compatibility.sql','utf8');
   await admin.query(searchMigration.replace(/\bmycar\b/g,schema));
+  const rlsMigration=await readFile('supabase/migrations/20261209210000_user_scoped_rls.sql','utf8');
+  let isolatedRls=rlsMigration.replaceAll('mycar_security',`${schema}_security`).replaceAll('mycar.',`${schema}.`).replaceAll("schemaname='mycar'",`schemaname='${schema}'`);
+  for(const key of ['user_id','roles','scope','lookup_email','lookup_hash'])isolatedRls=isolatedRls.replaceAll(`'${schema}.${key}'`,`'mycar.${key}'`);
+  await admin.query(isolatedRls);
   await admin.query(`INSERT INTO ${q(schema)}.roles SELECT * FROM mycar.roles; INSERT INTO ${q(schema)}.currencies SELECT * FROM mycar.currencies;`);
   const backend=parseEnv(await readFile('backend/.env.postgres','utf8'));
-  await admin.query(`GRANT USAGE ON SCHEMA ${q(schema)} TO mycar_backend; GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA ${q(schema)} TO mycar_backend;`);
+  await admin.query(`GRANT USAGE ON SCHEMA ${q(schema)},${q(`${schema}_security`)} TO mycar_backend; GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA ${q(schema)} TO mycar_backend;`);
   await admin.query(`GRANT EXECUTE ON FUNCTION ${q(schema)}.fold_text(text) TO mycar_backend`);
   const {rows:tables}=await admin.query('SELECT tablename FROM pg_tables WHERE schemaname=$1',[schema]);
-  for(const {tablename} of tables){assert.match(tablename,/^[a-z_]+$/);await admin.query(`CREATE POLICY backend_access ON ${q(schema)}.${q(tablename)} TO mycar_backend USING (true) WITH CHECK (true)`);}
   const env={...process.env,...backend,DB_DRIVER:'postgres',SUPABASE_DB_SCHEMA:schema,SUPABASE_DB_CA_FILE:caFile,JWT_SECRET:randomBytes(48).toString('hex'),MYCAR_SUPPLEMENTS_ENABLED:'true',MYCAR_PRIVACY_ENABLED:'true',MYCAR_RAG_ENABLED:'true',MYCAR_MARKETPLACE_ENABLED:'true'};
   for(const file of files){
     const result=await new Promise((resolve,reject)=>{
