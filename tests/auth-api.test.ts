@@ -6,6 +6,7 @@ import {createApp} from '../backend/server.mjs';
 import {installAuthRoutes} from '../backend/auth.mjs';
 
 const secret='mycar-test-secret-with-at-least-32-chars';
+const currentConsent={acceptTerms:true,acceptPrivacy:true,termsVersion:'2026-12-10-v1',privacyVersion:'2026-12-10-v2'};
 
 function fakeDatabase(){
   const users=new Map();
@@ -25,12 +26,14 @@ function fakeDatabase(){
         users.set(params[0],{id:params[0],email:params[1],password_hash:params[2],full_name:params[3],is_active:1});return [[],[]];
       }
       if(sql.startsWith('INSERT INTO user_roles')){roles.set(params[0],[params[1]]);return [[],[]];}
+      if(sql.startsWith('INSERT INTO consents'))return [[],[]];
       throw new Error(`Unexpected transaction SQL: ${sql}`);
     },
   };
   return {
     getConnection:async()=>connection,
     execute:async(sql,params)=>{
+      if(sql.startsWith('SELECT id,kind FROM policy_versions'))return [[{id:'terms-current',kind:'terms'},{id:'privacy-current',kind:'privacy'}],[]];
       if(sql.includes('GROUP_CONCAT')){const row=[...users.values()].find(user=>user.email===params[0]);return [row?[{...row,role_codes:roles.get(row.id)?.join(',')}]:[],[]];}
       if(sql.startsWith('SELECT id,email'))return [[users.get(params[0])].filter(Boolean),[]];
       if(sql.startsWith('SELECT role_code'))return [(roles.get(params[0])||[]).map(role_code=>({role_code})),[]];
@@ -57,7 +60,7 @@ test('solo un administrador crea mecánicos y la respuesta no revela la contrase
   const base=`http://127.0.0.1:${server.address().port}`;
   const post=(path,body,token)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body)});
   try{
-    const created=await post('/api/auth/register',{email:'admin@example.test',password:'long-password-123',fullName:'Admin'});
+    const created=await post('/api/auth/register',{email:'admin@example.test',password:'long-password-123',fullName:'Admin',...currentConsent});
     const user=(await created.json()).user;
     const login=await post('/api/auth/login',{email:'admin@example.test',password:'long-password-123'});
     const token=(await login.json()).token;
@@ -84,11 +87,11 @@ test('registro, sesión y rechazo de token alterado o usuario desactivado',async
   const base=`http://127.0.0.1:${server.address().port}`;
   const post=(path,body)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   try{
-    let response=await post('/api/auth/register',{email:'dumani@example.test',password:'long-password-123',fullName:'Dumani'});
+    let response=await post('/api/auth/register',{email:'dumani@example.test',password:'long-password-123',fullName:'Dumani',...currentConsent});
     assert.equal(response.status,201);
     const {user}=await response.json();
     assert.deepEqual(user.roles,['propietario']);
-    assert.equal((await post('/api/auth/register',{email:'dumani@example.test',password:'long-password-123',fullName:'Dumani'})).status,409);
+    assert.equal((await post('/api/auth/register',{email:'dumani@example.test',password:'long-password-123',fullName:'Dumani',...currentConsent})).status,409);
     assert.equal((await post('/api/auth/login',{email:'dumani@example.test',password:'wrong-password'})).status,401);
     response=await post('/api/auth/login',{email:'dumani@example.test',password:'long-password-123'});
     assert.equal(response.status,200);
@@ -112,7 +115,7 @@ test('cada propietario consulta sus vehículos y la API rechaza identidades y da
   try{
     const tokens=[];
     for(const name of ['ana','bea']){
-      assert.equal((await post('/api/auth/register',{email:`${name}@example.test`,password:'long-password-123',fullName:name})).status,201);
+      assert.equal((await post('/api/auth/register',{email:`${name}@example.test`,password:'long-password-123',fullName:name,...currentConsent})).status,201);
       const response=await post('/api/auth/login',{email:`${name}@example.test`,password:'long-password-123'});
       tokens.push((await response.json()).token);
     }
@@ -141,7 +144,7 @@ test('sesión por cookie HttpOnly, protección de escritura y cierre de sesión'
   await new Promise(resolve=>server.once('listening',resolve));
   const base=`http://127.0.0.1:${server.address().port}`;
   try{
-    await fetch(base+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'long-password-123',fullName:'Cookie'})});
+    await fetch(base+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'long-password-123',fullName:'Cookie',...currentConsent})});
     const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'cookie@example.test',password:'long-password-123'})});
     assert.equal(login.status,200);
     const setCookie=login.headers.get('set-cookie')||'';
@@ -171,7 +174,7 @@ test('logout revoca una sesión; cambiar contraseña revoca todas y exige nuevas
   const base=`http://127.0.0.1:${server.address().port}`;
   const post=(path,body,cookie)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-mycar-request':'same-origin',...(cookie?{cookie}:{})},body:body?JSON.stringify(body):undefined});
   const get=cookie=>fetch(base+'/api/auth/me',{headers:{cookie}});
-  const account={email:'sessions@example.test',password:'long-password-123',fullName:'Sesiones'};
+  const account={email:'sessions@example.test',password:'long-password-123',fullName:'Sesiones',...currentConsent};
   const login=async()=>{const response=await post('/api/auth/login',account);assert.equal(response.status,200);return {cookie:response.headers.get('set-cookie').split(';')[0],token:(await response.json()).token};};
   try{
     assert.equal((await post('/api/auth/register',account)).status,201);
@@ -201,7 +204,7 @@ test('tokens sin jti, sesión desconocida o sesión vencida en servidor se recha
   const base=`http://127.0.0.1:${server.address().port}`;
   const post=(path,body)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   const get=token=>fetch(base+'/api/auth/me',{headers:{authorization:`Bearer ${token}`}});
-  const account={email:'legacy@example.test',password:'long-password-123',fullName:'Legacy'};
+  const account={email:'legacy@example.test',password:'long-password-123',fullName:'Legacy',...currentConsent};
   try{
     await post('/api/auth/register',account);
     const response=await post('/api/auth/login',account);
@@ -229,7 +232,7 @@ async function rateFixture(run){
 
 test('login limita IP y correo normalizado sin revelar existencia y permite recuperar cuota',async()=>{
   await rateFixture(async(post,advance)=>{
-    const account={email:'known@example.test',password:'long-password-123',fullName:'Known'};
+    const account={email:'known@example.test',password:'long-password-123',fullName:'Known',...currentConsent};
     assert.equal((await post('/api/auth/register',account)).status,201);
     for(let i=0;i<10;i++){
       assert.equal((await post('/api/auth/login',{email:i%2?' KNOWN@EXAMPLE.TEST ':account.email,password:'incorrect-password'})).status,401);

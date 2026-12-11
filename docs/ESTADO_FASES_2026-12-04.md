@@ -1,5 +1,10 @@
 # Estado de fases MyCar
 
+## Corte posterior - 9 de diciembre de 2026
+
+2.6 Migracion MySQL a Supabase: terminada en local. API PostgreSQL 17.12 con rol limitado y TLS; 36 tablas/310 columnas/62 FK/83 CHECK (60 de origen y 23 limites de tipos), RLS 36/36. Los 1.482 registros coincidieron campo a campo antes del cambio. MySQL permanece intacto, sin replica automatica posterior. Nueve recorridos API, 67 pruebas y build PASS; login, recarga, temas y marketplace revisados en Chrome. Ver [procedimiento y limites](MIGRACION_SUPABASE_2026-12-09.md). No cierra pendientes funcionales, academicos o de despliegue de otras fases. El corte historico inferior conserva contexto MySQL.
+
+
 Actualizado el 7 de diciembre de 2026 (se conserva el nombre de archivo del corte inicial). Corte de sincronización entre repositorio, MySQL local y Trello.
 
 | Fase | Estado | Evidencia y pendiente principal |

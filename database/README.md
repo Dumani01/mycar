@@ -1,5 +1,8 @@
 # Base de datos MyCar
 
+Actualizacion 9/12/2026: la aplicacion local utiliza Supabase/PostgreSQL. Este directorio conserva MySQL historico. Las migraciones PostgreSQL estan en supabase/migrations; npm run verify:schema inspecciona el motor activo. Ver [migracion y recuperacion](../docs/MIGRACION_SUPABASE_2026-12-09.md). No aplicar SQL MySQL en Supabase ni interpretar el respaldo como replica actualizada.
+
+
 Corte de estructura 7/12/2026: migraciones 001–012, 36 tablas InnoDB, 310 campos, 62 relaciones y 60 CHECK. Recuperación y solicitudes de privacidad probadas; restauración 001–010 en instancia aislada PASS. Evidencia vigente: [privacidad](../docs/PRIVACIDAD_2026-12-06.md); los cortes anteriores conservan su alcance histórico.
 
 ## Instalación

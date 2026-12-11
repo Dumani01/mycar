@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
 
 // Desarrollo/QA: crea registros nuevos identificables y conserva la evidencia.
 // No ejecutar sobre una base productiva. La conexión se toma del entorno.
-const db=createDatabase();assert.ok(db,'Configura MySQL para esta prueba.');
+const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db,'Configura MySQL para esta prueba.');
 const run=`agenda${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 const sqlDate=date=>new Date(date).toISOString().slice(0,23).replace('T',' ');
 try{
@@ -63,9 +65,9 @@ try{
   const reschedule=(await propose(first,{kind:'reschedule',reason:'Otra fecha disponible',scheduledAt:at(4)})).data.change;
   const applied=await decide(reschedule);assert.equal(applied.data.change.status,'approved');
   const latest=await current(first);assert.equal(new Date(latest.scheduledAt).toISOString(),at(4));assert.equal(latest.appointmentStatus,'proposed');assert.equal(latest.estimatedMinutes,60);assert.ok(new Date(latest.expiresAt).getTime()>Date.now()+23*3600000);
-  const [history]=await db.execute('SELECT version_no,status FROM appointments WHERE request_id=? ORDER BY version_no',[first.id]);
+  const [history]=await qaQuery('SELECT version_no,status FROM appointments WHERE request_id=? ORDER BY version_no',[first.id]);
   assert.deepEqual(history.map(row=>[row.version_no,row.status]),[[1,'superseded'],[2,'proposed']]);
-  await decide(reschedule);const [[{count:versions}]]=await db.execute('SELECT COUNT(*) AS count FROM appointments WHERE request_id=?',[first.id]);assert.equal(versions,2);
+  await decide(reschedule);const [[{count:versions}]]=await qaQuery('SELECT COUNT(*) AS count FROM appointments WHERE request_id=?',[first.id]);assert.equal(versions,2);
   // Confirmar consulta la versión vigente (no siempre v1).
   await call(`/api/requests/${first.id}/confirm`,{method:'POST',cookie:admin});
   assert.equal((await current(first)).appointmentStatus,'confirmed');
@@ -98,15 +100,15 @@ try{
   // Caducidad, horario pasado y versión de origen obsoleta se revalidan al aplicar.
   const expired=(await book(30)).data.request;
   const beforeExpiry=(await propose(expired,{kind:'cancel',reason:'Petición antes de vencer'})).data.change;
-  await db.execute("UPDATE appointments SET expires_at='2000-01-01 00:00:00.000' WHERE id=?",[expired.appointmentId]);
+  await qaQuery("UPDATE appointments SET expires_at='2000-01-01 00:00:00.000' WHERE id=?",[expired.appointmentId]);
   await decide(beforeExpiry,'approved',409);await decide(beforeExpiry,'rejected');await propose(expired,{kind:'cancel',reason:'Reserva ya vencida'},409);
   const past=(await book(32)).data.request;
-  await db.execute("UPDATE appointments SET scheduled_at='2000-01-01 00:00:00.000' WHERE id=?",[past.appointmentId]);
+  await qaQuery("UPDATE appointments SET scheduled_at='2000-01-01 00:00:00.000' WHERE id=?",[past.appointmentId]);
   await call(`/api/requests/${past.id}/confirm`,{method:'POST',cookie:admin,expected:409});await propose(past,{kind:'cancel',reason:'Cita en el pasado'},409);
   const stale=(await book(34)).data.request;
   const staleChange=(await propose(stale,{kind:'reschedule',reason:'Versión de base a comprobar',scheduledAt:at(36)})).data.change;
-  await db.execute("UPDATE appointments SET status='superseded' WHERE id=?",[stale.appointmentId]);
-  await db.execute("INSERT INTO appointments (id,request_id,version_no,scheduled_at,estimated_minutes,expires_at,status) VALUES (?,?,2,?,60,DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 24 HOUR),'proposed')",[randomUUID(),stale.id,sqlDate(at(35))]);
+  await qaQuery("UPDATE appointments SET status='superseded' WHERE id=?",[stale.appointmentId]);
+  await qaQuery("INSERT INTO appointments (id,request_id,version_no,scheduled_at,estimated_minutes,expires_at,status) VALUES (?,?,2,?,60,DATE_ADD(UTC_TIMESTAMP(3),INTERVAL 24 HOUR),'proposed')",[randomUUID(),stale.id,sqlDate(at(35))]);
   await decide(staleChange,'approved',409);await decide(staleChange,'rejected');
 
   // Dos aprobaciones que compiten por un puesto no pueden ocuparlo a la vez.
@@ -114,7 +116,7 @@ try{
   const changeA=(await propose(a,{kind:'reschedule',reason:'Competencia por el único puesto',scheduledAt:at(44)})).data.change;
   const changeB=(await propose(b,{kind:'reschedule',reason:'Competencia por el único puesto',scheduledAt:at(44)})).data.change;
   const decisions=await Promise.all([decide(changeA,'approved',null),decide(changeB,'approved',null)]);assert.deepEqual(decisions.map(result=>result.status).sort(),[200,409]);
-  const [audit]=await db.execute("SELECT action,COUNT(*) AS count FROM audit_events WHERE entity_id=? GROUP BY action",[reschedule.id]);
+  const [audit]=await qaQuery("SELECT action,COUNT(*) AS count FROM audit_events WHERE entity_id=? GROUP BY action",[reschedule.id]);
   assert.equal(audit.find(event=>event.action==='appointment_change.requested').count,1);assert.equal(audit.find(event=>event.action==='appointment_change.approved').count,1);
   const changes=(await call(`/api/requests/${first.id}/changes`,{cookie:owners[0]})).data.changes;assert.equal(changes.length,4);
   console.log(JSON.stringify({result:'PASS',run,database:process.env.DB_NAME,ownerAdminPermissions:true,historyAndLatestVersion:true,pendingDoesNotReserve:true,conflictRevalidated:true,holdAndConfirmedPreserved:true,cancellationReleases:true,idempotency:true,concurrentPending:true,concurrentCapacity:true,contractedWorkBlocked:true,expiryAndStaleVersion:true,rejectionAlwaysResolves:true,utcAudit:true}));

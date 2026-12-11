@@ -3,11 +3,13 @@ import {randomBytes} from 'node:crypto';
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import {createDatabase,installAuthRoutes} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {createApp} from '../../backend/server.mjs';
 
 // Ejecución explícita sobre una instancia QA aislada con migraciones 001–008.
 // Crea una cuenta identificable; no borra registros ni modifica cuentas previas.
 const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));
 if(!db)throw new Error('Configura la conexión MySQL QA antes de ejecutar esta prueba.');
 const secret=process.env.JWT_SECRET;
 if(!secret||secret.length<32)throw new Error('Configura JWT_SECRET para esta prueba.');
@@ -30,7 +32,7 @@ try{
   const firstId=jwt.decode(first.data.token).jti,secondId=jwt.decode(second.data.token).jti;
   assert.notEqual(firstId,secondId);
   assert.match(first.setCookie,/HttpOnly/);assert.match(first.setCookie,/SameSite=Strict/);
-  const [rows]=await db.execute('SELECT id,user_id,expires_at,revoked_at,created_at FROM auth_sessions WHERE user_id=?',[user.id]);
+  const [rows]=await qaQuery('SELECT id,user_id,expires_at,revoked_at,created_at FROM auth_sessions WHERE user_id=?',[user.id]);
   assert.equal(rows.length,3);
   assert.ok(rows.every(row=>row.expires_at>row.created_at&&row.revoked_at===null));
 
@@ -48,14 +50,14 @@ try{
   await call('/api/auth/me',{token:jwt.sign({sub,credential},secret,options),expected:401});
   await call('/api/auth/me',{token:jwt.sign({sub,credential,jti:'12345678-1234-4123-8123-123456789abc'},secret,options),expected:401});
   // El JWT sigue vigente: es la fila del servidor la que debe impedir acceso.
-  await db.execute('UPDATE auth_sessions SET created_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 2 HOUR),expires_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 HOUR) WHERE id=?',[jwt.decode(third.data.token).jti]);
+  await qaQuery('UPDATE auth_sessions SET created_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 2 HOUR),expires_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 HOUR) WHERE id=?',[jwt.decode(third.data.token).jti]);
   await call('/api/auth/me',{cookie:third.cookie,expected:401});
 
   const fourth=await login();
   const newPassword=randomBytes(24).toString('hex');
   await call('/api/auth/password',{method:'POST',cookie:second.cookie,body:{currentPassword:account.password,newPassword},expected:204});
   for(const session of [first,second,third,fourth])await call('/api/auth/me',{cookie:session.cookie,expected:401});
-  const [revocations]=await db.execute('SELECT COUNT(*) AS count FROM auth_sessions WHERE user_id=? AND revoked_at IS NULL',[user.id]);
+  const [revocations]=await qaQuery('SELECT COUNT(*) AS count FROM auth_sessions WHERE user_id=? AND revoked_at IS NULL',[user.id]);
   assert.equal(revocations[0].count,0);
   await call('/api/auth/login',{method:'POST',body:account,expected:401});
   account.password=newPassword;

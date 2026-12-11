@@ -62,4 +62,33 @@ export function installVehicleRoutes(app,{db,authenticate,fetchImpl=fetch}){
     }
     res.status(201).json({vehicle:{id,make:cleanMake,model:cleanModel,modelYear,plate:cleanPlate,vin:cleanVin||null,market:cleanMarket||null,trimName:cleanTrim||null,photoUrl:null,photoAuthor:null,photoSourceUrl:null,photoLicense:null}});
   });
+  app.delete('/api/vehicles/:id',authenticate,ownerOnly,async(req,res,next)=>{
+    const connection=await db.getConnection();let begun=false;
+    try{
+      await connection.beginTransaction();begun=true;
+      const [vehicles]=await connection.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=? FOR UPDATE',[req.params.id,req.user.id]);
+      if(!vehicles.length){await connection.rollback();begun=false;return res.status(404).json({error:'No se encontró el vehículo en tu cuenta.'});}
+
+      const dependencies=[
+        {sql:'SELECT id FROM service_requests WHERE vehicle_id=? LIMIT 1',label:'solicitudes o historial del taller'},
+        {sql:'SELECT id FROM rag_retrievals WHERE vehicle_id=? LIMIT 1',label:'registros de consultas de asistencia'},
+        {sql:'SELECT id FROM marketplace_listings WHERE vehicle_id=? LIMIT 1',label:'un anuncio del marketplace'},
+      ];
+      const blockedBy=[];
+      for(const dependency of dependencies){
+        const [rows]=await connection.execute(dependency.sql,[req.params.id]);
+        if(rows.length)blockedBy.push(dependency.label);
+      }
+      if(blockedBy.length){
+        await connection.rollback();begun=false;
+        return res.status(409).json({error:`No se puede eliminar este vehículo porque conserva ${blockedBy.join(', ')}. Estos datos se mantienen para proteger tu historial.`});
+      }
+
+      await connection.execute('DELETE FROM mileage_readings WHERE vehicle_id=?',[req.params.id]);
+      await connection.execute('DELETE FROM vehicles WHERE id=? AND owner_id=?',[req.params.id,req.user.id]);
+      await connection.commit();begun=false;
+      res.json({deleted:true});
+    }catch(error){if(begun)await connection.rollback();next(error);}
+    finally{connection.release();}
+  });
 }

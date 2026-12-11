@@ -1,0 +1,42 @@
+.appointment-calendar{position:relative;display:grid;gap:7px;min-width:0}
+.appointment-calendar-label{font-size:.82rem;font-weight:600;color:var(--foreground)}
+.appointment-calendar-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--background);color:var(--foreground);text-align:left;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background-color .22s ease}
+.appointment-calendar-trigger>svg:first-child{flex:none;color:var(--ring)}
+.appointment-calendar-trigger>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.appointment-calendar-trigger>span.is-placeholder{color:var(--muted-foreground)}
+.appointment-calendar-trigger>svg:last-child{flex:none;color:var(--muted-foreground)}
+.appointment-calendar-trigger:hover:not(:disabled){border-color:var(--ring)}
+.appointment-calendar-trigger:focus-visible,.appointment-calendar-popover button:focus-visible,.appointment-calendar-time input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.appointment-calendar-trigger:disabled{opacity:.6;cursor:not-allowed}
+.appointment-calendar-popover{position:relative;z-index:1;top:auto;left:auto;display:grid;grid-template-columns:minmax(250px,1fr) minmax(170px,.62fr);width:min(560px,100%);margin-top:2px;padding:14px;border:1px solid color-mix(in srgb,var(--ring) 38%,var(--border));border-radius:16px;background:var(--card);color:var(--foreground);box-shadow:0 18px 48px rgb(0 0 0 / .3);}
+.appointment-calendar-main{min-width:0;padding:2px 14px 12px 2px}
+.appointment-calendar-monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.appointment-calendar-monthbar strong{text-transform:capitalize;font-size:.92rem;font-weight:650}
+.appointment-calendar-monthbar button{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--foreground);cursor:pointer}
+.appointment-calendar-monthbar button:hover:not(:disabled){border-color:var(--ring);color:var(--ring)}
+.appointment-calendar-monthbar button:disabled{opacity:.35;cursor:not-allowed}
+.appointment-calendar-weekdays,.appointment-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.appointment-calendar-weekdays{margin-bottom:6px;color:var(--muted-foreground);font-size:.68rem;font-weight:600}
+.appointment-calendar-weekdays span{display:grid;place-items:center;height:26px}
+.appointment-calendar-days button,.appointment-calendar-empty{display:grid;place-items:center;width:100%;aspect-ratio:1;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--foreground);font:inherit;font-size:.78rem;cursor:pointer}
+.appointment-calendar-days button:hover:not(:disabled){border-color:var(--ring);background:color-mix(in srgb,var(--ring) 10%,var(--card))}
+.appointment-calendar-days button[aria-current="date"]{border-color:color-mix(in srgb,var(--ring) 55%,var(--border))}
+.appointment-calendar-days button.selected{background:var(--ring);color:var(--primary-foreground,#111);font-weight:700}
+.appointment-calendar-days button:disabled{color:var(--muted-foreground);opacity:.35;cursor:not-allowed}
+.appointment-calendar-time{display:flex;flex-direction:column;gap:12px;padding:3px 0 0 14px;border-left:1px solid var(--border)}
+.appointment-calendar-time>strong{display:flex;align-items:center;gap:7px;font-size:.84rem}
+.appointment-calendar-time>strong svg{color:var(--ring)}
+.appointment-calendar-time label{display:grid;gap:7px;color:var(--muted-foreground);font-size:.73rem}
+.appointment-calendar-time label>input{margin-top:0}
+.appointment-calendar-time input{width:100%;min-height:40px;padding:0 9px;border:1px solid var(--border);border-radius:10px;background:var(--background);color:var(--foreground);font:inherit;color-scheme:dark}
+.appointment-calendar-time p{margin:0;color:var(--muted-foreground);font-size:.7rem;line-height:1.5}
+.light .appointment-calendar-time input{color-scheme:light}
+.appointment-calendar-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--border)}
+.appointment-calendar-actions button{min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--foreground);font:inherit;font-size:.76rem;cursor:pointer}
+.appointment-calendar-actions .appointment-calendar-confirm{border-color:var(--ring);background:var(--ring);color:var(--primary-foreground,#111);font-weight:650}
+.appointment-calendar-actions button:disabled{opacity:.45;cursor:not-allowed}
+.appointment-calendar-actions button:hover:not(:disabled){filter:brightness(1.06)}
+.appointment-slot-status{margin:0;color:var(--muted-foreground);font-size:.78rem;line-height:1.45}
+.appointment-slot-status.available{color:var(--ring)}
+.appointment-slot-status.busy{color:var(--destructive,#c33)}
+@media(max-width:540px){.appointment-calendar-popover{grid-template-columns:1fr;max-height:min(78vh,640px);overflow:auto}.appointment-calendar-main{padding:2px 2px 12px}.appointment-calendar-time{padding:12px 0 0;border-top:1px solid var(--border);border-left:0}.appointment-calendar-time p{max-width:42ch}}

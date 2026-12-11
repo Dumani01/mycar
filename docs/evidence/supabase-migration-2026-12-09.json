@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Costa_Rica",
+  "project": "MyCar",
+  "projectRef": "qfftntgoawrglvxdwcts",
+  "organization": "MyCar",
+  "engine": "PostgreSQL 17.12",
+  "region": "us-east-2",
+  "tables": 36,
+  "columns": 310,
+  "sourceForeignKeys": 62,
+  "sourceChecks": 60,
+  "rowsBeforeCutover": 1482,
+  "comparison": {
+    "result": "PASS",
+    "target": "qfftntgoawrglvxdwcts",
+    "at": "2026-12-09T16:57:46.960Z",
+    "snapshotAt": "2026-12-09T16:57:30.349Z",
+    "tables": 36,
+    "rows": 1482,
+    "comparison": "All fields, JSON, decimals, literal dates and photo bytes",
+    "readOnly": true
+  },
+  "rlsTables": 36,
+  "publicDataApiAccess": false,
+  "backendRole": "mycar_backend",
+  "backendRolePrivileges": {
+    "rolsuper": false,
+    "rolcreaterole": false,
+    "rolcreatedb": false,
+    "rolreplication": false,
+    "rolbypassrls": false
+  },
+  "ddlDenied": true,
+  "privateMigrationHistoryDenied": true,
+  "tlsVerification": true,
+  "mySqlRetained": true,
+  "cutover": true,
+  "liveBackendConnections": 1,
+  "unitTests": 67,
+  "unitResult": "PASS",
+  "apiSuites": {
+    "backendRoleAllNine": "PASS",
+    "afterSearchCompatibility": [
+      "api_real_mysql.mjs",
+      "crm_real_mysql.mjs",
+      "rag_real_mysql.mjs",
+      "marketplace_real_mysql.mjs"
+    ]
+  },
+  "ui": {
+    "ownerLogin": true,
+    "sessionRestoredAfterReload": true,
+    "lightAndDark": true,
+    "marketplaceCatalog": true,
+    "migratedPhotoLoaded": true,
+    "fullVisualAudit": false
+  },
+  "migrations": [
+    {
+      "name": "20261209163217_mycar_initial_postgres.sql",
+      "sha256": "744711daffe0ad9a395b28cfe4698040d651ed3261a119e4e282be72d563d479"
+    },
+    {
+      "name": "20261209164827_mycar_search_compatibility.sql",
+      "sha256": "7dc3385e990fb11e3e42e3d7c86b550c21d6ea3e45436405983b2061bd8022d7"
+    }
+  ],
+  "qaFailedSchemasRemoved": [
+    "mycar_qa_1796834290410",
+    "mycar_qa_1796834527475",
+    "mycar_qa_1796835161343"
+  ]
+}

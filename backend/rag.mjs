@@ -9,6 +9,27 @@ export const coverageKey=value=>clean(value||'').normalize('NFD').replace(/\p{M}
 const unknown=value=>!value||/^(?:por confirmar|desconocid[oa]|sin (?:registrar|confirmar)|pendiente|unknown|n\/a|todas?|all|\*)$/i.test(value.trim());
 const VERSION='mysql-fulltext-es-v1';
 
+// Recuperación privada para el chat: solo fragmentos aprobados que coinciden
+// exactamente con vehículo, año, mercado y versión. No admite cobertura parcial.
+export async function retrieveApprovedVehicleEvidence({db,userId,vehicle,query,enabled=false}){
+  if(!enabled||!db||!userId||!vehicle)return {outcome:'disabled',citations:[]};
+  const missing=['make','model','modelYear','market','trimName'].filter(key=>unknown(String(vehicle[key]??'')));
+  let outcome=missing.length?'missing_vehicle_details':'no_applicable_source',citations=[];
+  if(!missing.length){
+    const [docs]=await db.execute(`SELECT id,title,source_url AS sourceUrl,origin_label AS originLabel,edition,market,trim_name AS trimName,language_code AS languageCode,make,model FROM rag_documents WHERE status='approved' AND model_year=? AND make=? AND model=? AND market=? AND trim_name=? ORDER BY id`,[vehicle.modelYear,vehicle.make,vehicle.model,vehicle.market,vehicle.trimName]);
+    const applicable=docs.filter(doc=>['make','model','market','trimName'].every(key=>coverageKey(doc[key])===coverageKey(vehicle[key])));
+    if(applicable.length){
+      outcome='no_matching_excerpt';const ids=applicable.map(doc=>doc.id);
+      const [rows]=await db.execute(`SELECT id,document_id AS documentId,section_title AS section,page_start AS pageStart,page_end AS pageEnd,content,content_sha256 AS checksum,MATCH(content) AGAINST (? IN NATURAL LANGUAGE MODE) AS score FROM rag_chunks WHERE document_id IN (${ids.map(()=>'?').join(',')}) AND MATCH(content) AGAINST (? IN NATURAL LANGUAGE MODE)>0 ORDER BY score DESC,id LIMIT 4`,[query,...ids,query]);
+      citations=rows.map((row,index)=>{const doc=applicable.find(item=>item.id===row.documentId);return {...row,number:index+1,title:doc.title,sourceUrl:doc.sourceUrl,originLabel:doc.originLabel,edition:doc.edition,market:doc.market,trimName:doc.trimName,languageCode:doc.languageCode};});
+      if(citations.length)outcome='evidence';
+    }
+  }
+  const version=db.dialect==='postgres'?'postgres-tsvector-simple-v1':VERSION;
+  await db.execute('INSERT INTO rag_retrievals (id,user_id,vehicle_id,query_sha256,retriever_version,outcome,chunk_ids,occurred_at) VALUES (?,?,?,?,?,?,?,UTC_TIMESTAMP(3))',[randomUUID(),userId,vehicle.id,hash(clean(query)),version,outcome,JSON.stringify(citations.map(item=>item.id))]);
+  return {outcome,missing,citations};
+}
+
 // Fragmentos sin solapamiento: cada uno conserva la página y sección declaradas.
 // La entrada es texto transcrito, no un extractor de PDF ni una verificación del fabricante.
 export function prepareRagDocument(body){
@@ -52,6 +73,7 @@ export function prepareRagDocument(body){
 
 const docFields=`id,title,manufacturer,source_url AS sourceUrl,origin_label AS originLabel,edition,market,make,model,model_year AS modelYear,trim_name AS trimName,language_code AS languageCode,source_date AS sourceDate,content_sha256 AS contentSha256,status,created_at AS createdAt,reviewed_at AS reviewedAt,review_note AS reviewNote`;
 export function installRagRoutes(app,{db,authenticate,enabled=false}){
+  const VERSION=db?.dialect==='postgres'?'postgres-tsvector-simple-v1':'mysql-fulltext-es-v1';
   const limits=new Map();
   const route=handler=>async(req,res,next)=>{
     res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});

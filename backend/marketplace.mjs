@@ -1,6 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import express from 'express';
 import sharp from 'sharp';
+import {withDatabaseContext} from './postgres.mjs';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const text=(value,min,max)=>typeof value==='string'&&value.trim().length>=min&&value.trim().length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
@@ -29,7 +30,7 @@ export function installMarketplaceRoutes(app,{db,authenticate,enabled=false}){
   const route=handler=>async(req,res,next)=>{
     res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
     if(!enabled)return res.status(503).json({error:'El marketplace requiere activar la migración 012 del servidor.'});
-    try{admit(`${req.user?.id||req.ip}:${req.method}`,req.method==='GET'?240:60);await handler(req,res);}catch(error){if(error.status)return res.status(error.status).json({error:error.message});if(['ER_NO_SUCH_TABLE','ER_BAD_FIELD_ERROR'].includes(error.code))return res.status(503).json({error:'El marketplace requiere la migración 012 del servidor.'});next(error);}
+    try{admit(`${req.user?.id||req.ip}:${req.method}`,req.method==='GET'?240:60);const run=()=>handler(req,res);if(req.user)await run();else await withDatabaseContext({scope:'marketplace_public'},run);}catch(error){if(error.status)return res.status(error.status).json({error:error.message});if(['ER_NO_SUCH_TABLE','ER_BAD_FIELD_ERROR'].includes(error.code))return res.status(503).json({error:'El marketplace requiere la migración 012 del servidor.'});next(error);}
   };
   const owner=req=>{if(!req.user.roles.includes('propietario'))throw fail(403,'Solo una cuenta de propietario puede preparar anuncios de sus vehículos.');};
   const audit=(connection,user,action,id)=>connection.execute('INSERT INTO audit_events (id,actor_id,action,entity_type,entity_id,occurred_at) VALUES (?,?,?,?,?,UTC_TIMESTAMP(3))',[randomUUID(),user,`marketplace.${action}`,'marketplace_listing',id]);

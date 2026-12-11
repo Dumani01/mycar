@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {withDatabaseScope} from './postgres.mjs';
 
 const HOLD_MS=24*60*60*1000;
 const BOOKING_LOCK='mycar:single-workshop-bookings';
@@ -55,7 +56,7 @@ async function withBookingLock(db,work){
     const [rows]=await connection.execute('SELECT GET_LOCK(?,5) AS acquired',[BOOKING_LOCK]);
     if(rows[0]?.acquired!==1)throw fail(503,'La agenda está ocupada. Intenta de nuevo.');
     locked=true;
-    await connection.beginTransaction();started=true;
+    await withDatabaseScope('booking',()=>connection.beginTransaction());started=true;
     const result=await work(connection);
     await connection.commit();started=false;
     return result;
@@ -77,8 +78,27 @@ async function conflictingAppointment(connection,start,end,excludeId=null){
 
 export function installAppointmentRoutes(app,{db,authenticate}){
   app.get('/api/services/bookable',authenticate,async(_req,res)=>{
-    const [rows]=await db.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND category='servicio' AND estimated_minutes>0 ORDER BY name,id");
+    // QA fixtures are retained for audit history but must never appear as customer services.
+    const [rows]=await db.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND category='servicio' AND estimated_minutes>0 AND code NOT LIKE 'QA%' AND name NOT LIKE 'QA %' ORDER BY name,id");
     res.json({services:rows});
+  });
+
+  // Reveals only whether one requested start time is free; appointment details remain private.
+  app.get('/api/availability',authenticate,ownerOnly,async(req,res,next)=>{
+    const {serviceId,scheduledAt}=req.query||{};
+    const start=futureUtc(scheduledAt);
+    if(typeof serviceId!=='string'||!uuid.test(serviceId)||!start)return res.status(400).json({error:'Indica un servicio válido y una fecha futura en UTC.'});
+    try{
+      const [services]=await db.execute("SELECT estimated_minutes AS estimatedMinutes FROM service_catalog WHERE id=? AND is_active=1 AND category='servicio'",[serviceId]);
+      const duration=services[0]?.estimatedMinutes;
+      if(!Number.isInteger(duration)||duration<=0)return res.status(422).json({error:'Este servicio no tiene una duración reservable.'});
+      const end=new Date(start.getTime()+duration*60000);
+      const [conflicts]=await db.execute(`SELECT id FROM appointments
+        WHERE (status='confirmed' OR (status='proposed' AND expires_at>UTC_TIMESTAMP(3)))
+          AND scheduled_at<? AND TIMESTAMPADD(MINUTE,estimated_minutes,scheduled_at)>?
+        LIMIT 1`,[toSqlUtc(end),toSqlUtc(start)]);
+      res.json({available:conflicts.length===0});
+    }catch(error){next(error);}
   });
 
   app.get('/api/requests',authenticate,async(req,res)=>{
@@ -99,7 +119,7 @@ export function installAppointmentRoutes(app,{db,authenticate}){
       const result=await withBookingLock(db,async connection=>{
         const [vehicles]=await connection.execute('SELECT id FROM vehicles WHERE id=? AND owner_id=?',[vehicleId,req.user.id]);
         if(!vehicles.length)throw fail(404,'No se encontró ese vehículo en tu cuenta.');
-        const [services]=await connection.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE id=? AND is_active=1 AND category='servicio' FOR UPDATE",[serviceId]);
+        const [services]=await connection.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE id=? AND is_active=1 AND category='servicio'",[serviceId]);
         const service=services[0];
         if(!service||!Number.isInteger(service.estimatedMinutes)||service.estimatedMinutes<=0)throw fail(422,'Este servicio no tiene una duración reservable.');
         const end=new Date(start.getTime()+service.estimatedMinutes*60000);

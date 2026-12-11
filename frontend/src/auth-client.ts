@@ -38,8 +38,8 @@ export async function changePassword(currentPassword:string,newPassword:string):
   await request('/api/auth/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({currentPassword,newPassword})});
 }
 
-export async function registerOwner(fullName:string,email:string,password:string):Promise<AccountUser>{
-  return (await request<{user:AccountUser}>('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fullName,email,password})})).user;
+export async function registerOwner(fullName:string,email:string,password:string,consent:{termsVersion:string;privacyVersion:string}):Promise<AccountUser>{
+  return (await request<{user:AccountUser}>('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fullName,email,password,acceptTerms:true,acceptPrivacy:true,...consent})})).user;
 }
 
 export async function requestPasswordRecovery(email:string):Promise<string>{

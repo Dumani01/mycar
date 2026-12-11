@@ -1,0 +1,47 @@
+/* Let each authenticated page use the full canvas while keeping text measures readable. */
+#main-content {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.navbar2-row,
+.navbar2-mobile-panel {
+  width: 100%;
+  max-width: none;
+}
+
+.server-garage-form,
+.appointment-change-form,
+.appointment-change-decision,
+.crm-prospect,
+.chat-panel {
+  width: 100%;
+  max-width: none;
+}
+
+.chat-panel .agent-answer p {
+  max-width: 75ch;
+}
+
+@media (min-width: 1080px) {
+  .server-garage-form:has(.appointment-calendar),
+  .server-garage-form:has(.plate-query-disclosure) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .server-garage-form:has(.appointment-calendar) > h3,
+  .server-garage-form:has(.appointment-calendar) > p,
+  .server-garage-form:has(.appointment-calendar) > .appointment-slot-status,
+  .server-garage-form:has(.appointment-calendar) > .appointment-reason,
+  .server-garage-form:has(.plate-query-disclosure) > h3,
+  .server-garage-form:has(.plate-query-disclosure) > p,
+  .server-garage-form:has(.plate-query-disclosure) > .plate-query-disclosure,
+  .server-garage-form:has(.plate-query-disclosure) > .plate-result,
+  .server-garage-form:has(.plate-query-disclosure) > .server-garage-source,
+  .server-garage-form:has(.plate-query-disclosure) > .form-grid {
+    grid-column: 1 / -1;
+  }
+}
