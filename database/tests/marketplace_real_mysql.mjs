@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {createApp} from '../../backend/server.mjs';
-const db=createDatabase();assert.ok(db);const run=`market${Date.now()}`,password=randomBytes(24).toString('hex');let server;
+const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db);const run=`market${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
   server=createApp({db,marketplaceEnabled:true}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));const base=`http://127.0.0.1:${server.address().port}`;
   const call=async(path,{method='GET',body,cookie,expected=200,raw,type='image/png',csrf=true}={})=>{const response=await fetch(base+path,{method,headers:{'content-type':raw?type:'application/json',...(csrf?{'x-mycar-request':'same-origin'}:{}),...(cookie?{cookie}:{})},body:raw||body&&JSON.stringify(body)});const data=await response.json().catch(()=>null);assert.equal(response.status,expected,`${method} ${path}: ${data?.error||response.status}`);return {data,cookie:response.headers.get('set-cookie')?.split(';')[0]};};
@@ -32,6 +34,6 @@ try{
   await status('paused');await call(`/api/marketplace/${id}`,{expected:404});await call(`/api/marketplace/${id}/photos/${photoId}`,{expected:404});
   const draft=await mine();await call(`/api/marketplace/mine/${id}`,{method:'PUT',cookie:owner.cookie,body:{...source,price:'1300000.00',revision:draft.revision-1},expected:409});
   await call(`/api/marketplace/mine/${id}`,{method:'PUT',cookie:owner.cookie,body:{...source,price:'1300000.00',revision:draft.revision}});await status('published');await status('sold');await call(`/api/marketplace/${id}`,{expected:404});await status('published',409);
-  const [audit]=await db.execute("SELECT action FROM audit_events WHERE entity_type='marketplace_listing' AND entity_id=?",[id]);assert.ok(audit.some(a=>a.action==='marketplace.published'));assert.ok(audit.some(a=>a.action==='marketplace.sold'));
+  const [audit]=await qaQuery("SELECT action FROM audit_events WHERE entity_type='marketplace_listing' AND entity_id=?",[id]);assert.ok(audit.some(a=>a.action==='marketplace.published'));assert.ok(audit.some(a=>a.action==='marketplace.sold'));
   console.log(JSON.stringify({result:'PASS',run,fixture:'Synthetic QA, sold and hidden',ownership:true,csrf:true,privateDataNotPublished:true,explicitContact:true,priceExact:true,draftHidden:true,publishPauseSold:true,staleEditRejected:true,photoValidated:true,photoExifRemoved:true,photoIdempotent:true,filters:true,audit:true}));
 }finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}

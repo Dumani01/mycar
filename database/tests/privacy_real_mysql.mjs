@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
-const db=createDatabase();assert.ok(db);const run=`privacy${Date.now()}`,password=randomBytes(24).toString('hex');let server;
+const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db);const run=`privacy${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
   await bootstrapAdmin({db,email:`${run}.admin@example.test`,password,fullName:`QA ${run} Admin`});
   server=createApp({db,privacyEnabled:true}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
@@ -39,11 +41,11 @@ try{
   await call(`/api/privacy-requests/${id}`,{method:'PATCH',cookie:admin,body:{status:'rejected',note:'No se puede sobrescribir una resolución final'},expected:409});
   for(const kind of ['rectification','deletion'])await call('/api/privacy-requests',{method:'POST',cookie:owner,body:{kind,clientKey:randomUUID(),note:'Solicitud QA para comprobar la revisión humana.'},expected:201});
   await call('/api/privacy-requests',{method:'POST',cookie:owner,body:{kind:'access',clientKey:randomUUID(),note:'Cuarta solicitud del mismo día para comprobar límite.'},expected:429});
-  const [audit]=await db.execute("SELECT action,COUNT(*) AS count FROM audit_events WHERE entity_type='privacy_request' AND entity_id=? GROUP BY action ORDER BY action",[id]);
+  const [audit]=await qaQuery("SELECT action,COUNT(*) AS count FROM audit_events WHERE entity_type='privacy_request' AND entity_id=? GROUP BY action ORDER BY action",[id]);
   assert.deepEqual(audit.map(row=>[row.action,row.count]),[['privacy.received',1],['privacy.resolved',1],['privacy.verifying',1]]);
-  const [[row]]=await db.execute('SELECT status,processed_at,processed_by,request_note FROM privacy_requests WHERE id=?',[id]);assert.equal(row.status,'resolved');assert.ok(row.processed_at);assert.ok(row.processed_by);assert.equal(row.request_note,input.note);
+  const [[row]]=await qaQuery('SELECT status,processed_at,processed_by,request_note FROM privacy_requests WHERE id=?',[id]);assert.equal(row.status,'resolved');assert.ok(row.processed_at);assert.ok(row.processed_by);assert.equal(row.request_note,input.note);
   assert.equal((await call('/api/auth/me',{cookie:owner})).data.user.id,user.id);
   const metrics=(await call('/api/privacy-requests/metrics',{cookie:admin})).data.counts;
-  const [counts]=await db.execute('SELECT status,COUNT(*) AS count FROM privacy_requests GROUP BY status');for(const row of counts)assert.equal(metrics[row.status],row.count);
+  const [counts]=await qaQuery('SELECT status,COUNT(*) AS count FROM privacy_requests GROUP BY status');for(const row of counts)assert.equal(metrics[row.status],row.count);
   console.log(JSON.stringify({result:'PASS',run,persistent:true,literalText:true,ownerIsolation:true,mechanicCannotReview:true,idempotentConcurrentCreate:true,idempotentReview:true,stateTransitions:true,auditEvents:3,dailyLimit:true,metricsMatchSql:true,noAutomaticDeletion:true}));
 }finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}

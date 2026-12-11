@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
 
 // Solo desarrollo: crea cuentas y contactos QA identificables y los conserva.
-const db=createDatabase();assert.ok(db,'Configura MySQL.');
+const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db,'Configura MySQL.');
 const run=`crm${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
   await bootstrapAdmin({db,email:`${run}.admin@example.test`,password,fullName:`QA ${run} Admin`});
@@ -54,7 +56,7 @@ try{
   const linked=(await call(`/api/crm/contacts/${prospect.id}`,{cookie:admin})).data;
   assert.equal(linked.contact.userId,linkedUser.id);assert.equal(linked.activities.length,2);assert.equal(linked.contact.fullName,`QA ${run} Cuenta vinculada`);
   await call(`/api/crm/contacts/${prospect.id}`,{method:'PUT',cookie:admin,body:{fullName:'Cambio indebido'},expected:409});
-  const [events]=await db.execute("SELECT COUNT(*) AS count FROM audit_events WHERE entity_id=? AND action='crm.task.completed'",[prospect.id]);assert.equal(events[0].count,1);
-  const [stored]=await db.execute('SELECT full_name,email,phone FROM crm_contacts WHERE id=?',[prospect.id]);assert.deepEqual(stored[0],{full_name:null,email:null,phone:null});
+  const [events]=await qaQuery("SELECT COUNT(*) AS count FROM audit_events WHERE entity_id=? AND action='crm.task.completed'",[prospect.id]);assert.equal(events[0].count,1);
+  const [stored]=await qaQuery('SELECT full_name,email,phone FROM crm_contacts WHERE id=?',[prospect.id]);assert.deepEqual(stored[0],{full_name:null,email:null,phone:null});
   console.log(JSON.stringify({result:'PASS',run,database:process.env.DB_NAME,adminOnly:true,accountDirectory:true,plateSearch:true,prospectAndLink:true,notesAndTasks:true,completionIdempotent:true,audit:true}));
 }finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}

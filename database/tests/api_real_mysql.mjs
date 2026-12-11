@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
 
 // Ejecución explícita: crea registros QA identificables y los conserva para inspección.
 const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));
 if(!db)throw new Error('Configura backend/.env antes de ejecutar esta prueba.');
 const run=`qa${Date.now()}`;
 const password=randomBytes(24).toString('hex');
@@ -25,12 +27,20 @@ try{
   const admin=await login(`${run}.admin@example.test`);
   for(const person of ['ana','bea'])await call('/api/auth/register',{method:'POST',expected:201,body:{email:`${run}.${person}@example.test`,password,fullName:`QA ${run} ${person}`}});
   const ana=await login(`${run}.ana@example.test`),bea=await login(`${run}.bea@example.test`);
+  const anaId=(await call('/api/auth/me',{cookie:ana})).data.user.id,beaId=(await call('/api/auth/me',{cookie:bea})).data.user.id;
   await call('/api/auth/login',{method:'POST',expected:401,body:{email:`${run}.ana@example.test`,password:'invalid-password'}});
   await call('/api/auth/me',{cookie:ana});
   const mechanic=(await call('/api/staff/mechanics',{method:'POST',cookie:admin,expected:201,body:{email:`${run}.mechanic@example.test`,password,fullName:`QA ${run} mecánico`}})).data.mechanic;
   const mech=await login(`${run}.mechanic@example.test`);
   const vehicle=(await call('/api/vehicles',{method:'POST',cookie:ana,expected:201,body:{make:'Toyota',model:'Corolla',modelYear:2022,plate:run.toUpperCase(),market:'Por confirmar',trimName:'QA'}})).data.vehicle;
   assert.equal((await call('/api/vehicles',{cookie:bea})).data.vehicles.length,0);
+  const secondVehicle=(await call('/api/vehicles',{method:'POST',cookie:bea,expected:201,body:{make:'Toyota',model:'Yaris',modelYear:2021,plate:`${run.toUpperCase()}B`,market:'Por confirmar',trimName:'QA'}})).data.vehicle;
+  const [unscopedVehicles]=await withDatabaseContext({},()=>db.execute('SELECT id FROM vehicles'));
+  const [anaVehicles]=await withDatabaseContext({userId:anaId,roles:['propietario'],scope:'user'},()=>db.execute('SELECT id FROM vehicles'));
+  const [beaVehicles]=await withDatabaseContext({userId:beaId,roles:['propietario'],scope:'user'},()=>db.execute('SELECT id FROM vehicles'));
+  assert.equal(unscopedVehicles.length,0,'RLS denies private rows without a user context');
+  assert.deepEqual(anaVehicles.map(row=>row.id),[vehicle.id]);
+  assert.deepEqual(beaVehicles.map(row=>row.id),[secondVehicle.id]);
   const photoSource='https://commons.wikimedia.org/wiki/File:2022_Toyota_Corolla_L_in_Classic_Silver_Metallic,_Front_Right,_03-20-2022.jpg';
   await call(`/api/vehicles/${vehicle.id}/photo`,{method:'PUT',cookie:bea,expected:404,body:{sourceUrl:photoSource}});
   const photo=(await call(`/api/vehicles/${vehicle.id}/photo`,{method:'PUT',cookie:ana,body:{sourceUrl:photoSource}})).data.photo;
@@ -47,6 +57,7 @@ try{
   assert.equal(mileage[0].valueKm,12000);
   assert.equal(mileage[0].source,'declared');
   const service=(await call('/api/services',{method:'POST',cookie:admin,expected:201,body:{code:run.toUpperCase(),name:`QA ${run} inspección`,category:'servicio',estimatedMinutes:60,priceCRC:'1000.00',priceUSD:'2.00'}})).data.service;
+  assert.equal((await call('/api/services',{cookie:ana})).data.services.find(item=>item.id===service.id)?.estimatedMinutes,60,'RLS must preserve catalog reads for an authenticated owner');
   const scheduledAt=new Date(Date.now()+365*86400000+Math.random()*10000000000).toISOString();
   const request=(await call('/api/requests',{method:'POST',cookie:ana,expected:201,body:{vehicleId:vehicle.id,serviceId:service.id,scheduledAt,description:`Prueba QA ${run}`}})).data.request;
   await call(`/api/requests/${request.id}/confirm`,{method:'POST',cookie:ana,expected:403});
@@ -79,7 +90,7 @@ try{
     const rejected=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
     await call(`${path}/${rejected.id}/decision`,{method:'POST',cookie:ana,body:{decision:'rejected',note:'Prefiero otra alternativa'}});
     const expired=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
-    await db.execute('UPDATE work_order_supplements SET sent_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 2 DAY),valid_until=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 DAY) WHERE id=?',[expired.id]);
+    await qaQuery('UPDATE work_order_supplements SET sent_at=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 2 DAY),valid_until=DATE_SUB(UTC_TIMESTAMP(3),INTERVAL 1 DAY) WHERE id=?',[expired.id]);
     await call(`${path}/${expired.id}/decision`,{method:'POST',cookie:ana,body:{decision:'approved'},expected:409});
     const renewed=(await call(path,{method:'POST',cookie:admin,expected:201,body:{...body,clientKey:randomUUID()}})).data.supplement;
     await call(`${path}/${renewed.id}/decision`,{method:'POST',cookie:ana,body:{decision:'rejected'}});
@@ -100,7 +111,7 @@ try{
   assert.equal((await call(`/api/work-orders/${order.id}/close`,{method:'POST',cookie:admin})).data.order.alreadyClosed,true);
   assert.equal((await call('/api/work-orders',{cookie:bea})).data.orders.length,0);
   assert.ok((await call('/api/work-orders',{cookie:ana})).data.orders.some(item=>item.id===order.id&&item.status==='closed'));
-  const [records]=await db.execute('SELECT COUNT(*) AS count FROM maintenance_records WHERE work_order_id=?',[order.id]);
+  const [records]=await qaQuery('SELECT COUNT(*) AS count FROM maintenance_records WHERE work_order_id=?',[order.id]);
   assert.equal(records[0].count,1);
   const newPassword=randomBytes(24).toString('hex');
   await call('/api/auth/password',{method:'POST',cookie:ana,expected:401,body:{currentPassword:'incorrect-password',newPassword}});

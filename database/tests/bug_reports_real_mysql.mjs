@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {createDatabase} from '../../backend/auth.mjs';
+import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
-const db=createDatabase();assert.ok(db,'Configura MySQL.');let server;
+const db=createDatabase();
+const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db,'Configura MySQL.');let server;
 const run=`reports${Date.now()}`,password=randomBytes(24).toString('hex');
 try{
   await bootstrapAdmin({db,email:`${run}.admin@example.test`,password,fullName:'QA administrador reportes'});
@@ -31,7 +33,7 @@ try{
   assert.equal((await call('/api/bug-reports?status=en_revision',{cookie:owners[0]})).data.reports.find(r=>r.id===report.id).status,'en_revision');
   const attempts=await Promise.all(Array.from({length:6},()=>call('/api/bug-reports',{method:'POST',cookie:owners[2],body:{...payload,clientKey:randomUUID()},expected:null})));
   assert.equal(attempts.filter(r=>r.status===201).length,5);assert.equal(attempts.filter(r=>r.status===429).length,1);
-  const [[count]]=await db.query('SELECT COUNT(*) AS count FROM users');assert.ok(count.count>=4);
-  const [[audit]]=await db.execute("SELECT COUNT(*) AS count FROM audit_events WHERE entity_id=? AND action='bug_report.created'",[report.id]);assert.equal(audit.count,1);
+  const [[count]]=await qaQuery('SELECT COUNT(*) AS count FROM users');assert.ok(count.count>=4);
+  const [[audit]]=await qaQuery("SELECT COUNT(*) AS count FROM audit_events WHERE entity_id=? AND action='bug_report.created'",[report.id]);assert.equal(audit.count,1);
   console.log(JSON.stringify({result:'PASS',run,textPreserved:true,sqlNotExecuted:true,ownReportsOnly:true,adminStatus:true,csrf:true,validation:true,idempotency:true,concurrentRateLimit:true}));
 }finally{if(server)await new Promise(resolve=>server.close(resolve));await db.end();}
