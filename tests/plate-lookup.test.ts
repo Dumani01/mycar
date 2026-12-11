@@ -15,10 +15,16 @@ test('plate adapter keeps only owner names, attributes source and uses a private
 });
 test('missing configuration, invalid plates, mismatch and absent owners stay honest',async()=>{
   await assert.rejects(lookupPlate('BFP617'),{status:503});
-  await assert.rejects(lookupPlate('DEMO001',{apiKey:'key'}),{status:400});
+  let demoCalls=0;
+  const demo=await lookupPlate('DEMO001',{apiKey:'key',fetchImpl:async url=>{
+    demoCalls++;
+    if(url.endsWith('/historial'))return {ok:true,json:async()=>({cobrada:false,datos:{traspasos:[]}})};
+    return {ok:true,json:async()=>({sandbox:true,cobrada:false,completitud:'completa',datos:{vehiculo:{placa:'DEMO001'},propietarios:[]}})};
+  }});
+  assert.equal(demo.sandbox,true);assert.equal(demo.chargedQueries,0);assert.equal(demoCalls,2);
   await assert.rejects(lookupPlate('../bad',{apiKey:'key'}),{status:400});
   await assert.rejects(lookupPlate('BFP617',{apiKey:'key',fetchImpl:async()=>({ok:true,json:async()=>({datos:{vehiculo:{placa:'ABC123'}}})})}),{status:502});
-  const result=await lookupPlate('BFP617',{apiKey:'key',fetchImpl:async()=>({ok:true,json:async()=>({datos:{propietarios:[{nombre:null}]}})})});
+  const result=await lookupPlate('BFP617',{apiKey:'key',fetchImpl:async()=>({ok:true,json:async()=>({completitud:'parcial',datos:{vehiculo:{placa:'BFP617'},propietarios:[{nombre:null}]}})})});
   assert.deepEqual(result.owners,[]);assert.equal(result.partial,true);
 });
 test('route rejects anonymous, wrong roles and missing request header; limits repeated queries',async()=>{
