@@ -1,21 +1,16 @@
 import {useState,type FormEvent} from 'react';
 import {Eye,EyeOff,LockKeyhole,Mail,X} from 'lucide-react';
 import {MyCarMark} from './mycar-mark';
-import type {Role} from '../../domain';
 import './login-3.css';
 
-const roles:Record<Role,string>={propietario:'Propietario',mecanico:'Mecánico',administrador:'Administrador'};
 interface Login3Props {
-  role:Role;
-  onRoleChange:(role:Role)=>void;
   onEnter:(email:string,password:string)=>Promise<void>;
-  onExplore:()=>void;
   onRegister:()=>void;
   onRecover:()=>void;
   onClose:()=>void;
 }
 
-export function Login3({role,onRoleChange,onEnter,onExplore,onRegister,onRecover,onClose}:Login3Props){
+export function Login3({onEnter,onRegister,onRecover,onClose}:Login3Props){
   const [showPassword,setShowPassword]=useState(false);
   const [pending,setPending]=useState(false);
   const [error,setError]=useState('');
@@ -32,7 +27,7 @@ export function Login3({role,onRoleChange,onEnter,onExplore,onRegister,onRecover
     <section className="login3-card" aria-labelledby="login3-title">
       <div className="login3-mark"><MyCarMark width={50} height={50}/></div>
       <div className="login3-heading"><h1 id="login3-title">Bienvenido a MyCar</h1><p>¿Primera vez aquí? <button type="button" onClick={onRegister}>Crear cuenta</button></p></div>
-      <p className="login3-disclaimer">El acceso requiere el servidor MyCar configurado. También puedes recorrer la interfaz local sin iniciar sesión.</p>
+      <p className="login3-intro">Accede para consultar la información vinculada a tu cuenta.</p>
       <form onSubmit={submit} className="login3-form">
         <label htmlFor="login3-email">Correo electrónico</label>
         <div className="login3-field"><Mail size={17}/><input id="login3-email" name="email" type="email" autoComplete="email" placeholder="tu@correo.com" required/></div>
@@ -42,12 +37,7 @@ export function Login3({role,onRoleChange,onEnter,onExplore,onRegister,onRecover
         {error&&<p className="login3-error" role="alert">{error}</p>}
         <button className="login3-submit" type="submit" disabled={pending}>{pending?'Verificando…':'Iniciar sesión'}</button>
       </form>
-      <div className="login3-divider"><span/>Explorar la interfaz<span/></div>
-      <label className="login3-view-label" htmlFor="login3-role">Vista local</label>
-      <select id="login3-role" className="login3-role" value={role} onChange={event=>onRoleChange(event.target.value as Role)}>{Object.entries(roles).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select>
-      <small className="login3-local-note">Esta selección no concede permisos ni cambia los datos del servidor.</small>
-      <button className="login3-explore" type="button" onClick={onExplore}>Explorar vista local</button>
-      <p className="login3-privacy">Consulta privacidad y condiciones desde Mi cuenta.</p>
+      <p className="login3-privacy">Al acceder, se aplican los permisos de tu cuenta.</p>
     </section>
   </main>;
 }

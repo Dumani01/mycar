@@ -1,0 +1,12 @@
+.hacienda-converter{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(190px,.7fr);align-items:end;gap:14px;margin-top:16px;padding:16px;border:1px solid color-mix(in srgb,var(--ring) 28%,var(--border));border-radius:15px;background:color-mix(in srgb,var(--ring) 4%,var(--card))}
+.hacienda-converter-copy h4{margin:5px 0;font-size:.92rem}
+.hacienda-converter-copy p,.hacienda-converter>p{margin:0;color:var(--muted-foreground);font-size:.72rem;line-height:1.5}
+.hacienda-converter>label{display:grid;gap:6px;color:var(--muted-foreground);font-size:.74rem}
+.hacienda-converter>label input{width:100%;height:41px;padding:0 11px;border:1px solid var(--input);border-radius:11px;background:var(--background);color:var(--foreground);font-variant-numeric:tabular-nums}
+.hacienda-converter>label input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.hacienda-conversion-result{display:grid;gap:4px;min-width:0}
+.hacienda-conversion-result>span,.hacienda-conversion-result>small{color:var(--muted-foreground);font-size:.69rem}
+.hacienda-conversion-result>strong{overflow-wrap:anywhere;color:var(--ring);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.hacienda-converter>p{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--border)}
+@media(max-width:760px){.hacienda-converter{grid-template-columns:1fr 1fr}.hacienda-converter-copy{grid-column:1/-1}.hacienda-converter>p{grid-column:1/-1}}
+@media(max-width:480px){.hacienda-converter{grid-template-columns:1fr}.hacienda-converter-copy,.hacienda-converter>p{grid-column:auto}}

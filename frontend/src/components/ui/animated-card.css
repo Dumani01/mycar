@@ -1,4 +1,6 @@
 .animated-card.animated-card { position: relative; isolation: isolate; min-width: 0; border: 1px solid var(--border); border-radius: 20px; background-color: var(--card); transition: transform .3s ease; }
+.car-chat .chat-message.animated-card { border: 0; border-radius: 0; background-color: transparent; box-shadow: none; isolation: auto; transform: none; }
+.car-chat .chat-message.animated-card::after { content: none; display: none; }
 .animated-card::before { content: none; display: none; }
 .animated-card::after { content: ''; display: block; position: absolute; inset: 0; padding: 1px; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(200px circle at var(--animated-card-x,50%) var(--animated-card-y,50%),#fff4b0,var(--ring) 30%,transparent 75%); mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude; transition: opacity .5s ease; }
 .animated-card:focus-within::after { opacity: 1; }
