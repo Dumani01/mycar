@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 const db=createDatabase();
 const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db);const run=`privacy${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
@@ -17,8 +18,8 @@ try{
   const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(`${run}.admin@example.test`);
   const email=`${run}.owner@example.test`,otherEmail=`${run}.other@example.test`;
-  const user=(await call('/api/auth/register',{method:'POST',body:{email,password,fullName:`QA ${run} Owner`},expected:201})).data.user;
-  await call('/api/auth/register',{method:'POST',body:{email:otherEmail,password,fullName:`QA ${run} Other`},expected:201});
+  const user=(await call('/api/auth/register',{method:'POST',body:{email,password,fullName:`QA ${run} Owner`,...consentFixture},expected:201})).data.user;
+  await call('/api/auth/register',{method:'POST',body:{email:otherEmail,password,fullName:`QA ${run} Other`,...consentFixture},expected:201});
   const owner=await login(email),other=await login(otherEmail);
   await call('/api/staff/mechanics',{method:'POST',cookie:admin,body:{email:`${run}.mech@example.test`,password,fullName:`QA ${run} Mechanic`},expected:201});const mechanic=await login(`${run}.mech@example.test`);
   await call('/api/privacy-requests',{expected:401});

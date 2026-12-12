@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import {createDatabase,installAuthRoutes} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 
 // Ejecución explícita sobre una instancia QA aislada con migraciones 001–008.
 // Crea una cuenta identificable; no borra registros ni modifica cuentas previas.
@@ -14,7 +15,7 @@ if(!db)throw new Error('Configura la conexión MySQL QA antes de ejecutar esta p
 const secret=process.env.JWT_SECRET;
 if(!secret||secret.length<32)throw new Error('Configura JWT_SECRET para esta prueba.');
 const run=`sessions${Date.now()}`;
-const account={email:`${run}@example.test`,password:randomBytes(24).toString('hex'),fullName:`QA ${run}`};
+const account={email:`${run}@example.test`,password:randomBytes(24).toString('hex'),fullName:`QA ${run}`,...consentFixture};
 let server,limitsServer;
 try{
   server=createApp({db,jwtSecret:secret}).listen(0,'127.0.0.1');
