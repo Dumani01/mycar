@@ -7,7 +7,7 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 | Fase | Estado | Evidencia vigente | Lo que falta |
 | --- | --- | --- | --- |
 | 0.1 Inventario y trazabilidad | En revisión | 34 requisitos y documentos de trazabilidad | Cotejo final contra todos los anexos del curso |
-| 0.2 Decisiones funcionales | Parcial | CRC por defecto/USD opcional, IVA 13 %, un puesto, cita bloqueada 24 h, presupuesto 15 días, adicionales con aprobación, retención 12 meses desde último cierre | Excepciones/procedimiento de retención y métricas autorizadas; fuentes preventivas por versión |
+| 0.2 Decisiones funcionales | Parcial | [Decisiones reconciliadas al 12/12](DECISIONES_FUNCIONALES.md): CRC/USD, IVA 13 %, cita 24 h/un puesto, presupuestos 15 días, adicionales con aprobación, retención desde último cierre y alcance Marketplace | Excepciones/procedimiento de retención y métricas autorizadas; manuales preventivos por versión; fuente autorizada para placa y datos personales registrales |
 | 0.3 Baseline | Hecho en su corte | Línea base documentada | No representa el cierre del producto actual |
 | 1.1 Identidad y sistema visual | Parcial | Negro/dorado, temas claro/oscuro, navbar actual | Auditoría visual y accesible integral |
 | 1.2 Propietario y garaje | Parcial | Vehículos, fotos acreditadas y km en API; VIN vPIC | Manuales preventivos aprobados y consulta registral real |
@@ -44,7 +44,7 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 
 Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada, 2/2 checks aprobados, abierto y sin fusionar. GitHub reporta el preview de la rama como Ready. Esa vista no equivale a producción. No se inició despliegue productivo ni se probaron backups/restauración o rollback en hosting.
 
-El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 368 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73) y `npm run build` pasaron desde una extracción temporal limpia con el mismo código fuente. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
+El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 370 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73), TypeScript y `npm run build` pasaron desde una extracción temporal limpia con el mismo código fuente. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
 
 ## Prioridad para la entrega del lunes 14/12
 
