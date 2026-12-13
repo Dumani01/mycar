@@ -79,7 +79,7 @@ async function conflictingAppointment(connection,start,end,excludeId=null){
 export function installAppointmentRoutes(app,{db,authenticate}){
   app.get('/api/services/bookable',authenticate,async(_req,res)=>{
     // QA fixtures are retained for audit history but must never appear as customer services.
-    const [rows]=await db.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND category='servicio' AND estimated_minutes>0 AND code NOT LIKE 'QA%' AND name NOT LIKE 'QA %' ORDER BY name,id");
+    const [rows]=await db.execute("SELECT id,name,estimated_minutes AS estimatedMinutes FROM service_catalog WHERE is_active=1 AND category='servicio' AND estimated_minutes>0 AND UPPER(COALESCE(code,'')) NOT LIKE 'QA%' AND UPPER(COALESCE(name,'')) NOT LIKE 'QA %' ORDER BY name,id");
     res.json({services:rows});
   });
 

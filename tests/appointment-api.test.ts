@@ -39,6 +39,34 @@ function bookingDatabase(){
   return {getConnection:async()=>connection,execute:connection.execute,appointments,requests,changes,setBeforeExecute(handler){beforeExecute=handler;}};
 }
 
+test('el selector de citas excluye fixtures QA aunque sigan activos en la base',async()=>{
+  const allServices=[
+    {id:'normal',name:'Cambio de aceite y filtro',code:'CAMBIO-ACEITE',is_active:1,category:'servicio',estimatedMinutes:60},
+    {id:'qa-name',name:'QA qa1796402000967 inspección',code:'qa1796402000967',is_active:1,category:'servicio',estimatedMinutes:60},
+    {id:'qa-code',name:'Revisión de prueba',code:'QA1796407716538',is_active:1,category:'servicio',estimatedMinutes:60},
+    {id:'inactive',name:'Servicio inactivo',code:'ANTIGUO',is_active:0,category:'servicio',estimatedMinutes:60},
+  ];
+  let query='';
+  const db={execute:async(sql)=>{
+    query=sql;
+    const hasQaFilters=sql.includes("UPPER(COALESCE(code,'')) NOT LIKE 'QA%'")&&sql.includes("UPPER(COALESCE(name,'')) NOT LIKE 'QA %'");
+    const services=allServices.filter(item=>item.is_active===1&&item.category==='servicio'&&item.estimatedMinutes>0&&(!hasQaFilters||(!item.code.toUpperCase().startsWith('QA')&&!item.name.toUpperCase().startsWith('QA '))));
+    return [services,[]];
+  }};
+  const app=express();
+  const authenticate=(req,_res,next)=>{req.user={id:'owner',roles:['propietario']};next();};
+  installAppointmentRoutes(app,{db,authenticate});
+  const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
+  try{
+    const response=await fetch(`http://127.0.0.1:${server.address().port}/api/services/bookable`);
+    assert.equal(response.status,200);
+    const listed=(await response.json()).services;
+    assert.deepEqual(listed.map(item=>item.id),['normal']);
+    assert.match(query,/UPPER\(COALESCE\(code,''\)\) NOT LIKE 'QA%'/);
+    assert.match(query,/UPPER\(COALESCE\(name,''\)\) NOT LIKE 'QA %'/);
+  }finally{server.close();}
+});
+
 test('la reserva ocupa el único puesto, respeta duración y solo el administrador confirma',async()=>{
   const db=bookingDatabase();
   const app=express();app.use(express.json());

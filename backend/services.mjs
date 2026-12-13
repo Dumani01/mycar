@@ -10,6 +10,7 @@ export function installServiceRoutes(app,{db,authenticate}){
       MAX(CASE WHEN p.currency_code='CRC' THEN p.unit_price END) AS priceCRC,
       MAX(CASE WHEN p.currency_code='USD' THEN p.unit_price END) AS priceUSD
       FROM service_catalog s LEFT JOIN service_prices p ON p.service_id=s.id
+      WHERE UPPER(COALESCE(s.code,'')) NOT LIKE 'QA%' AND UPPER(COALESCE(s.name,'')) NOT LIKE 'QA %'
       GROUP BY s.id ORDER BY s.name,s.id`);
     res.json({services:rows});
   });
