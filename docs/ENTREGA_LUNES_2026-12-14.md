@@ -1,6 +1,6 @@
 # MyCar — paquete académico de entrega
 
-**Actualizado:** 12 de diciembre de 2026 · **Entrega prevista:** lunes 14 de diciembre de 2026.
+**Actualizado:** 13 de diciembre de 2026 · **Entrega prevista:** lunes 14 de diciembre de 2026.
 
 ## Contenido que debe acompañar el código
 
@@ -20,7 +20,7 @@ La versión 12/12 conserva la portada y fecha del anteproyecto inicial, y deja i
 - Frontend React/Vite/TypeScript; backend Express; identidad propia con bcrypt/JWT, roles y titularidad.
 - Flujo local de vehículo, kilometraje, cita, presupuesto, aprobación, orden, adicionales, cierre e historial.
 - Datos activos migrados a Supabase PostgreSQL: 36 tablas, 310 columnas, 62 FK, 83 CHECK, RLS en 36/36; 1.482 registros comparados campo a campo antes del cambio.
-- En la revisión del 12/12: nueve grupos API QA aislados PASS, suite unitaria `npm test` 73/73, TypeScript y build PASS.
+- En la revisión del 13/12: `npm test` 74/74, TypeScript y build PASS desde extracción limpia del ZIP; el filtro del catálogo excluye filas de servicio con prefijo QA. La prueba real anterior mantuvo 9/9 grupos API QA aislados PASS.
 - CRM, privacidad/reportes, marketplace y biblioteca RAG tienen incrementos locales documentados.
 
 ## Paquete fuente reproducible
@@ -29,7 +29,7 @@ ZIP actual: [`MyCar_Codigo_Fuente_2026-12-14.zip`](entregables/MyCar_Codigo_Fuen
 
 Su checksum vigente está en el archivo `.zip.sha256` junto al ZIP.
 
-La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73), TypeScript y `npm run build`. El CRC y las entradas del manifiesto se verifican desde el checksum vigente. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y añade la versión 12/12 y el cotejo FWD, sin presentar la propuesta inicial como si se hubiese escrito después.
+La extracción limpia se instaló con `npm ci`; pasaron `npm test` (74/74), TypeScript y `npm run build`. El CRC y las 374 entradas del manifiesto se cotejaron contra el checksum vigente. La instalación informó cero vulnerabilidades conocidas. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y añade la versión 12/12 y el cotejo FWD, sin presentar la propuesta inicial como si se hubiese escrito después.
 
 ## Pendiente o con evidencia limitada
 

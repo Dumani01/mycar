@@ -1,6 +1,6 @@
 # MyCar — estado de fases
 
-Corte: 12 de diciembre de 2026. Este documento separa implementación local, pruebas, preview y operación productiva. Un PASS de QA no cierra la fase completa.
+Corte: 13 de diciembre de 2026. Este documento separa implementación local, pruebas, preview y operación productiva. Un PASS de QA no cierra la fase completa.
 
 ## Estado por fase
 
@@ -26,25 +26,25 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.4 n8n | Pendiente | Workflows definidos en requisitos | Tres JSON exportados, ejecución y logs/deduplicación verificados |
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
-| 4.1 Calidad y accesibilidad | Parcial | 73/73 pruebas, TypeScript/build PASS; 9/9 grupos de API Supabase aislados | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
+| 4.1 Calidad y accesibilidad | Parcial | 74/74 pruebas, TypeScript/build PASS; regresiones del catálogo QA; 9/9 grupos de API Supabase aislados en ejecución previa | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
 | 4.2 Documentación académica | Parcial | Anteproyecto original fechado 30/11 y [versión actualizada 12/12](entregables/MyCar_Anteproyecto_FWD_2026-12-12.pdf) con nueve historias y cronograma con estado; [cotejo FWD](COTEJO_GUIA_FWD_2026-12-12.md); [matriz inicial RF/RNF](MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md); [diccionario PostgreSQL](DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) | Evidencias reproducibles por criterio; mockups completos por rol, agente, integración y móvil; inspección visual de cardinalidades del DER y revisión completa del libro de marca |
 | 4.3 Despliegue | Pendiente | GitHub muestra el preview Vercel de la rama como Ready: [MyCar Preview](https://mycar-git-feat-supabase-migration-dumani.vercel.app/); PR #3 tiene 2/2 checks | Producción HTTPS, revisión/configuración de variables, migraciones verificadas, backups y rollback ensayado |
-| 4.4 Paquete de entrega | Hecho, 3/3 criterios | Versión 0.3.0 y fuentes/créditos identificados; ZIP del commit actual extraído en carpeta limpia; manifiesto de 374 entradas verificado y ZIP íntegro de 375 miembros; `npm ci`, 73/73 pruebas, TypeScript y build reproducidos | Mantener el SHA-256 externo al ZIP cuando se regenere; advertencia no bloqueante de bundle grande |
+| 4.4 Paquete de entrega | Hecho, 3/3 criterios | Versión 0.3.0 y fuentes/créditos identificados; ZIP del corte actual extraído en carpeta temporal limpia; manifiesto de 374 entradas verificado y ZIP íntegro de 375 miembros; `npm ci`, 74/74 pruebas, TypeScript y build reproducidos | Mantener el SHA-256 externo al ZIP cuando se regenere; advertencia no bloqueante de bundle grande |
 | 5.1 Marketplace | Funciona localmente | Borrador, fotos propias, vista previa, estados y dos temas | Moderación/denuncias, conservación y publicación pública |
 
 ## Verificación del corte
 
 - Supabase QA: 9/9 grupos PASS en esquema aislado y limpiado tras éxito; no se escribió ni migró el esquema productivo durante ese ensayo.
-- `npm test`: 73/73 PASS.
+- `npm test`: 74/74 PASS.
 - `npx tsc --noEmit`: PASS.
-- `npm run build`: PASS, con advertencia de bundle JavaScript de 579 kB sin comprimir (175.88 kB gzip).
+- `npm run build`: PASS, con advertencia de bundle JavaScript de 579.25 kB sin comprimir (175.89 kB gzip).
 - La prueba de QA no acredita acceso externo al Registro Nacional, al correo Microsoft 365, a n8n ni a hardware OBD.
 
 ## Estado GitHub y operación
 
 Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada, 2/2 checks aprobados, abierto y sin fusionar. GitHub reporta el preview de la rama como Ready. Esa vista no equivale a producción. No se inició despliegue productivo ni se probaron backups/restauración o rollback en hosting.
 
-El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 370 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73), TypeScript y `npm run build` pasaron desde una extracción temporal limpia con el mismo código fuente. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
+El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 374 entradas de `MANIFEST.sha256` se cotejaron; los 374 hashes coinciden. Desde una extracción temporal limpia pasaron `npm ci`, `npm test` (74/74), TypeScript y `npm run build`. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
 
 ## Prioridad para la entrega del lunes 14/12
 
