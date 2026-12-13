@@ -7,8 +7,7 @@ try {
   await page.goto(`file:///${resolve("docs/entregables/MyCar_Anexo_Estado_Implementacion_2026-12-12.html").replaceAll("\\", "/")}`);
   await page.pdf({ path: "docs/entregables/MyCar_Anexo_Estado_Implementacion_2026-12-12.pdf", format: "A4", printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, margin: { top: "14mm", right: "15mm", bottom: "14mm", left: "15mm" } });
   const title = await page.title();
-  const pages = await page.locator("body").evaluate(e => Math.ceil(e.scrollHeight / 1800));
-  console.log(JSON.stringify({ title, pages, output: "docs/entregables/MyCar_Anexo_Estado_Implementacion_2026-12-12.pdf" }));
+  console.log(JSON.stringify({ title, output: "docs/entregables/MyCar_Anexo_Estado_Implementacion_2026-12-12.pdf" }));
 } finally {
   await browser.close();
 }
