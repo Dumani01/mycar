@@ -9,7 +9,7 @@
 | Criterio de la guía | Evidencia encontrada | Estado / trabajo restante |
 | --- | --- | --- |
 | Anteproyecto con portada, índice, introducción, desarrollo, objetivo general y 3–6 objetivos específicos | `docs/entregables/MyCar_Anteproyecto_FWD_2026.docx` y `.pdf`; versión actualizada `MyCar_Anteproyecto_FWD_2026-12-12.docx` y `.pdf`; conserva la portada del 30/11 e incorpora el corte y reglas vigentes | **Documentado.** La versión 12/12 mantiene la portada inicial y agrega historias, estado del producto y cronograma sin alterar la fecha histórica de presentación. |
-| Requerimientos funcionales y no funcionales numerados | Secciones 4 y 5 del anteproyecto y `docs/MYCAR_REQUISITOS.md`; estado de fases registra 34 requisitos | **Parcial.** Antes de entregar, verificar que cada requisito esté ligado a pantalla, API, prueba y estado actual. |
+| Requerimientos funcionales y no funcionales numerados | Secciones 4 y 5 del anteproyecto; catálogo base `docs/MYCAR_REQUISITOS.md`; [matriz inicial de trazabilidad](MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md) | **Parcial.** La matriz conecta los 23 RF y 11 RNF base con módulos, pruebas existentes y brechas; RF-MKT-01 se registra como extensión. Falta adjuntar evidencias reproducibles para cada criterio y confirmar cobertura completa. |
 | Historias de usuario con criterios, prioridad/estimación y requisitos relacionados | Sección 5 conserva ocho historias iniciales; anexo 11.1 de la versión 12/12 amplía criterios verificables y añade HU-09 como extensión de Marketplace | **Documentado.** Las nueve historias incluyen rol/acción/beneficio, aceptación, prioridad, estimación y referencias. La extensión Marketplace queda separada del conteo académico base de 23 RF y 11 RNF. |
 | Cronograma por fecha y día hacia avances del 3/12 y 9/12 | Sección 8 y anexo 11.3 de la versión 12/12 | **Documentado con límite explícito.** La tabla contiene fecha, día, actividad, RF/HU, entregable y estado al corte; las fechas de los avances proceden de la guía. La evidencia disponible no confirma que las exposiciones se hayan presentado. |
 | Mockups de todas las pantallas, cada módulo y agente, con escritorio y móvil | `docs/entregables/MyCar_Mockups_Actuales_2026.pdf` y capturas de evidencia | **Parcial.** La colección es representativa. Falta la matriz completa de propietario, mecánico y administrador; estados vacíos/error/carga; los agentes e integraciones; y variantes móviles. |
@@ -43,7 +43,7 @@
 
 ## Orden de cierre recomendado
 
-1. Completar la trazabilidad de cada RF/RNF a pantalla, API, prueba y estado actual; el cronograma y las historias ya están documentados en la versión 12/12.
+1. Completar evidencias reproducibles para cada RF/RNF usando la matriz inicial `docs/MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md`; el cronograma y las historias ya están documentados en la versión 12/12.
 2. Inspeccionar visualmente todas las cardinalidades y la legibilidad del DER en draw.io.
 3. Completar la matriz visual de mockups por rol, pantalla, estado, agente e integración en móvil y escritorio.
 4. Revisar el libro de marca contra todos los elementos exigidos por la guía.

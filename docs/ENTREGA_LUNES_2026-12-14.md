@@ -10,7 +10,7 @@
 - Libro de marca: `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`.
 - Referencia de interfaz: `docs/entregables/MyCar_Referencia_Interfaz_Actual.png`.
 - Diagrama ER: `docs/diagrams/MyCar-ER.drawio`; diccionario histórico MySQL: `docs/DER_DICCIONARIO.md`; diccionario vigente del esquema PostgreSQL: `docs/DER_DICCIONARIO_POSTGRESQL_2026-12-12.md`.
-- Matriz de requisitos, decisiones y evidencias en `docs/`.
+- Catálogo de requisitos base y extensión Marketplace en `docs/MYCAR_REQUISITOS.md`; matriz inicial de trazabilidad por módulo/prueba/estado en `docs/MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md`.
 - Cotejo de la guía oficial FWD, criterio por criterio: `docs/COTEJO_GUIA_FWD_2026-12-12.md`.
 
 La versión 12/12 conserva la portada y fecha del anteproyecto inicial, y deja identificado qué exposiciones no se pueden verificar con evidencia del repositorio. Sus mockups siguen siendo una selección representativa de la página actual; la rúbrica pide todas las pantallas por rol, agentes, integraciones y variantes móviles. No presentar esta selección como cobertura completa.
@@ -42,7 +42,7 @@ La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73), Type
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
 - Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
-- El cotejo de la guía está documentado en `docs/COTEJO_GUIA_FWD_2026-12-12.md`; completar los huecos ahí señalados. El DER y el inventario técnico se conciliaron con 36 tablas PostgreSQL; falta inspeccionar visualmente todas las cardinalidades en draw.io. Los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
+- El cotejo de la guía está documentado en `docs/COTEJO_GUIA_FWD_2026-12-12.md`; la trazabilidad inicial queda en `docs/MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md`. Completar las evidencias reproducibles de cada criterio. El DER y el inventario técnico se conciliaron con 36 tablas PostgreSQL; falta inspeccionar visualmente todas las cardinalidades en draw.io. Los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
 
 ## Pasos de reproducción
 
