@@ -13,7 +13,7 @@ SIDECAR = OUTPUT.with_suffix(".zip.sha256")
 ALLOWED_ENV = {".env.example", ".env.postgres.example"}
 EXCLUDED_PARTS = {
     ".git", ".codex", ".impeccable", ".migration-private", "node_modules",
-    "dist", "public", ".mysql-test", "supabase/.temp", "docs/qa",
+    "dist", "frontend/public/assets", ".mysql-test", "supabase/.temp", "docs/qa",
 }
 EXCLUDED_SUFFIXES = {".sqlite", ".sqlite3", ".db", ".dump", ".bak", ".log", ".key", ".p12", ".pfx"}
 
