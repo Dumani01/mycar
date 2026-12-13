@@ -29,7 +29,7 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 | 4.1 Calidad y accesibilidad | Parcial | 73/73 pruebas, TypeScript/build PASS; 9/9 grupos de API Supabase aislados | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
 | 4.2 Documentación académica | Parcial | Anteproyecto fechado 30/11, anexo de estado al 12/12 y [cotejo punto por punto de la guía FWD](COTEJO_GUIA_FWD_2026-12-12.md) | Cobertura completa de mockups por rol, agente, integración y móvil; conciliación final del DER con PostgreSQL; revisar cada campo requerido del cronograma/HU y del libro de marca |
 | 4.3 Despliegue | Pendiente | GitHub muestra el preview Vercel de la rama como Ready: [MyCar Preview](https://mycar-git-feat-supabase-migration-dumani.vercel.app/); PR #3 tiene 2/2 checks | Producción HTTPS, revisión/configuración de variables, migraciones verificadas, backups y rollback ensayado |
-| 4.4 Paquete de entrega | En curso, 2/3 criterios | ZIP fuente extraído en carpeta limpia; manifiesto de 367 entradas cotejado; `npm ci`, 73/73 pruebas y build reproducidos; cotejo oficial añadido | Resolver el cotejo de fuentes, versiones y créditos pendiente en Trello; incluir este cotejo en la nueva edición del ZIP |
+| 4.4 Paquete de entrega | En curso, 2/3 criterios | ZIP fuente extraído en carpeta limpia; manifiesto de 368 entradas cotejado; `npm ci`, 73/73 pruebas y build reproducidos; cotejo oficial incluido | Resolver el cotejo de fuentes, versiones y créditos pendiente en Trello; comprobar la regeneración final del archivo |
 | 5.1 Marketplace | Funciona localmente | Borrador, fotos propias, vista previa, estados y dos temas | Moderación/denuncias, conservación y publicación pública |
 
 ## Verificación del corte
@@ -44,7 +44,7 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 
 Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada, 2/2 checks aprobados, abierto y sin fusionar. GitHub reporta el preview de la rama como Ready. Esa vista no equivale a producción. No se inició despliegue productivo ni se probaron backups/restauración o rollback en hosting.
 
-El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 367 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73) y `npm run build` pasaron desde una extracción temporal limpia. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
+El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 368 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73) y `npm run build` pasaron desde una extracción temporal limpia con el mismo código fuente. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
 
 ## Prioridad para la entrega del lunes 14/12
 

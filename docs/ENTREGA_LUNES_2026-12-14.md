@@ -28,7 +28,7 @@ ZIP actual: [`MyCar_Codigo_Fuente_2026-12-14.zip`](entregables/MyCar_Codigo_Fuen
 
 Su checksum vigente está en el archivo `.zip.sha256` junto al ZIP.
 
-La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `npm run build`. El CRC del ZIP y las 367 entradas de su manifiesto se verificaron. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y lo acompaña con el anexo de estado al 12/12, sin presentar la propuesta inicial como si se hubiese escrito después.
+La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `npm run build`. El CRC del ZIP y las 368 entradas de su manifiesto se verificaron. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y lo acompaña con el anexo de estado al 12/12 y el cotejo FWD, sin presentar la propuesta inicial como si se hubiese escrito después.
 
 ## Pendiente o con evidencia limitada
 
