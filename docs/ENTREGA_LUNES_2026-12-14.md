@@ -5,6 +5,7 @@
 ## Contenido que debe acompañar el código
 
 - Anteproyecto inicial FWD en PDF y DOCX: `docs/entregables/MyCar_Anteproyecto_FWD_2026.*`.
+- Versión académica actualizada al 12/12 en PDF y DOCX: `docs/entregables/MyCar_Anteproyecto_FWD_2026-12-12.*`; incluye criterios ampliados de nueve historias, un estado por historia y el plan con evidencia verificable.
 - Mockups basados en la interfaz actual: `docs/entregables/MyCar_Mockups_Actuales_2026.pdf`.
 - Libro de marca: `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`.
 - Referencia de interfaz: `docs/entregables/MyCar_Referencia_Interfaz_Actual.png`.
@@ -12,7 +13,7 @@
 - Matriz de requisitos, decisiones y evidencias en `docs/`.
 - Cotejo de la guía oficial FWD, criterio por criterio: `docs/COTEJO_GUIA_FWD_2026-12-12.md`.
 
-El anteproyecto original conserva la portada y fecha de entrega indicadas. Sus mockups son una selección representativa de la página actual; la rúbrica pide todas las pantallas por rol, agentes, integraciones y variantes móviles. No presentar esta selección como cobertura completa.
+La versión 12/12 conserva la portada y fecha del anteproyecto inicial, y deja identificado qué exposiciones no se pueden verificar con evidencia del repositorio. Sus mockups siguen siendo una selección representativa de la página actual; la rúbrica pide todas las pantallas por rol, agentes, integraciones y variantes móviles. No presentar esta selección como cobertura completa.
 
 ## Implementado y verificado
 
@@ -28,7 +29,7 @@ ZIP actual: [`MyCar_Codigo_Fuente_2026-12-14.zip`](entregables/MyCar_Codigo_Fuen
 
 Su checksum vigente está en el archivo `.zip.sha256` junto al ZIP.
 
-La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `npm run build`. El CRC del ZIP y las 368 entradas de su manifiesto se verificaron. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y lo acompaña con el anexo de estado al 12/12 y el cotejo FWD, sin presentar la propuesta inicial como si se hubiese escrito después.
+La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73), TypeScript y `npm run build`. El CRC y las entradas del manifiesto se verifican desde el checksum vigente. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y añade la versión 12/12 y el cotejo FWD, sin presentar la propuesta inicial como si se hubiese escrito después.
 
 ## Pendiente o con evidencia limitada
 

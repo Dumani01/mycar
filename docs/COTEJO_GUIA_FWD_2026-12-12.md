@@ -8,10 +8,10 @@
 
 | Criterio de la guía | Evidencia encontrada | Estado / trabajo restante |
 | --- | --- | --- |
-| Anteproyecto con portada, índice, introducción, desarrollo, objetivo general y 3–6 objetivos específicos | `docs/entregables/MyCar_Anteproyecto_FWD_2026.docx` y `.pdf`; presenta portada, índice, problema, solución, roles, entidades, arquitectura y seis objetivos específicos | **Documentado.** Mantener el documento inicial con su fecha del 30/11 y usar el anexo para registrar cambios posteriores. |
+| Anteproyecto con portada, índice, introducción, desarrollo, objetivo general y 3–6 objetivos específicos | `docs/entregables/MyCar_Anteproyecto_FWD_2026.docx` y `.pdf`; versión actualizada `MyCar_Anteproyecto_FWD_2026-12-12.docx` y `.pdf`; conserva la portada del 30/11 e incorpora el corte y reglas vigentes | **Documentado.** La versión 12/12 mantiene la portada inicial y agrega historias, estado del producto y cronograma sin alterar la fecha histórica de presentación. |
 | Requerimientos funcionales y no funcionales numerados | Secciones 4 y 5 del anteproyecto y `docs/MYCAR_REQUISITOS.md`; estado de fases registra 34 requisitos | **Parcial.** Antes de entregar, verificar que cada requisito esté ligado a pantalla, API, prueba y estado actual. |
-| Historias de usuario con criterios, prioridad/estimación y requisitos relacionados | Ocho historias en el anteproyecto | **Parcial.** La guía pide esos campos en cada historia; revisar que estén completos para las ocho y que reflejen lo implementado. |
-| Cronograma por fecha y día hacia avances del 3/12 y 9/12 | Sección 8 del anteproyecto | **Parcial.** Confirmar coherencia día-fecha y que cada fila tenga actividad, requerimientos/HU, entregable y estado real; no inventar trabajo pasado. |
+| Historias de usuario con criterios, prioridad/estimación y requisitos relacionados | Sección 5 conserva ocho historias iniciales; anexo 11.1 de la versión 12/12 amplía criterios verificables y añade HU-09 como extensión de Marketplace | **Documentado.** Las nueve historias incluyen rol/acción/beneficio, aceptación, prioridad, estimación y referencias. La extensión Marketplace queda separada del conteo académico base de 23 RF y 11 RNF. |
+| Cronograma por fecha y día hacia avances del 3/12 y 9/12 | Sección 8 y anexo 11.3 de la versión 12/12 | **Documentado con límite explícito.** La tabla contiene fecha, día, actividad, RF/HU, entregable y estado al corte; las fechas de los avances proceden de la guía. La evidencia disponible no confirma que las exposiciones se hayan presentado. |
 | Mockups de todas las pantallas, cada módulo y agente, con escritorio y móvil | `docs/entregables/MyCar_Mockups_Actuales_2026.pdf` y capturas de evidencia | **Parcial.** La colección es representativa. Falta la matriz completa de propietario, mecánico y administrador; estados vacíos/error/carga; los agentes e integraciones; y variantes móviles. |
 | Libro de marca: concepto, versiones de logo, construcción/protección, color/tipografía, iconografía, fotografía, voz, usos incorrectos y aplicaciones | `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`; créditos en `docs/CREDITOS_VISUALES.md` | **Parcial.** Revisar explícitamente retícula y área de protección, versiones positivo/negativo/secundarias y aplicaciones finales. No afirmar cobertura total hasta comprobar cada lámina. |
 | Diagrama entidad-relación con entidades, atributos, claves y cardinalidades; diccionario de datos | `docs/diagrams/MyCar-ER.drawio`, `docs/DER_DICCIONARIO_POSTGRESQL_2026-12-12.md`, migraciones SQL | **Conciliación técnica hecha:** los 36 nombres de entidades del diagrama coinciden con el esquema consultado; el diccionario generado documenta 36 tablas, 310 columnas, 62 FK y 83 CHECK, con RLS 36/36. Falta inspección humana final de la legibilidad y de cada cardinalidad gráfica en draw.io. |
@@ -43,8 +43,8 @@
 
 ## Orden de cierre recomendado
 
-1. Confirmar que el anteproyecto PDF/DOCX contiene criterios de aceptación, prioridades/estimaciones, requisitos relacionados y cronograma fiel a lo realizado.
-2. Conciliar DER y diccionario con el esquema PostgreSQL de 36 tablas.
+1. Completar la trazabilidad de cada RF/RNF a pantalla, API, prueba y estado actual; el cronograma y las historias ya están documentados en la versión 12/12.
+2. Inspeccionar visualmente todas las cardinalidades y la legibilidad del DER en draw.io.
 3. Completar la matriz visual de mockups por rol, pantalla, estado, agente e integración en móvil y escritorio.
 4. Revisar el libro de marca contra todos los elementos exigidos por la guía.
 5. Mantener explícitos como pendientes los tres workflows n8n, ocho servicios de agente independientes, consulta registral real, baja efectiva y operación productiva mientras no haya evidencia nueva.
