@@ -27,9 +27,9 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
 | 4.1 Calidad y accesibilidad | Parcial | 73/73 pruebas, TypeScript/build PASS; 9/9 grupos de API Supabase aislados | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
-| 4.2 Documentación académica | Parcial | Anteproyecto PDF/DOCX, mockups actuales y libro de marca disponibles; DER/diccionario presentes | Anexo de estado actual, cotejo completo de mockups con la rúbrica y anexos/evidencias de fases abiertas |
-| 4.3 Despliegue | Pendiente | Preview automático del PR disponible | Producción HTTPS, variables, migraciones verificadas, backups y rollback ensayado |
-| 4.4 Paquete de entrega | En curso | ZIP de documentos visuales previo | ZIP fuente final, extracción limpia, hashes y pasos reproducidos |
+| 4.2 Documentación académica | Parcial | Anteproyecto fechado 30/11, anexo de estado al 12/12, mockups actuales, libro de marca, DER y diccionario incluidos | Cotejo punto a punto contra las guías FWD y cobertura completa de mockups por rol, agente, integración y móvil |
+| 4.3 Despliegue | Pendiente | GitHub muestra el preview Vercel de la rama como Ready: [MyCar Preview](https://mycar-git-feat-supabase-migration-dumani.vercel.app/); PR #3 tiene 2/2 checks | Producción HTTPS, revisión/configuración de variables, migraciones verificadas, backups y rollback ensayado |
+| 4.4 Paquete de entrega | En curso, 2/3 criterios | ZIP fuente extraído en carpeta limpia; manifiesto de 367 entradas cotejado; `npm ci`, 73/73 pruebas y build reproducidos | Resolver el cotejo de fuentes, versiones y créditos pendiente en Trello; regenerar el ZIP después de actualizar este corte |
 | 5.1 Marketplace | Funciona localmente | Borrador, fotos propias, vista previa, estados y dos temas | Moderación/denuncias, conservación y publicación pública |
 
 ## Verificación del corte
@@ -42,15 +42,17 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 
 ## Estado GitHub y operación
 
-Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada, 2/2 checks aprobados, abierto y sin fusionar. La integración GitHub–Vercel creó automáticamente una Preview [mycar-gamma.vercel.app](https://mycar-gamma.vercel.app/). No se inició despliegue productivo.
+Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada, 2/2 checks aprobados, abierto y sin fusionar. GitHub reporta el preview de la rama como Ready. Esa vista no equivale a producción. No se inició despliegue productivo ni se probaron backups/restauración o rollback en hosting.
+
+El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el hash vigente queda en su archivo `.zip.sha256`. El CRC del ZIP y las 367 entradas de `MANIFEST.sha256` se cotejaron; `npm ci`, `npm test` (73/73) y `npm run build` pasaron desde una extracción temporal limpia. No se incluyeron secretos, `node_modules`, carpetas privadas ni bundles generados.
 
 ## Prioridad para la entrega del lunes 14/12
 
-1. Actualizar y anexar el estado real al anteproyecto; declarar lo pendiente conforme a la rúbrica.
-2. Generar el ZIP fuente sin secretos; probar hashes, extracción limpia, `npm ci`, `npm test` y build.
-3. Completar una matriz breve de evidencia por rol/dispositivo que se pueda ejecutar antes de la exposición; no afirmar una prueba física si no se realizó.
-4. Revisar el PR y decidir si se fusiona. No incluir un despliegue a producción como hecho hasta probarlo.
-5. Entregar explícitamente n8n, ocho agentes generativos y la consulta registral real como pendientes de alcance, salvo que exista evidencia nueva.
+1. Revisar el anteproyecto inicial junto al anexo de estado; cotejar ambos con cada punto de las guías FWD y cerrar vacíos documentales.
+2. Completar la matriz visual de evidencia por rol, pantalla y móvil; distinguir capturas de recorridos efectivamente probados.
+3. Revisar el PR #3 y decidir si se fusiona; permanece listo, abierto y sin fusionar.
+4. Mantener producción como pendiente hasta configurar y revisar las variables, validar el flujo público y ensayar backup/restauración/rollback.
+5. Presentar n8n, los ocho agentes generativos y la consulta registral real como pendientes salvo que aparezca evidencia nueva.
 
 ## Fuentes
 

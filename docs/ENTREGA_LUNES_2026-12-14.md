@@ -1,6 +1,6 @@
 # MyCar — paquete académico de entrega
 
-**Corte:** 12 de diciembre de 2026 · **Entrega prevista:** lunes 14 de diciembre de 2026.
+**Actualizado:** 12 de diciembre de 2026 · **Entrega prevista:** lunes 14 de diciembre de 2026.
 
 ## Contenido que debe acompañar el código
 
@@ -21,6 +21,14 @@ El anteproyecto original conserva la portada y fecha de entrega indicadas. Sus m
 - En la revisión del 12/12: nueve grupos API QA aislados PASS, suite unitaria `npm test` 73/73, TypeScript y build PASS.
 - CRM, privacidad/reportes, marketplace y biblioteca RAG tienen incrementos locales documentados.
 
+## Paquete fuente reproducible
+
+ZIP actual: [`MyCar_Codigo_Fuente_2026-12-14.zip`](entregables/MyCar_Codigo_Fuente_2026-12-14.zip). El commit fuente queda registrado en `PACKAGE_INFO.txt` dentro del archivo.
+
+Su checksum vigente está en el archivo `.zip.sha256` junto al ZIP.
+
+La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `npm run build`. El CRC del ZIP y las 367 entradas de su manifiesto se verificaron. Contiene los recursos PNG y WebP usados por la interfaz; excluye secretos, archivos locales, `node_modules` y bundles de build. Conserva el anteproyecto inicial con fecha 30/11 y lo acompaña con el anexo de estado al 12/12, sin presentar la propuesta inicial como si se hubiese escrito después.
+
 ## Pendiente o con evidencia limitada
 
 - Sin producción Vercel confirmada. La URL de Preview fue creada automáticamente por el PR.
@@ -32,6 +40,7 @@ El anteproyecto original conserva la portada y fecha de entrega indicadas. Sus m
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
 - Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
+- Cotejo punto a punto del anteproyecto y anexos contra la rúbrica FWD aún pendiente; los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
 
 ## Pasos de reproducción
 
