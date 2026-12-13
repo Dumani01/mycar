@@ -1,0 +1,52 @@
+# MyCar — paquete académico de entrega
+
+**Corte:** 12 de diciembre de 2026 · **Entrega prevista:** lunes 14 de diciembre de 2026.
+
+## Contenido que debe acompañar el código
+
+- Anteproyecto inicial FWD en PDF y DOCX: `docs/entregables/MyCar_Anteproyecto_FWD_2026.*`.
+- Mockups basados en la interfaz actual: `docs/entregables/MyCar_Mockups_Actuales_2026.pdf`.
+- Libro de marca: `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`.
+- Referencia de interfaz: `docs/entregables/MyCar_Referencia_Interfaz_Actual.png`.
+- Diagrama y diccionario: `docs/diagrams/MyCar-ER.drawio` y `docs/DER_DICCIONARIO.md`.
+- Matriz de requisitos, decisiones y evidencias en `docs/`.
+
+El anteproyecto original conserva la portada y fecha de entrega indicadas. Sus mockups son una selección representativa de la página actual; la rúbrica pide todas las pantallas por rol, agentes, integraciones y variantes móviles. No presentar esta selección como cobertura completa.
+
+## Implementado y verificado
+
+- Frontend React/Vite/TypeScript; backend Express; identidad propia con bcrypt/JWT, roles y titularidad.
+- Flujo local de vehículo, kilometraje, cita, presupuesto, aprobación, orden, adicionales, cierre e historial.
+- Datos activos migrados a Supabase PostgreSQL: 36 tablas, 310 columnas, 62 FK, 83 CHECK, RLS en 36/36; 1.482 registros comparados campo a campo antes del cambio.
+- En la revisión del 12/12: nueve grupos API QA aislados PASS, suite unitaria `npm test` 73/73, TypeScript y build PASS.
+- CRM, privacidad/reportes, marketplace y biblioteca RAG tienen incrementos locales documentados.
+
+## Pendiente o con evidencia limitada
+
+- Sin producción Vercel confirmada. La URL de Preview fue creada automáticamente por el PR.
+- PR #3 permanece abierto, no fusionado.
+- El sandbox de placas devuelve datos DEMO; no se validó una consulta real de titularidad.
+- El RAG es léxico y no tiene manuales reales aprobados ni generación con citas verificada.
+- El proveedor del chat requiere credenciales/configuración y prueba real en el entorno objetivo.
+- Los ocho agentes independientes no están completos; n8n no tiene tres workflows ejecutados/exportados.
+- La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
+- Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
+- Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
+
+## Pasos de reproducción
+
+```powershell
+npm ci
+npm test
+npx tsc --noEmit
+npm run build
+npm run dev
+```
+
+La interfaz inicia sin secretos. Para API autenticada se requieren variables locales privadas en `backend/.env` y `backend/.env.postgres`; usa las plantillas `backend/.env.example` y `backend/.env.postgres.example`. Ningún secreto se requiere para construir la interfaz. No ejecutes scripts de migración o integración contra datos productivos.
+
+Para levantar la API local con credenciales configuradas, en una terminal ejecuta `npm run api`; en otra `npm run dev`. La página queda disponible en `http://127.0.0.1:5173/`.
+
+## Nota de integridad
+
+El archivo de entrega fuente debe excluir `.env`, credenciales, `.migration-private`, `.codex`, `.impeccable`, `node_modules`, logs, copias de base de datos y datos personales. Su manifiesto SHA-256 se genera al producir el ZIP y se valida después de extraerlo. No incluye usuarios ni contraseñas.
