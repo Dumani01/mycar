@@ -8,7 +8,7 @@
 - Mockups basados en la interfaz actual: `docs/entregables/MyCar_Mockups_Actuales_2026.pdf`.
 - Libro de marca: `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`.
 - Referencia de interfaz: `docs/entregables/MyCar_Referencia_Interfaz_Actual.png`.
-- Diagrama y diccionario: `docs/diagrams/MyCar-ER.drawio` y `docs/DER_DICCIONARIO.md`.
+- Diagrama ER: `docs/diagrams/MyCar-ER.drawio`; diccionario histórico MySQL: `docs/DER_DICCIONARIO.md`; diccionario vigente del esquema PostgreSQL: `docs/DER_DICCIONARIO_POSTGRESQL_2026-12-12.md`.
 - Matriz de requisitos, decisiones y evidencias en `docs/`.
 - Cotejo de la guía oficial FWD, criterio por criterio: `docs/COTEJO_GUIA_FWD_2026-12-12.md`.
 
@@ -41,7 +41,7 @@ La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `np
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
 - Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
-- El cotejo de la guía está documentado en `docs/COTEJO_GUIA_FWD_2026-12-12.md`; completar los huecos ahí señalados. Los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
+- El cotejo de la guía está documentado en `docs/COTEJO_GUIA_FWD_2026-12-12.md`; completar los huecos ahí señalados. El DER y el inventario técnico se conciliaron con 36 tablas PostgreSQL; falta inspeccionar visualmente todas las cardinalidades en draw.io. Los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
 
 ## Pasos de reproducción
 

@@ -59,7 +59,7 @@ Las pruebas de integración que escriben en PostgreSQL deben usar el runner aisl
 - [Plan de entrega del lunes](docs/ENTREGA_LUNES_2026-12-14.md)
 - [Cotejo de la guía oficial FWD](docs/COTEJO_GUIA_FWD_2026-12-12.md)
 - [Migración Supabase y recuperación](docs/MIGRACION_SUPABASE_2026-12-09.md)
-- [Requisitos y trazabilidad](docs/MYCAR_REQUISITOS.md), [DER y diccionario](docs/DER_DICCIONARIO.md)
+- [Requisitos y trazabilidad](docs/MYCAR_REQUISITOS.md), [DER](docs/diagrams/MyCar-ER.drawio), [diccionario PostgreSQL actual](docs/DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) y [detalle histórico MySQL](docs/DER_DICCIONARIO.md)
 - [RAG: alcance y pendientes](docs/RAG_BASE_2026-12-07.md)
 - [Marketplace: alcance y pendientes](docs/MARKETPLACE_2026-12-07.md)
 - [Recuperación de cuenta](docs/RECUPERACION_ACCESO_2026-12-06.md), [privacidad](docs/PRIVACIDAD_2026-12-06.md)

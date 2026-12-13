@@ -18,6 +18,7 @@
     "bootstrap:admin": "node --env-file-if-exists=backend/.env backend/bootstrap-admin.mjs",
     "verify:garage-ui": "node scripts/verify-garage-ui.mjs",
     "verify:schema": "node --env-file-if-exists=backend/.env --env-file-if-exists=backend/.env.postgres scripts/verify-active-schema.mjs",
+    "schema:dictionary": "node --env-file-if-exists=backend/.env.postgres scripts/export-postgres-data-dictionary.mjs",
     "verify:schema:mysql": "node --env-file-if-exists=backend/.env database/tests/verify_schema.mjs",
     "verify:recovery": "node scripts/verify-migration-recovery.mjs",
     "verify:password-ui": "node --env-file-if-exists=backend/.env scripts/verify-password-ui.mjs",

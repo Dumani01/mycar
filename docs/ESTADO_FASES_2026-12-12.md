@@ -27,9 +27,9 @@ Corte: 12 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
 | 4.1 Calidad y accesibilidad | Parcial | 73/73 pruebas, TypeScript/build PASS; 9/9 grupos de API Supabase aislados | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
-| 4.2 Documentación académica | Parcial | Anteproyecto fechado 30/11, anexo de estado al 12/12 y [cotejo punto por punto de la guía FWD](COTEJO_GUIA_FWD_2026-12-12.md) | Cobertura completa de mockups por rol, agente, integración y móvil; conciliación final del DER con PostgreSQL; revisar cada campo requerido del cronograma/HU y del libro de marca |
+| 4.2 Documentación académica | Parcial | Anteproyecto fechado 30/11, anexo de estado al 12/12, [cotejo punto por punto](COTEJO_GUIA_FWD_2026-12-12.md) y [diccionario técnico actual PostgreSQL](DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) generado en solo lectura | Cobertura completa de mockups por rol, agente, integración y móvil; inspección visual de cardinalidades del DER; revisar cada campo requerido del cronograma/HU y del libro de marca |
 | 4.3 Despliegue | Pendiente | GitHub muestra el preview Vercel de la rama como Ready: [MyCar Preview](https://mycar-git-feat-supabase-migration-dumani.vercel.app/); PR #3 tiene 2/2 checks | Producción HTTPS, revisión/configuración de variables, migraciones verificadas, backups y rollback ensayado |
-| 4.4 Paquete de entrega | En curso, 2/3 criterios | ZIP fuente extraído en carpeta limpia; manifiesto de 368 entradas cotejado; `npm ci`, 73/73 pruebas y build reproducidos; cotejo oficial incluido | Resolver el cotejo de fuentes, versiones y créditos pendiente en Trello; comprobar la regeneración final del archivo |
+| 4.4 Paquete de entrega | En curso, 2/3 criterios | ZIP fuente extraído en carpeta limpia; manifiesto de 370 entradas cotejado; `npm ci`, 73/73 pruebas y build reproducidos; cotejo oficial y diccionario actual incluidos | Resolver el cotejo de fuentes, versiones y créditos pendiente en Trello; comprobar la regeneración final del archivo |
 | 5.1 Marketplace | Funciona localmente | Borrador, fotos propias, vista previa, estados y dos temas | Moderación/denuncias, conservación y publicación pública |
 
 ## Verificación del corte
@@ -48,7 +48,7 @@ El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el
 
 ## Prioridad para la entrega del lunes 14/12
 
-1. Completar los campos faltantes del anteproyecto y conciliar el DER/diccionario con el esquema migrado; usar el cotejo oficial para comprobarlos.
+1. Completar los campos faltantes del anteproyecto y revisar visualmente la legibilidad/cardinalidades del DER; usar el cotejo oficial para comprobarlos.
 2. Completar la matriz visual de evidencia por rol, pantalla y móvil; distinguir capturas de recorridos efectivamente probados.
 3. Revisar el PR #3 y decidir si se fusiona; permanece listo, abierto y sin fusionar.
 4. Mantener producción como pendiente hasta configurar y revisar las variables, validar el flujo público y ensayar backup/restauración/rollback.
