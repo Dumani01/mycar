@@ -1,0 +1,60 @@
+# Cotejo de MyCar contra la guía oficial FWD
+
+**Corte de evidencia:** 12 de diciembre de 2026  
+**Guía cotejada:** *Proyecto Final Full Stack — Enunciado oficial y requerimientos técnicos, FWD Costa Rica, noviembre de 2026* (`Proyecto_Final_FullStack_FWD (1).docx`).  
+**Propósito:** registrar lo que se puede demostrar con los archivos y el código de esta rama. “Parcial” y “pendiente” no se deben presentar como funcionalidades completas.
+
+## Entregables académicos
+
+| Criterio de la guía | Evidencia encontrada | Estado / trabajo restante |
+| --- | --- | --- |
+| Anteproyecto con portada, índice, introducción, desarrollo, objetivo general y 3–6 objetivos específicos | `docs/entregables/MyCar_Anteproyecto_FWD_2026.docx` y `.pdf`; presenta portada, índice, problema, solución, roles, entidades, arquitectura y seis objetivos específicos | **Documentado.** Mantener el documento inicial con su fecha del 30/11 y usar el anexo para registrar cambios posteriores. |
+| Requerimientos funcionales y no funcionales numerados | Secciones 4 y 5 del anteproyecto y `docs/MYCAR_REQUISITOS.md`; estado de fases registra 34 requisitos | **Parcial.** Antes de entregar, verificar que cada requisito esté ligado a pantalla, API, prueba y estado actual. |
+| Historias de usuario con criterios, prioridad/estimación y requisitos relacionados | Ocho historias en el anteproyecto | **Parcial.** La guía pide esos campos en cada historia; revisar que estén completos para las ocho y que reflejen lo implementado. |
+| Cronograma por fecha y día hacia avances del 3/12 y 9/12 | Sección 8 del anteproyecto | **Parcial.** Confirmar coherencia día-fecha y que cada fila tenga actividad, requerimientos/HU, entregable y estado real; no inventar trabajo pasado. |
+| Mockups de todas las pantallas, cada módulo y agente, con escritorio y móvil | `docs/entregables/MyCar_Mockups_Actuales_2026.pdf` y capturas de evidencia | **Parcial.** La colección es representativa. Falta la matriz completa de propietario, mecánico y administrador; estados vacíos/error/carga; los agentes e integraciones; y variantes móviles. |
+| Libro de marca: concepto, versiones de logo, construcción/protección, color/tipografía, iconografía, fotografía, voz, usos incorrectos y aplicaciones | `docs/entregables/MyCar_Libro_de_Marca_2026.pdf`; créditos en `docs/CREDITOS_VISUALES.md` | **Parcial.** Revisar explícitamente retícula y área de protección, versiones positivo/negativo/secundarias y aplicaciones finales. No afirmar cobertura total hasta comprobar cada lámina. |
+| Diagrama entidad-relación con entidades, atributos, claves y cardinalidades; diccionario de datos | `docs/diagrams/MyCar-ER.drawio`, `docs/DER_DICCIONARIO.md`, migraciones SQL | **Disponible, requiere conciliación final.** El diccionario describe el esquema inicial; cotejar diagrama y diccionario con las 36 tablas actuales de PostgreSQL y sus relaciones antes de llamarlos vigentes. |
+
+## Requisitos técnicos y funcionales
+
+| Criterio de la guía | Evidencia encontrada | Estado / límite comprobable |
+| --- | --- | --- |
+| React en frontend; Node.js + Express en backend; SQL relacional | `frontend/`, `backend/server.mjs`, `backend/postgres.mjs`; Supabase PostgreSQL como destino relacional aceptado | **Implementado en la rama.** La revisión y aprobación del PR todavía están pendientes; la Preview no es producción. |
+| Contraseñas con bcrypt y JWT secreto/expiración en entorno | `backend/auth.mjs`, middleware y plantillas `backend/.env.example`, `backend/.env.postgres.example`; exclusiones en `.gitignore` | **Implementado en local.** Los archivos reales de entorno no forman parte del ZIP ni deben compartirse. La configuración de cada entorno de hosting debe verificarse por separado. |
+| Acceso por rol visible en frontend y autorización obligatoria en backend | Rutas/middlewares del backend y paneles por rol | **Implementado en código con pruebas locales.** No equivale a una auditoría de penetración ni a verificación productiva. |
+| Separación de rutas, validación, controladores, modelos y servicios | Estructura `backend/`, validaciones y servicios por dominio | **Implementada en la rama.** Revisar el árbol de archivos y contratos de cada módulo durante la defensa. |
+| Al menos 8 agentes de IA funcionales en `services` | `docs/AI_INTEGRATION.md`; agentes por rol usan el gateway del chat | **Parcial.** Hay rutas de asistencia por función/rol, pero no ocho servicios independientes completos. OpenAI requiere clave de servidor en el entorno; investigación y RAG dependen de fuentes y configuración. |
+| Al menos una API externa real, consumida desde backend con errores y timeout | `backend/hacienda.mjs`, `backend/vin.mjs`, `backend/plate-lookup.mjs`; `docs/HACIENDA_API.md`, `docs/VIN_UI_2026-12-06.md`, `docs/CONSULTA_PLACA_2026-12-08.md` | **Integración presente; evidencia de producción parcial.** Hacienda/VIN consultan servicios externos desde el backend. La consulta de placas usa sandbox/demo y no devuelve titularidad real. No usar ese sandbox como evidencia registral. |
+| Tres workflows n8n exportados, descritos y ejecutados | Propuestas de procesos constan en anteproyecto y plan | **Pendiente.** No se encontraron tres exportaciones JSON de n8n ni registros verificables de ejecuciones. |
+| Login y registro o alta interna por administrador | Pantallas y rutas de autenticación en `frontend/` y `backend/auth.mjs` | **Implementado y cubierto por QA local.** La Preview pública no reemplaza la prueba de los flujos completos con cuentas de cada rol en producción. |
+| Pruebas unitarias de lógica principal | `npm test`, suite Node test | **Verificado en el paquete reproducido:** 73/73 pruebas pasan. La suite no prueba automáticamente todos los proveedores externos, teléfono físico ni hardware. |
+| GitHub con ramas y pull requests | Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada | **Trazabilidad disponible.** El PR sigue abierto y no fusionado al corte; no presentar la rama como versión estable de `main`. |
+| Privacidad, términos y proceso de eliminación | `docs/PRIVACIDAD_2026-12-06.md`; consentimiento versionado y solicitudes de privacidad en código | **Parcial.** Hay recepción y revisión de solicitudes; la ejecución final de rectificación/baja, excepciones de retención y purga automática siguen abiertas. La purga permanece apagada. |
+
+## Entrega reproducible y despliegue
+
+| Criterio / evidencia | Estado |
+| --- | --- |
+| ZIP fuente con plantillas de configuración y exclusión de secretos | Incluido en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; cuenta con `PACKAGE_INFO.txt`, `MANIFEST.sha256` y checksum SHA-256 externo. |
+| Instalación limpia, pruebas y build | Reproducidos desde extracción temporal limpia: `npm ci`, `npm test` (73/73), `npx tsc --noEmit` y `npm run build`. |
+| Vercel | Solo Preview de rama marcada Ready por el proveedor; PR abierto. No hay evidencia de publicación productiva, variables completas en producción, restauración de backup o rollback ensayado. |
+| Demostración | Preparar una cuenta de prueba por rol y usar datos de prueba. Evitar mostrar secretos, titulares consultados, credenciales o datos personales. Confirmar previamente la conectividad del entorno que se vaya a presentar. |
+
+## Orden de cierre recomendado
+
+1. Confirmar que el anteproyecto PDF/DOCX contiene criterios de aceptación, prioridades/estimaciones, requisitos relacionados y cronograma fiel a lo realizado.
+2. Conciliar DER y diccionario con el esquema PostgreSQL de 36 tablas.
+3. Completar la matriz visual de mockups por rol, pantalla, estado, agente e integración en móvil y escritorio.
+4. Revisar el libro de marca contra todos los elementos exigidos por la guía.
+5. Mantener explícitos como pendientes los tres workflows n8n, ocho servicios de agente independientes, consulta registral real, baja efectiva y operación productiva mientras no haya evidencia nueva.
+6. Revisar y decidir el PR #3; no confundir una Preview lista con despliegue de producción.
+
+## Referencias del repositorio
+
+- [Estado de fases](ESTADO_FASES_2026-12-12.md)
+- [Paquete académico y pasos de entrega](ENTREGA_LUNES_2026-12-14.md)
+- [Requisitos MyCar](MYCAR_REQUISITOS.md)
+- [Integración de IA](AI_INTEGRATION.md)
+- [Migración a Supabase](MIGRACION_SUPABASE_2026-12-09.md)
+- [Privacidad](PRIVACIDAD_2026-12-06.md)

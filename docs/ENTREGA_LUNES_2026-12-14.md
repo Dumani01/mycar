@@ -10,6 +10,7 @@
 - Referencia de interfaz: `docs/entregables/MyCar_Referencia_Interfaz_Actual.png`.
 - Diagrama y diccionario: `docs/diagrams/MyCar-ER.drawio` y `docs/DER_DICCIONARIO.md`.
 - Matriz de requisitos, decisiones y evidencias en `docs/`.
+- Cotejo de la guía oficial FWD, criterio por criterio: `docs/COTEJO_GUIA_FWD_2026-12-12.md`.
 
 El anteproyecto original conserva la portada y fecha de entrega indicadas. Sus mockups son una selección representativa de la página actual; la rúbrica pide todas las pantallas por rol, agentes, integraciones y variantes móviles. No presentar esta selección como cobertura completa.
 
@@ -40,7 +41,7 @@ La extracción limpia se instaló con `npm ci`; pasaron `npm test` (73/73) y `np
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
 - Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
-- Cotejo punto a punto del anteproyecto y anexos contra la rúbrica FWD aún pendiente; los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
+- El cotejo de la guía está documentado en `docs/COTEJO_GUIA_FWD_2026-12-12.md`; completar los huecos ahí señalados. Los mockups actuales son representativos y no cubren todas las pantallas, agentes, estados e integraciones en móvil.
 
 ## Pasos de reproducción
 

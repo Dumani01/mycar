@@ -57,6 +57,7 @@ Las pruebas de integración que escriben en PostgreSQL deben usar el runner aisl
 
 - [Estado de fases al 12/12](docs/ESTADO_FASES_2026-12-12.md)
 - [Plan de entrega del lunes](docs/ENTREGA_LUNES_2026-12-14.md)
+- [Cotejo de la guía oficial FWD](docs/COTEJO_GUIA_FWD_2026-12-12.md)
 - [Migración Supabase y recuperación](docs/MIGRACION_SUPABASE_2026-12-09.md)
 - [Requisitos y trazabilidad](docs/MYCAR_REQUISITOS.md), [DER y diccionario](docs/DER_DICCIONARIO.md)
 - [RAG: alcance y pendientes](docs/RAG_BASE_2026-12-07.md)
