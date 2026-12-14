@@ -300,4 +300,10 @@ function JobDetail({ job, vehicle, role, onStage, onUpdate }: { job: Job; vehicl
   </div>;
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><AnimatedCards/><App/></React.StrictMode>);
+class MyCarErrorBoundary extends React.Component<React.PropsWithChildren, {failed:boolean}> {
+  state={failed:false};
+  static getDerivedStateFromError(){return {failed:true};}
+  render(){return this.state.failed?<div className="app-shell public-app"><MeshBackground/><main id="main-content"><Glitchy404 onHome={()=>window.location.reload()}/></main></div>:this.props.children;}
+}
+
+createRoot(document.getElementById('root')!).render(<React.StrictMode><MyCarErrorBoundary><AnimatedCards/><App/></MyCarErrorBoundary></React.StrictMode>);
