@@ -16,6 +16,7 @@ import {POLICY_CONTENT,PRIVACY_VERSION} from './policy-content';
 import {MyCarMark} from './components/ui/mycar-mark';
 import {NotificationInboxPopover} from './components/ui/notification-inbox-popover';
 import {Glitchy404} from './components/ui/glitchy-404';
+import NotFoundPage from './components/ui/page-not-found';
 import {ThemeToggle} from './components/ui/theme-toggle';
 import {PublicWelcome} from './PublicWelcome';
 import {ServerGarage} from './ServerGarage';
@@ -40,6 +41,7 @@ import type { Job, Role, Stage, Store, Vehicle } from './domain';
 import './styles.css';
 import './theme.css';
 import './layout-wide.css';
+import './tailwind.css';
 
 type Page = 'inicio' | 'vehiculos' | 'citas' | 'presupuestos' | 'ordenes' | 'historial' | 'ia' | 'catalogo' | 'equipo' | 'reportes' | 'integraciones' | 'cuenta' | 'obd' | 'crm' | 'fallos' | 'marketplace' | 'error';
 type ModalState = { kind: 'vehicle' | 'km' | 'appointment' | 'job' | 'privacy' | 'help' | 'photo'; id?: string } | null;
@@ -271,7 +273,7 @@ function App() {
   if (auth === 'login') return <Login3 onEnter={async(email,password)=>{const user=await signIn(email,password);setAccount(user);setAccountLoaded(true);setRole(user.roles.includes('administrador')?'administrador':user.roles.includes('mecanico')?'mecanico':'propietario');setAuth(null);navigate(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');notify(`Sesión iniciada como ${user.fullName}.`);}} onRegister={()=>setAuth('register')} onRecover={()=>setAuth('recover')} onClose={()=>setAuth(null)}/>;
   if (auth === 'register') return <OwnerRegistration onBack={()=>setAuth('login')} onCreated={()=>{setAuth('login');notify('Cuenta creada. Inicia sesión para continuar.');}}/>;
   if (!accountLoaded) return <div className="app-shell public-app"><MeshBackground/><div className="public-loading" role="status" aria-live="polite">Cargando MyCar…</div></div>;
-  if (page === 'error') return <div className="app-shell public-app"><MeshBackground/><main id="main-content"><Glitchy404 onHome={()=>{history.pushState({},'', '/');setPage('inicio')}}/></main></div>;
+  if (page === 'error') return <NotFoundPage onHome={()=>{history.pushState({},'', '/');setPage('inicio')}} onBack={()=>history.back()}/>;
   if (!account) return <div className="app-shell public-app"><MeshBackground/><PublicWelcome theme={theme} onThemeChange={setTheme} onLogin={()=>setAuth('login')} onRegister={()=>setAuth('register')}/></div>;
 
   return <div className="app-shell"><MeshBackground/>
@@ -303,7 +305,7 @@ function JobDetail({ job, vehicle, role, onStage, onUpdate }: { job: Job; vehicl
 class MyCarErrorBoundary extends React.Component<React.PropsWithChildren, {failed:boolean}> {
   state={failed:false};
   static getDerivedStateFromError(){return {failed:true};}
-  render(){return this.state.failed?<div className="app-shell public-app"><MeshBackground/><main id="main-content"><Glitchy404 onHome={()=>window.location.reload()}/></main></div>:this.props.children;}
+  render(){return this.state.failed?<NotFoundPage onHome={()=>{window.location.href='/'}} onBack={()=>window.history.back()}/>:this.props.children;}
 }
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><MyCarErrorBoundary><AnimatedCards/><App/></MyCarErrorBoundary></React.StrictMode>);
