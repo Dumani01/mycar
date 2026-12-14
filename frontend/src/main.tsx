@@ -15,6 +15,7 @@ import {HaciendaTools} from './HaciendaTools';
 import {POLICY_CONTENT,PRIVACY_VERSION} from './policy-content';
 import {MyCarMark} from './components/ui/mycar-mark';
 import {NotificationInboxPopover} from './components/ui/notification-inbox-popover';
+import {Glitchy404} from './components/ui/glitchy-404';
 import {ThemeToggle} from './components/ui/theme-toggle';
 import {PublicWelcome} from './PublicWelcome';
 import {ServerGarage} from './ServerGarage';
@@ -40,10 +41,10 @@ import './styles.css';
 import './theme.css';
 import './layout-wide.css';
 
-type Page = 'inicio' | 'vehiculos' | 'citas' | 'presupuestos' | 'ordenes' | 'historial' | 'ia' | 'catalogo' | 'equipo' | 'reportes' | 'integraciones' | 'cuenta' | 'obd' | 'crm' | 'fallos' | 'marketplace';
+type Page = 'inicio' | 'vehiculos' | 'citas' | 'presupuestos' | 'ordenes' | 'historial' | 'ia' | 'catalogo' | 'equipo' | 'reportes' | 'integraciones' | 'cuenta' | 'obd' | 'crm' | 'fallos' | 'marketplace' | 'error';
 type ModalState = { kind: 'vehicle' | 'km' | 'appointment' | 'job' | 'privacy' | 'help' | 'photo'; id?: string } | null;
 const roleNames: Record<Role, string> = { propietario: 'Propietario', mecanico: 'Mecánico', administrador: 'Administrador' };
-const pageNames: Record<Page, string> = { marketplace: 'Marketplace', inicio: 'Mi resumen', vehiculos: 'Mis vehículos', citas: 'Citas y solicitudes', presupuestos: 'Presupuestos', ordenes: 'Órdenes de trabajo', historial: 'Historial de servicios', ia: 'Centro de asistencia IA', catalogo: 'Catálogo de servicios', equipo: 'Equipo del taller', reportes: 'Resumen del taller', integraciones: 'Integraciones y bitácora', cuenta: 'Mi cuenta', fallos: 'Reportar un problema', crm: 'CRM · Clientes', obd: 'Lecturas OBD-II' };
+const pageNames: Record<Page, string> = { marketplace: 'Marketplace', inicio: 'Mi resumen', vehiculos: 'Mis vehículos', citas: 'Citas y solicitudes', presupuestos: 'Presupuestos', ordenes: 'Órdenes de trabajo', historial: 'Historial de servicios', ia: 'Centro de asistencia IA', catalogo: 'Catálogo de servicios', equipo: 'Equipo del taller', reportes: 'Resumen del taller', integraciones: 'Integraciones y bitácora', cuenta: 'Mi cuenta', fallos: 'Reportar un problema', crm: 'CRM · Clientes', obd: 'Lecturas OBD-II', error: 'Página no encontrada' };
 const agents: { id: string; name: string; description: string; roles: Role[]; icon: LucideIcon }[] = [
   { id: 'AG-01', name: 'Asesor de mantenimiento', description: 'Organiza los próximos cuidados de tu vehículo.', roles: ['propietario'], icon: Wrench },
   { id: 'AG-02', name: 'Clasificador de solicitudes', description: 'Sugiere categorías para las nuevas solicitudes.', roles: ['administrador'], icon: Layers3 },
@@ -77,7 +78,7 @@ function App() {
   const [store, setStore] = useState<Store>(() => ({ version: 1, vehicles: [], jobs: [], notices: [], profile: { name: '', email: '', phone: '' }, privacyRequests: [], logs: [] }));
   const [role, setRole] = useState<Role>('propietario');
   const [account,setAccount]=useState<AccountUser|null>(null);
-  const [page, setPage] = useState<Page>('inicio');
+  const [page, setPage] = useState<Page>(()=>window.location.pathname==='/'?'inicio':'error');
   const [accountLoaded, setAccountLoaded] = useState(false);
   useEffect(()=>{
     let active=true;
@@ -270,6 +271,7 @@ function App() {
   if (auth === 'login') return <Login3 onEnter={async(email,password)=>{const user=await signIn(email,password);setAccount(user);setAccountLoaded(true);setRole(user.roles.includes('administrador')?'administrador':user.roles.includes('mecanico')?'mecanico':'propietario');setAuth(null);navigate(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');notify(`Sesión iniciada como ${user.fullName}.`);}} onRegister={()=>setAuth('register')} onRecover={()=>setAuth('recover')} onClose={()=>setAuth(null)}/>;
   if (auth === 'register') return <OwnerRegistration onBack={()=>setAuth('login')} onCreated={()=>{setAuth('login');notify('Cuenta creada. Inicia sesión para continuar.');}}/>;
   if (!accountLoaded) return <div className="app-shell public-app"><MeshBackground/><div className="public-loading" role="status" aria-live="polite">Cargando MyCar…</div></div>;
+  if (page === 'error') return <div className="app-shell public-app"><MeshBackground/><main id="main-content"><Glitchy404 onHome={()=>{history.pushState({},'', '/');setPage('inicio')}}/></main></div>;
   if (!account) return <div className="app-shell public-app"><MeshBackground/><PublicWelcome theme={theme} onThemeChange={setTheme} onLogin={()=>setAuth('login')} onRegister={()=>setAuth('register')}/></div>;
 
   return <div className="app-shell"><MeshBackground/>
