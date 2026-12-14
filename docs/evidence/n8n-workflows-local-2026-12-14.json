@@ -4,6 +4,10 @@
   "environment": "isolated local n8n folder; mock MyCar API; no customer database",
   "workflows": [
     {
+      "job": "WF-01",
+      "result": "HTTP request received with valid key and job code"
+    },
+    {
       "job": "WF-02",
       "result": "HTTP request received with valid key and job code"
     },
@@ -12,5 +16,5 @@
       "result": "HTTP request received with valid key and job code"
     }
   ],
-  "limit": "This proves execution and HTTP contract only. Production scheduler, SQL notifications and WF-01 remain unverified."
+  "limit": "This proves execution and HTTP contract only. Production scheduler, SQL notifications and validated preventive source data remain unverified."
 }
