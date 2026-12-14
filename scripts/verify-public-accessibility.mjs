@@ -24,6 +24,10 @@ try {
         const violations = result.violations.map(({ id, nodes }) => `${id}: ${nodes.map(node => node.target.join(' ')).join(', ')}`);
         assert.deepEqual(violations, [], `${view} a ${width}px tiene errores de accesibilidad`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${view} a ${width}px desborda horizontalmente`);
+        if (view === '404') {
+          await page.emulateMedia({ reducedMotion: 'reduce' });
+          assert.equal(await page.locator('[aria-hidden="true"].motion-reduce\\:hidden').evaluate(element => getComputedStyle(element).display), 'none');
+        }
         console.log(`${view} ${width}px: axe PASS, sin desbordamiento`);
       }
     } finally {

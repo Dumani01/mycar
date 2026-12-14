@@ -11,7 +11,7 @@ export function NotFoundPage({onHome}:{onHome:()=>void}){
       <div className="flex justify-center">
         <div className="w-full sm:w-10/12 md:w-8/12 text-center">
           <div className="relative h-[250px] sm:h-[350px] md:h-[400px]">
-            <div aria-hidden="true" className="absolute inset-0 bg-[url(https://cdn.21st.dev/assets/mirror/35/354f63f88b57aceea4536df0c0cff0c3592aa46fe887ff910751fefc12f3e76c.gif)] bg-center bg-no-repeat bg-contain" style={{ filter: "url(#caveman-white-to-transparent)" }} />
+            <div aria-hidden="true" className="absolute inset-0 bg-[url(https://cdn.21st.dev/assets/mirror/35/354f63f88b57aceea4536df0c0cff0c3592aa46fe887ff910751fefc12f3e76c.gif)] bg-center bg-no-repeat bg-contain motion-reduce:hidden" style={{ filter: "url(#caveman-white-to-transparent)" }} />
             <h1 className="relative z-10 text-center text-white text-6xl sm:text-7xl md:text-8xl pt-6 sm:pt-8">404</h1>
           </div>
           <div className="relative z-10 mt-4">
