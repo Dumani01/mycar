@@ -320,6 +320,8 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .error-art i { position:absolute; left:8%; right:8%; height:2px; background:var(--ring); opacity:.7; transform:skewX(-22deg); }
 .error-art i:nth-last-child(3){top:28%;}.error-art i:nth-last-child(2){top:54%;background:var(--foreground);opacity:.35}.error-art i:nth-last-child(1){top:76%;width:48%;right:auto;left:28%;background:var(--destructive)}
 .error-page p { max-width:48ch; }
+.falling-sand-error { overflow:hidden; }
+.falling-sand-canvas { display:block; width:100%; height:clamp(190px,32vw,300px); border:1px solid color-mix(in srgb,var(--ring) 35%,var(--border)); border-radius:14px; background:color-mix(in srgb,var(--background) 82%,var(--ring)); }
 .panel { background: color-mix(in srgb, var(--card) 95%, transparent); }
 @media(max-width:760px) { .mesh-background { opacity: .52; } }
 

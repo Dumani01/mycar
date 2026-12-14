@@ -1,11 +1,7 @@
-import {motion} from 'framer-motion';
+import {useEffect, useRef} from 'react';
 
 export function Glitchy404({onHome}:{onHome:()=>void}){
-  return <section className="error-page" role="alert" aria-labelledby="error-page-title">
-    <div className="error-art" aria-hidden="true"><motion.span className="error-code error-code-red" animate={{x:[-4,3,-2,0]}} transition={{duration:.8,repeat:Infinity,repeatType:'mirror'}}>404</motion.span><motion.span className="error-code error-code-cyan" animate={{x:[4,-3,2,0]}} transition={{duration:1.1,repeat:Infinity,repeatType:'mirror'}}>404</motion.span><motion.span className="error-code">404</motion.span><i/><i/><i/></div>
-    <span className="eyebrow">RUTA NO DISPONIBLE</span>
-    <h2 id="error-page-title">No encontramos esta sección</h2>
-    <p>La página puede haberse movido o el enlace ya no está disponible.</p>
-    <button className="primary" type="button" onClick={onHome}>Volver al inicio</button>
-  </section>;
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{const canvas=canvasRef.current;if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;let frame=0,raf=0;const resize=()=>{const dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};resize();window.addEventListener('resize',resize);const draw=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(227,175,53,.08)';ctx.fillRect(0,0,w,h);ctx.font=`900 ${Math.min(w*.27,190)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';const x=w/2,y=h*.45;ctx.fillStyle='rgba(34,211,238,.55)';ctx.fillText('404',x-3,y+2);ctx.fillStyle='rgba(239,68,68,.55)';ctx.fillText('404',x+3,y-2);ctx.fillStyle='#fafafa';ctx.fillText('404',x,y);for(let i=0;i<90;i++){const px=(i*71+frame*1.8)%w,py=(i*37+frame*(.5+(i%4)/3))%h;ctx.fillStyle=i%3===0?'#e3af35':i%3===1?'#f4d06f':'#fafafa';ctx.globalAlpha=.45+(i%5)/10;ctx.fillRect(px,py,2+(i%3),2+(i%3))}ctx.globalAlpha=1;frame++;raf=requestAnimationFrame(draw)};draw();return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize)}},[]);
+  return <section className="error-page falling-sand-error" role="alert" aria-labelledby="error-page-title"><canvas ref={canvasRef} className="falling-sand-canvas" aria-hidden="true"/><span className="eyebrow">RUTA NO DISPONIBLE</span><h2 id="error-page-title">La página no está disponible</h2><p>El número se deshizo en la arena. Regresa al inicio para continuar cuidando tu vehículo.</p><button className="primary" type="button" onClick={onHome}>Volver al inicio</button></section>;
 }
