@@ -272,6 +272,7 @@ function App() {
   if (auth === 'login') return <Login3 onEnter={async(email,password)=>{const user=await signIn(email,password);setAccount(user);setAccountLoaded(true);setRole(user.roles.includes('administrador')?'administrador':user.roles.includes('mecanico')?'mecanico':'propietario');setAuth(null);navigate(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');notify(`Sesión iniciada como ${user.fullName}.`);}} onRegister={()=>setAuth('register')} onRecover={()=>setAuth('recover')} onClose={()=>setAuth(null)}/>;
   if (auth === 'register') return <OwnerRegistration onBack={()=>setAuth('login')} onCreated={()=>{setAuth('login');notify('Cuenta creada. Inicia sesión para continuar.');}}/>;
   if (!accountLoaded) return <div className="app-shell public-app"><MeshBackground/><div className="public-loading" role="status" aria-live="polite">Cargando MyCar…</div></div>;
+  if (page === 'error') return <div className="app-shell public-app"><MeshBackground/><main id="main-content"><Glitchy404 onHome={()=>{window.history.pushState({},'', '/');navigate('inicio');}}/></main></div>;
   if (!account) return <div className="app-shell public-app"><MeshBackground/><PublicWelcome theme={theme} onThemeChange={setTheme} onLogin={()=>setAuth('login')} onRegister={()=>setAuth('register')}/></div>;
 
   return <div className="app-shell"><MeshBackground/>
