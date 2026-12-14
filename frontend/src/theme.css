@@ -311,6 +311,9 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .app-shell, .auth-layout { position: relative; isolation: isolate; background: transparent; }
 .mesh-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .6; overflow: hidden; background: radial-gradient(ellipse at 80% 15%, color-mix(in srgb, var(--ring) 17%, transparent), transparent 62%), radial-gradient(ellipse at 15% 80%, color-mix(in srgb, var(--chart-3) 26%, transparent), transparent 65%), var(--background); }
 .mesh-background canvas { display: block; width: 100%; height: 100%; }
+.error-page { display:grid; justify-items:start; gap:12px; max-width:620px; margin:clamp(40px,12vh,120px) auto; padding:clamp(24px,5vw,56px); border:1px solid var(--border); border-radius:var(--radius); background:color-mix(in srgb,var(--card) 88%,transparent); text-align:left; }
+.error-code { color:var(--ring); font-size:clamp(5rem,18vw,10rem); font-weight:800; line-height:.8; letter-spacing:-.08em; text-shadow:3px 0 color-mix(in srgb,var(--destructive) 65%,transparent),-3px 0 color-mix(in srgb,var(--chart-3) 65%,transparent); }
+.error-page p { max-width:48ch; }
 .panel { background: color-mix(in srgb, var(--card) 95%, transparent); }
 @media(max-width:760px) { .mesh-background { opacity: .52; } }
 
