@@ -1,6 +1,6 @@
 # MyCar — estado de fases
 
-Corte: 13 de diciembre de 2026. Este documento separa implementación local, pruebas, preview y operación productiva. Un PASS de QA no cierra la fase completa.
+Corte: 14 de diciembre de 2026. Este documento separa implementación local, pruebas, preview y operación productiva. Un PASS de QA no cierra la fase completa.
 
 ## Estado por fase
 
@@ -26,7 +26,7 @@ Corte: 13 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.4 n8n | Parcial | WF-01/02/03 publicados y programados en instancia n8n local; ejecución aislada 3/3 PASS, backend PostgreSQL conectado, endpoint protegido, logs y deduplicación implementados | Ingresar fuentes e intervalos preventivos validados, verificar avisos con datos reales y desplegar n8n persistente con HTTPS |
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
-| 4.1 Calidad y accesibilidad | Parcial | 77/77 pruebas, TypeScript/build PASS; regresiones del catálogo QA; 9/9 grupos de API Supabase aislados en ejecución previa | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
+| 4.1 Calidad y accesibilidad | Parcial | 77/77 pruebas, TypeScript/build PASS; 10/10 barridos axe de pantallas públicas en dos anchos ([evidencia](ACCESIBILIDAD_PUBLICA_2026-12-14.md)); regresiones del catálogo QA; 9/9 grupos de API Supabase aislados en ejecución previa | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
 | 4.2 Documentación académica | Parcial | Anteproyecto original fechado 30/11 y [versión actualizada 12/12](entregables/MyCar_Anteproyecto_FWD_2026-12-12.pdf) con nueve historias y cronograma con estado; [cotejo FWD](COTEJO_GUIA_FWD_2026-12-12.md); [matriz inicial RF/RNF](MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md); [diccionario PostgreSQL](DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) | Evidencias reproducibles por criterio; mockups completos por rol, agente, integración y móvil; inspección visual de cardinalidades del DER y revisión completa del libro de marca |
 | 4.2.1 Gobernanza de IA y datos | Documentada; pendiente de calificación | [Governance Pack](gobernanza/README.md): inventario, tres ADR, registro de riesgos y reglas en `AGENTS.md` | Validación académica y cierre con evidencia de los riesgos operativos abiertos |
 | 4.3 Despliegue | Parcial | [Preview `1b70c0b`](https://mycar-hxj03xfos-dumani.vercel.app/) Ready: `/api/health` devuelve SQL conectado y `/api/chat/status` devuelve OpenAI configurado. Quince variables Secret limitadas a `feat/supabase-migration`. | Respuesta IA autenticada y recorrido por roles; producción HTTPS, backups, restauración y rollback ensayado |

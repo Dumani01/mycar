@@ -12,6 +12,7 @@
     "build:vercel": "tsc --noEmit && vite build frontend --outDir ../public --emptyOutDir",
     "preview": "vite preview frontend --outDir ../dist --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "verify:public-a11y": "node scripts/verify-public-accessibility.mjs",
     "api": "node --env-file-if-exists=backend/.env --env-file-if-exists=backend/.env.postgres backend/server.mjs",
     "api:mysql": "node --env-file-if-exists=backend/.env backend/start-mysql.mjs",
     "api:postgres": "node --env-file-if-exists=backend/.env --env-file=backend/.env.postgres backend/server.mjs",
@@ -55,6 +56,7 @@
     "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "0.6.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.0",

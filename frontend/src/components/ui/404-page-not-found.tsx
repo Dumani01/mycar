@@ -17,7 +17,7 @@ export function NotFoundPage({onHome}:{onHome:()=>void}){
           <div className="relative z-10 mt-4">
             <h2 className="text-2xl text-white sm:text-3xl font-bold mb-4">Look like you're lost</h2>
             <p className="mb-6 text-white sm:mb-5">The page you are looking for is not available!</p>
-            <button type="button" onClick={onHome} className="my-5 inline-flex min-h-11 items-center justify-center rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Go to Home</button>
+            <button type="button" onClick={onHome} className="my-5 inline-flex min-h-11 items-center justify-center rounded-md bg-green-700 px-4 py-2 text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Go to Home</button>
           </div>
         </div>
       </div>

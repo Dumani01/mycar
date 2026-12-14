@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, Check, FileText, LockKeyhole, Mail, ShieldCheck, X } from 'lucide-react';
 import { registerOwner } from '../../auth-client';
 import { POLICY_CONTENT, PRIVACY_VERSION, TERMS_VERSION, policyVersion } from '../../policy-content';
@@ -13,12 +13,24 @@ export function OwnerRegistration({ onBack, onCreated }: { onBack: () => void; o
   const [opened, setOpened] = useState<PolicyKey | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const policyDialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!opened) return;
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpened(null); };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = policyDialogRef.current;
+    dialog?.querySelector<HTMLElement>('button')?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setOpened(null); }
+      if (event.key !== 'Tab' || !dialog) return;
+      const controls = Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex="0"]'));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => { window.removeEventListener('keydown', handleKey); previousFocus?.focus(); };
   }, [opened]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -45,7 +57,7 @@ export function OwnerRegistration({ onBack, onCreated }: { onBack: () => void; o
 
   const policy = opened ? POLICY_CONTENT[opened] : null;
 
-  return <div className="auth-layout"><MeshBackground/><div className="auth-story"><div className="brand"><span><MyCarMark width={40} height={40}/></span><strong>mycar<span>.</span></strong></div><h1>Tu vehículo, en buenas manos.</h1><p>Organiza cada cuidado desde un mismo lugar.</p><p className="registration-note">Tu cuenta mantiene tus vehículos, citas e historial en un solo lugar.</p></div><div className="auth-form"><button className="text-button" type="button" onClick={onBack}><ArrowLeft size={17}/> Volver al acceso</button><div className="panel registration-panel"><div className="registration-heading"><div className="registration-icon"><ShieldCheck size={21}/></div><div><h2>Crea tu cuenta</h2><p className="muted">Regístrate como propietario de MyCar.</p></div></div><form className="stack-form" onSubmit={submit}>
+  return <main className="auth-layout"><MeshBackground/><div className="auth-story"><div className="brand"><span><MyCarMark width={40} height={40}/></span><strong>mycar<span>.</span></strong></div><h1>Tu vehículo, en buenas manos.</h1><p>Organiza cada cuidado desde un mismo lugar.</p><p className="registration-note">Tu cuenta mantiene tus vehículos, citas e historial en un solo lugar.</p></div><div className="auth-form"><button className="text-button" type="button" onClick={onBack}><ArrowLeft size={17}/> Volver al acceso</button><div className="panel registration-panel"><div className="registration-heading"><div className="registration-icon"><ShieldCheck size={21}/></div><div><h2>Crea tu cuenta</h2><p className="muted">Regístrate como propietario de MyCar.</p></div></div><form className="stack-form" onSubmit={submit}>
     <label>Nombre<input name="name" required autoComplete="name" maxLength={160}/></label>
     <label>Correo electrónico<div className="registration-input-icon"><Mail size={16}/><input name="email" type="email" required autoComplete="email" placeholder="tu@correo.com" maxLength={254}/></div></label>
     <label>Contraseña<div className="registration-input-icon"><LockKeyhole size={16}/><input name="password" type="password" minLength={12} maxLength={72} required autoComplete="new-password"/></div><small>Al menos 12 caracteres.</small></label>
@@ -59,6 +71,6 @@ export function OwnerRegistration({ onBack, onCreated }: { onBack: () => void; o
     {error && <p className="registration-error" role="alert">{error}</p>}
     <button className="primary" type="submit" disabled={pending || !accepted.terms || !accepted.privacy}>{pending ? 'Creando cuenta…' : 'Crear cuenta'}</button>
   </form><p className="registration-legal-note">Los textos describen el alcance actual de MyCar y están pendientes de revisión legal antes de producción.</p></div></div>
-    {policy && <div className="policy-dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setOpened(null); }}><section className="policy-dialog" role="dialog" aria-modal="true" aria-labelledby="policy-dialog-title"><header><div><span className="policy-dialog-icon"><FileText size={18}/></span><div><h2 id="policy-dialog-title">{policy.title}</h2><small>Versión {policyVersion(opened!)}</small></div></div><button type="button" aria-label="Cerrar documento" onClick={() => setOpened(null)}><X size={19}/></button></header><div className="policy-dialog-body">{policy.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div><footer><button type="button" className="secondary" onClick={() => setOpened(null)}>Cerrar</button><button type="button" className="primary" onClick={() => { setAccepted(current => ({ ...current, [opened!]: true })); setOpened(null); }}><Check size={16}/> Aceptar documento</button></footer></section></div>}
-  </div>;
+    {policy && <div className="policy-dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setOpened(null); }}><section ref={policyDialogRef} className="policy-dialog" role="dialog" aria-modal="true" aria-labelledby="policy-dialog-title"><header><div><span className="policy-dialog-icon"><FileText size={18}/></span><div><h2 id="policy-dialog-title">{policy.title}</h2><small>Versión {policyVersion(opened!)}</small></div></div><button type="button" aria-label="Cerrar documento" onClick={() => setOpened(null)}><X size={19}/></button></header><div className="policy-dialog-body" tabIndex={0} aria-label="Contenido del documento">{policy.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div><footer><button type="button" className="secondary" onClick={() => setOpened(null)}>Cerrar</button><button type="button" className="primary" onClick={() => { setAccepted(current => ({ ...current, [opened!]: true })); setOpened(null); }}><Check size={16}/> Aceptar documento</button></footer></section></div>}
+  </main>;
 }
