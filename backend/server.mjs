@@ -42,6 +42,16 @@ export function createApp({plateApiKey=process.env.MYCAR_PLATE_API_KEY,apiKey=pr
     next();
   });
   app.use(express.json({limit:'64kb'}));
+  app.get('/api/health',async(_req,res)=>{
+    res.set('Cache-Control','no-store');
+    if(!db)return res.status(503).json({status:'unavailable',database:'unconfigured'});
+    try{
+      await db.execute('SELECT 1 AS ok');
+      return res.json({status:'ok',database:'connected'});
+    }catch{
+      return res.status(503).json({status:'unavailable',database:'disconnected'});
+    }
+  });
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
   const recovery=installRecoveryRoutes(app,{db,mailer:recoveryMailer});
   app.locals.drainRecovery=recovery.drain;

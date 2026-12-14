@@ -29,14 +29,14 @@ Corte: 13 de diciembre de 2026. Este documento separa implementación local, pru
 | 4.1 Calidad y accesibilidad | Parcial | 74/74 pruebas, TypeScript/build PASS; regresiones del catálogo QA; 9/9 grupos de API Supabase aislados en ejecución previa | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
 | 4.2 Documentación académica | Parcial | Anteproyecto original fechado 30/11 y [versión actualizada 12/12](entregables/MyCar_Anteproyecto_FWD_2026-12-12.pdf) con nueve historias y cronograma con estado; [cotejo FWD](COTEJO_GUIA_FWD_2026-12-12.md); [matriz inicial RF/RNF](MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md); [diccionario PostgreSQL](DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) | Evidencias reproducibles por criterio; mockups completos por rol, agente, integración y móvil; inspección visual de cardinalidades del DER y revisión completa del libro de marca |
 | 4.2.1 Gobernanza de IA y datos | Documentada; pendiente de calificación | [Governance Pack](gobernanza/README.md): inventario, tres ADR, registro de riesgos y reglas en `AGENTS.md` | Validación académica y cierre con evidencia de los riesgos operativos abiertos |
-| 4.3 Despliegue | Pendiente | GitHub muestra el preview Vercel de la rama como Ready: [MyCar Preview](https://mycar-git-feat-supabase-migration-dumani.vercel.app/); al consultarlo el 14/12 respondió HTTP 200 con la página «Login – Vercel»; PR #3 tenía 2/2 checks en el corte anterior | Acceso al preview para prueba funcional; producción HTTPS, revisión/configuración de variables, migraciones verificadas, backups y rollback ensayado |
+| 4.3 Despliegue | Parcial | Preview del commit `6a7cb04` comprobada en Chrome: `/api/chat/status` devuelve JSON y ya no falla la carga del módulo ni el enrutamiento anidado. Se guardaron 15 variables Secret limitadas a `feat/supabase-migration`; el siguiente despliegue debe verificarse con `/api/health`. | Validar SQL y OpenAI en la nueva Preview; producción HTTPS, backups, restauración y rollback ensayado |
 | 4.4 Paquete de entrega | Hecho, 3/3 criterios | Versión 0.3.0 y fuentes/créditos identificados; ZIP del corte actual extraído en carpeta temporal limpia; manifiesto de 374 entradas verificado y ZIP íntegro de 375 miembros; `npm ci`, 74/74 pruebas, TypeScript y build reproducidos | Mantener el SHA-256 externo al ZIP cuando se regenere; advertencia no bloqueante de bundle grande |
 | 5.1 Marketplace | Funciona localmente | Borrador, fotos propias, vista previa, estados y dos temas | Moderación/denuncias, conservación y publicación pública |
 
 ## Verificación del corte
 
 - Supabase QA: 9/9 grupos PASS en esquema aislado y limpiado tras éxito; no se escribió ni migró el esquema productivo durante ese ensayo.
-- `npm test`: 74/74 PASS.
+- `npm test`: 75/75 PASS tras agregar la prueba de salud SQL.
 - `npx tsc --noEmit`: PASS.
 - `npm run build`: PASS, con advertencia de bundle JavaScript de 579.25 kB sin comprimir (175.89 kB gzip).
 - La prueba de QA no acredita acceso externo al Registro Nacional, al correo Microsoft 365, a n8n ni a hardware OBD.
