@@ -70,7 +70,7 @@ Las pruebas de integración que escriben en PostgreSQL deben usar el runner aisl
 - La API de placas se probó contra sandbox con datos de demostración; no se acredita recuperación real del nombre del titular ni cobertura equivalente a PlacaCR.
 - El RAG tiene biblioteca y búsqueda léxica; no hay manuales reales aprobados ni generación con citas verificada.
 - La interfaz OBD-II es una visión beta sin lecturas de hardware.
-- n8n y sus tres workflows exportados siguen pendientes.
+- n8n y sus tres workflows están publicados en la instancia local dedicada; la operación pública persistente requiere desplegar n8n con HTTPS.
 - El marketplace funciona en local, pero moderación y despliegue público siguen pendientes.
 - Accesibilidad integral, uso en teléfono físico y prueba de penetración no están cerrados.
 
