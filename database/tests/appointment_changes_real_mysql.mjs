@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 
 // Desarrollo/QA: crea registros nuevos identificables y conserva la evidencia.
 // No ejecutar sobre una base productiva. La conexión se toma del entorno.
@@ -23,7 +24,7 @@ try{
   const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(`${run}.admin@example.test`),owners=[];
   for(const name of ['ana','bea']){
-    await call('/api/auth/register',{method:'POST',body:{email:`${run}.${name}@example.test`,password,fullName:`QA ${run} ${name}`},expected:201});owners.push(await login(`${run}.${name}@example.test`));
+    await call('/api/auth/register',{method:'POST',body:{email:`${run}.${name}@example.test`,password,fullName:`QA ${run} ${name}`,...consentFixture},expected:201});owners.push(await login(`${run}.${name}@example.test`));
   }
   await call('/api/staff/mechanics',{method:'POST',cookie:admin,body:{email:`${run}.mech@example.test`,password,fullName:`QA ${run} mecánico`},expected:201});
   const mechanic=await login(`${run}.mech@example.test`);

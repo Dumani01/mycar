@@ -1,6 +1,6 @@
 # MyCar — modelo entidad relación y diccionario de datos
 
-Esquema inicial de MySQL 8 probado el 30 de noviembre de 2026 en una base vacía. Fuente ejecutable: `database/migrations/001_initial.sql`. Las decisiones de agenda, retención y cambios tras rechazo siguen abiertas; el modelo admite versiones sin atribuirles reglas definitivas.
+Documento histórico del esquema inicial de MySQL 8 probado el 30 de noviembre de 2026 en una base vacía. Fuente ejecutable: `database/migrations/001_initial.sql`. Para tipos, claves y restricciones del esquema activo después de la migración, consulta [DER_DICCIONARIO_POSTGRESQL_2026-12-12.md](DER_DICCIONARIO_POSTGRESQL_2026-12-12.md), generado desde Supabase en transacción de solo lectura. Las decisiones de agenda, retención y cambios tras rechazo siguen abiertas; el modelo admite versiones sin atribuirles reglas definitivas.
 
 ## Relaciones principales
 

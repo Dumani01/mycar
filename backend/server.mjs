@@ -19,6 +19,7 @@ import {installPrivacyRoutes} from './privacy.mjs';
 import {installRagRoutes,retrieveApprovedVehicleEvidence} from './rag.mjs';
 import {installMarketplaceRoutes} from './marketplace.mjs';
 import {installHaciendaRoutes} from './hacienda.mjs';
+import {installAutomationRoutes,installPreventivePlanRoutes} from './automation.mjs';
 import {topicOf} from '../shared/automotive.ts';
 
 async function finishAiExecution(db,id,userId,status,errorCode=null){
@@ -42,6 +43,16 @@ export function createApp({plateApiKey=process.env.MYCAR_PLATE_API_KEY,apiKey=pr
     next();
   });
   app.use(express.json({limit:'64kb'}));
+  app.get('/api/health',async(_req,res)=>{
+    res.set('Cache-Control','no-store');
+    if(!db)return res.status(503).json({status:'unavailable',database:'unconfigured'});
+    try{
+      await db.execute('SELECT 1 AS ok');
+      return res.json({status:'ok',database:'connected'});
+    }catch{
+      return res.status(503).json({status:'unavailable',database:'disconnected'});
+    }
+  });
   const auth=installAuthRoutes(app,{db,secret:jwtSecret});
   const recovery=installRecoveryRoutes(app,{db,mailer:recoveryMailer});
   app.locals.drainRecovery=recovery.drain;
@@ -59,6 +70,8 @@ export function createApp({plateApiKey=process.env.MYCAR_PLATE_API_KEY,apiKey=pr
   if(supplementsEnabled)installSupplementRoutes(app,{db,authenticate:auth.authenticate});
   installCrmRoutes(app,{db,authenticate:auth.authenticate});
   installBugReportRoutes(app,{db,authenticate:auth.authenticate});
+  installAutomationRoutes(app,{db});
+  installPreventivePlanRoutes(app,{db,authenticate:auth.authenticate});
   const provider=openaiApiKey?'openai':apiKey&&model?'gemini':'demo';
   app.get('/api/chat/status',(_req,res)=>res.json({configured:provider!=='demo',provider,scope:'automotive',agents:Object.keys(CHAT_AGENTS).length,research:provider==='openai'}));
   app.get('/api/chat/context',auth.authenticateOptional,async(req,res,next)=>{

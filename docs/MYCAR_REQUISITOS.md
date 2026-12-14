@@ -1,6 +1,6 @@
 # MyCar requisitos y criterios de aceptación
 
-Fecha original: 26 de noviembre de 2026. Revisión de estado: 30 de noviembre de 2026. Esta matriz conserva el origen de sus 23 RF y 11 RNF; el estado actualizado de implementación está en `FASE_0_AUDITORIA_2026-11-30.md` y `PROMPT_MAESTRO_Y_PLAN_MYCAR.md`.
+Fecha original: 26 de noviembre de 2026. Revisión académica base: 30 de noviembre de 2026. Esta matriz conserva el origen de sus 23 RF y 11 RNF; las extensiones aceptadas después se registran por separado y el estado se coteja en `MATRIZ_TRAZABILIDAD_EVIDENCIA_2026-12-12.md`.
 
 MyCar centraliza la gestión de un único taller y la relación con los propietarios de vehículos. El resultado principal es un flujo trazable desde la solicitud de servicio hasta el cierre de la orden y la consulta del historial. Esta versión consolida lo registrado en los dos archivos de continuidad; no constituye una nueva aprobación del usuario ni acredita funciones implementadas.
 
@@ -23,7 +23,7 @@ Estado de implementación: consultar el plan y la auditoría fechados el 30/11. 
 | Mecánico | Ejecutar y documentar los trabajos asignados | Acceso a órdenes asignadas; sin modificación arbitraria de precios |
 | Administrador | Coordinar el taller, presupuestar, asignar y cerrar servicios | Operaciones y permisos controlados en backend |
 
-Se incluye un único taller. Un marketplace y múltiples sucursales quedan fuera del alcance documentado. OBD-II es una extensión experimental de solo lectura, subordinada a los requisitos académicos principales. Inventario, pagos en línea, facturación fiscal, OAuth y telemetría continua no se incorporan por aparecer en una imagen conceptual.
+El núcleo académico contempla un único taller. Posteriormente, el propietario aprobó un marketplace exclusivo para vehículos, separado del flujo de trabajo del taller y sin marketplace multi-taller; se documenta como extensión y no altera retroactivamente el conteo base de 23 RF y 11 RNF. OBD-II es una extensión experimental de solo lectura, subordinada a los requisitos académicos principales. Inventario, pagos en línea, facturación fiscal, OAuth y telemetría continua no se incorporan por aparecer en una imagen conceptual.
 
 ## Requisitos funcionales
 
@@ -54,6 +54,14 @@ P1 significa obligatorio dentro del alcance documentado; P2 significa extensión
 | RF-21 | Gestionar privacidad y baja | Cuenta y gobernanza | P1 | Se registran consentimientos y solicitudes de rectificación o supresión; el usuario accede a políticas y condiciones | S1 §3,6 |
 | RF-22 | Consultar indicadores y bitácoras | Administrador | P1 | Los indicadores se calculan sobre registros permitidos y los logs permiten identificar ejecuciones y fallos sin revelar secretos | S1 §5,7 |
 | RF-23 | Consultar OBD-II en modo experimental | Mecánico | P2 | Con hardware compatible se muestran lecturas soportadas y su procedencia; una simulación se identifica siempre y no permite borrar DTC ni accionar componentes | S1 §12 |
+
+## Extensión aprobada después del alcance académico base
+
+| ID | Requisito y descripción | Rol o módulo | Estado y límite |
+| --- | --- | --- | --- |
+| RF-MKT-01 | Publicar vehículos propios en un marketplace dedicado a vehículos | Propietario / marketplace | En local: borradores, fotos, vista previa y estados de publicación. La ficha se prepara con datos que el propietario puede revisar; el marketplace no prueba titularidad legal. Moderación, denuncias y publicación pública siguen pendientes. Fuente: `docs/MARKETPLACE_2026-12-07.md` y `docs/AUDITORIA_MARKETPLACE_2026-12-09.md`. |
+
+Esta ampliación corresponde también a HU-09 del anexo académico 12/12. Las funciones de CRM y reportes de errores tienen sus decisiones y evidencia separadas; no se mezclan con los 23 RF originales.
 
 ## Agentes de IA exigidos por el contexto
 

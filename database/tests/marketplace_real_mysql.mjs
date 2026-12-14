@@ -4,12 +4,13 @@ import sharp from 'sharp';
 import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 const db=createDatabase();
 const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db);const run=`market${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
   server=createApp({db,marketplaceEnabled:true}).listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));const base=`http://127.0.0.1:${server.address().port}`;
   const call=async(path,{method='GET',body,cookie,expected=200,raw,type='image/png',csrf=true}={})=>{const response=await fetch(base+path,{method,headers:{'content-type':raw?type:'application/json',...(csrf?{'x-mycar-request':'same-origin'}:{}),...(cookie?{cookie}:{})},body:raw||body&&JSON.stringify(body)});const data=await response.json().catch(()=>null);assert.equal(response.status,expected,`${method} ${path}: ${data?.error||response.status}`);return {data,cookie:response.headers.get('set-cookie')?.split(';')[0]};};
-  const register=async suffix=>{const email=`${run}.${suffix}@example.test`;const {data:{user}}=await call('/api/auth/register',{method:'POST',body:{email,password,fullName:`QA ${run} ${suffix}`},expected:201});const cookie=(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;return {user,cookie};};
+  const register=async suffix=>{const email=`${run}.${suffix}@example.test`;const {data:{user}}=await call('/api/auth/register',{method:'POST',body:{email,password,fullName:`QA ${run} ${suffix}`,...consentFixture},expected:201});const cookie=(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;return {user,cookie};};
   const owner=await register('owner'),other=await register('other');
   const car=(await call('/api/vehicles',{method:'POST',cookie:owner.cookie,body:{make:`QA ${run}`,model:'Corolla',modelYear:2022,plate:`QM${Date.now()}`,vin:'1HGCM82633A004352',market:'PRIVADO',trimName:'PRIVADO'},expected:201})).data.vehicle;
   const source={vehicleId:car.id,clientKey:randomUUID(),title:`QA ${run} sin venta real`,description:'<script>window.marketAttack=true</script> Anuncio sintético, no comprar.',price:'1250000.50',currency:'CRC',location:'QA San José',contactKind:'email',contactValue:'qa@example.test',includeMileage:false};

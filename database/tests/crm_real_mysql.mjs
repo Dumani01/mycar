@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 
 // Solo desarrollo: crea cuentas y contactos QA identificables y los conserva.
 const db=createDatabase();
@@ -20,7 +21,7 @@ try{
   const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(`${run}.admin@example.test`);
   const ownerEmail=`${run}.owner@example.test`;
-  const user=(await call('/api/auth/register',{method:'POST',body:{email:ownerEmail,password,fullName:`QA ${run} Cliente`},expected:201})).data.user;
+  const user=(await call('/api/auth/register',{method:'POST',body:{email:ownerEmail,password,fullName:`QA ${run} Cliente`,...consentFixture},expected:201})).data.user;
   const owner=await login(ownerEmail);
   await call('/api/staff/mechanics',{method:'POST',cookie:admin,body:{email:`${run}.mech@example.test`,password,fullName:`QA ${run} Mecánico`},expected:201});
   const mechanic=await login(`${run}.mech@example.test`);
@@ -51,7 +52,7 @@ try{
   for(let i=0;i<2;i++)await call(`/api/crm/contacts/${prospect.id}/activities/${task.id}/complete`,{method:'POST',cookie:admin,expected:204});
   assert.ok(!(await call('/api/crm/tasks',{cookie:admin})).data.tasks.some(t=>t.id===task.id));
   await call(`/api/crm/contacts/${prospect.id}/link`,{method:'POST',cookie:admin,expected:409});
-  const linkedUser=(await call('/api/auth/register',{method:'POST',body:{email:prospectEmail,password,fullName:`QA ${run} Cuenta vinculada`},expected:201})).data.user;
+  const linkedUser=(await call('/api/auth/register',{method:'POST',body:{email:prospectEmail,password,fullName:`QA ${run} Cuenta vinculada`,...consentFixture},expected:201})).data.user;
   await call(`/api/crm/contacts/${prospect.id}/link`,{method:'POST',cookie:admin});
   const linked=(await call(`/api/crm/contacts/${prospect.id}`,{cookie:admin})).data;
   assert.equal(linked.contact.userId,linkedUser.id);assert.equal(linked.activities.length,2);assert.equal(linked.contact.fullName,`QA ${run} Cuenta vinculada`);

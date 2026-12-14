@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 const db=createDatabase();
 const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db);const run=`rag${Date.now()}`,password=randomBytes(24).toString('hex');let server;
 try{
@@ -15,8 +16,8 @@ try{
   };
   const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(adminEmail),ownerEmail=`${run}.owner@example.test`,otherEmail=`${run}.other@example.test`;
-  const {data:{user}}=await call('/api/auth/register',{method:'POST',body:{email:ownerEmail,password,fullName:'QA RAG propietario'},expected:201});
-  await call('/api/auth/register',{method:'POST',body:{email:otherEmail,password,fullName:'QA otro propietario'},expected:201});
+  const {data:{user}}=await call('/api/auth/register',{method:'POST',body:{email:ownerEmail,password,fullName:'QA RAG propietario',...consentFixture},expected:201});
+  await call('/api/auth/register',{method:'POST',body:{email:otherEmail,password,fullName:'QA otro propietario',...consentFixture},expected:201});
   const owner=await login(ownerEmail),other=await login(otherEmail);
   await call('/api/staff/mechanics',{method:'POST',cookie:admin,body:{email:`${run}.mech@example.test`,password,fullName:'QA mecánico RAG'},expected:201});const mechanic=await login(`${run}.mech@example.test`);
   const vehicleId=randomUUID();await qaQuery('INSERT INTO vehicles (id,owner_id,make,model,model_year,plate,market,trim_name) VALUES (?,?,?,?,?,?,?,?)',[vehicleId,user.id,`QA ${run}`,'Corolla',2022,run.toUpperCase(),'QA Costa Rica','QA 1.8']);

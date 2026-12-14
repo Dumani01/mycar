@@ -5,6 +5,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {createApp} from '../../backend/server.mjs';
 import {createRecoveryMailer} from '../../backend/password-recovery.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 
 const db=createDatabase();
 const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db,'Configura backend/.env.');
@@ -14,7 +15,7 @@ const mailer=createRecoveryMailer({MYCAR_PUBLIC_ORIGIN:'http://127.0.0.1:5173',S
 const app=createApp({db,recoveryMailer:mailer});
 const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));
 const base=`http://127.0.0.1:${server.address().port}`,password=randomBytes(24).toString('hex');
-const owner={email:`${run}@example.test`,password,fullName:`QA ${run}`};
+const owner={email:`${run}@example.test`,password,fullName:`QA ${run}`,...consentFixture};
 let failureServer;
 const post=async(path,body,{expected=200,cookie,host}={})=>{
   const response=await fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-mycar-request':'same-origin',...(cookie?{cookie}:{}),...(host?{host}:{})},body:JSON.stringify(body)});

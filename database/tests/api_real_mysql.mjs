@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 
 // Ejecución explícita: crea registros QA identificables y los conserva para inspección.
 const db=createDatabase();
@@ -25,7 +26,7 @@ try{
   };
   const login=async(email)=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(`${run}.admin@example.test`);
-  for(const person of ['ana','bea'])await call('/api/auth/register',{method:'POST',expected:201,body:{email:`${run}.${person}@example.test`,password,fullName:`QA ${run} ${person}`}});
+  for(const person of ['ana','bea'])await call('/api/auth/register',{method:'POST',expected:201,body:{email:`${run}.${person}@example.test`,password,fullName:`QA ${run} ${person}`,...consentFixture}});
   const ana=await login(`${run}.ana@example.test`),bea=await login(`${run}.bea@example.test`);
   const anaId=(await call('/api/auth/me',{cookie:ana})).data.user.id,beaId=(await call('/api/auth/me',{cookie:bea})).data.user.id;
   await call('/api/auth/login',{method:'POST',expected:401,body:{email:`${run}.ana@example.test`,password:'invalid-password'}});

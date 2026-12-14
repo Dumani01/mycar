@@ -1,69 +1,77 @@
 # MyCar
 
-## Estado vigente · 9 de diciembre de 2026
+Sistema web para el flujo de un taller mecánico: vehículos, agenda, presupuestos, órdenes, historial, privacidad y marketplace de vehículos.
 
-La aplicación local utiliza **Supabase/PostgreSQL** en la organización y proyecto independientes **MyCar**. Se trasladaron y compararon campo a campo 36 tablas, 310 columnas y 1.482 registros al momento del cambio. MySQL permanece intacto como respaldo. Las cuentas y contraseñas de MyCar se conservan; el servidor mantiene su autenticación y autorización propias.
+## Estado de entrega — 12 de diciembre de 2026
 
-`npm run api` carga primero `backend/.env` y después, si existe, `backend/.env.postgres`. La segunda configuración contiene el usuario PostgreSQL limitado y nunca se incluye en Git. `npm run api:mysql` conserva el arranque anterior. **Después de escribir datos nuevos en Supabase, volver a MySQL requiere reconciliarlos antes:** no es una réplica automática.
+La rama de trabajo actual es `feat/supabase-migration`. GitHub PR [#3](https://github.com/Dumani01/mycar/pull/3) está abierto, con 2/2 comprobaciones aprobadas; todavía no está fusionado a `main`.
 
-`npm run verify:schema` comprueba el motor activo; `verify:schema:mysql` inspecciona únicamente el respaldo MySQL. Las migraciones PostgreSQL están en `supabase/migrations/`; las migraciones MySQL históricas se conservan en `database/migrations/`. Los ensayos con escrituras deben ejecutarse en un esquema QA independiente, no sobre las cuentas del taller.
+El backend activo de esta rama se conecta a Supabase PostgreSQL mediante `backend/.env.postgres` y un usuario de aplicación con privilegios limitados. La migración preservó 36 tablas y 1.482 registros comparados campo por campo al corte de migración. El esquema usa RLS en 36/36 tablas. MySQL se conserva como respaldo histórico, sin réplica de las escrituras posteriores.
 
-Pasan 67 pruebas y build. Nueve recorridos API en PostgreSQL real con usuario limitado, y repetición de los cuatro afectados por búsquedas/acentos. Login del propietario, sesión tras recargar, ambos temas y foto del marketplace revisados en Chrome. No equivale a una auditoría visual completa o a despliegue público.
+Verificaciones reportadas el 12/12: 9/9 grupos de integración API contra un esquema QA aislado, `npm test` 73/73, `npx tsc --noEmit` PASS y `npm run build` PASS. El build mantiene una advertencia de tamaño de bundle (579 kB sin comprimir). El esquema productivo `mycar` no fue usado por esas pruebas.
 
-Procedimiento, evidencias y recuperación: [migración Supabase](docs/MIGRACION_SUPABASE_2026-12-09.md). Los cortes históricos siguientes conservan contexto; sus cifras de MySQL y pendientes técnicos no sustituyen este corte ni los documentos posteriores.
+Vercel ejecutó una vista previa automáticamente al abrir el PR: [mycar-gamma.vercel.app](https://mycar-gamma.vercel.app/). Esto no es un despliegue de producción ni acredita la configuración completa de secretos, backups, recuperación o rollback.
 
-MyCar es una aplicación para un taller mecánico y tres roles: propietario, mecánico y administrador. El flujo previsto va del registro del vehículo a la solicitud, presupuesto, aprobación, orden, cierre e historial.
+## Requisitos
 
-## Estado verificado el 5 de diciembre de 2026
+- Node.js 24.x (el `package.json` declara esta versión).
+- npm.
+- Para ejecutar la interfaz sola, no se requiere conexión de base de datos.
+- Para API autenticada, se necesita configurar en privado `backend/.env` y `backend/.env.postgres` usando las plantillas versionadas. No compartas ni subas contraseñas, JWT, tokens ni respuestas con datos personales.
 
-La interfaz React, Vite y TypeScript funciona en local y conserva vehículos y trabajos en el `localStorage` del navegador. Incluye vistas por rol, carrusel de vehículos con foto y especificaciones, solicitudes, presupuestos, checklist, historial y MyCar AI. El servidor Express atiende el chat y una API inicial de identidad; el chat puede conectarse a Gemini mediante variables de entorno. Sin credenciales, ofrece respuestas locales identificadas. El selector de rol es una herramienta de interfaz y **no autentica usuarios**.
-
-La API usa bcrypt y JWT con cookie `HttpOnly`, `SameSite=Strict`. Registro, login, sesión y logout están conectados a la página. Las cuentas autenticadas disponen de vehículos, registro inicial por placa con datos manuales, consulta VIN NHTSA, citas, catálogo, presupuestos versionados CRC/USD con IVA 13 %, órdenes e historial mediante API. El administrador crea mecánicos y asigna trabajos aprobados; el mecánico registra checklist y observaciones; el administrador autoriza el cierre. La reserva ocupa un puesto por 24 horas y la propuesta tiene vigencia de 15 días. El resumen y otros paneles locales siguen separados de los datos persistentes.
-
-La base local `mycar` tiene 31 tablas, 243 campos, 53 relaciones y 45 CHECK; las migraciones 001–010 están aplicadas. El backend conecta mediante un usuario limitado a esa base y configuración local excluida de Git. La prueba API con MySQL real completó el servicio con dos propietarios y un mecánico y verificó cierre idempotente. El propietario ya puede solicitar cancelación o reprogramación; el administrador decide y se conserva el horario hasta su aprobación. Las sesiones se revocan en SQL al salir o cambiar contraseña; el acceso tiene límites de intentos por proceso. Véase [agenda, sesiones y evidencia](docs/AGENDA_Y_SESIONES_2026-12-05.md). Los trabajos adicionales ya disponen de propuesta separada, decisión del titular y registro del mecánico en las órdenes. El flujo principal fue verificado desde la página hasta SQL en los tres roles; [evidencia](docs/FLUJO_COMPLETO_UI_2026-12-06.md). La recuperación de contraseña está implementada y probada con correo de memoria; falta SMTP externo. Mi cuenta registra solicitudes de privacidad y su respuesta administrativa en SQL. Faltan consentimiento, retención de 12 meses y operaciones efectivas de rectificación/baja, RAG, agentes, n8n, hardware OBD y despliegue. El código completo está publicado tanto en `develop` como en `main`.
-
-El CRM interno está en **Mi taller → CRM · Clientes**, exclusivo del administrador. Los usuarios autenticados pueden enviar y seguir problemas en **Asistencia → Reportar un problema**; el administrador gestiona la bandeja. Véase [alcance, seguridad y evidencia](docs/CRM_Y_REPORTES_2026-12-05.md).
-
-## Ejecutar
-
-Requiere Node.js 22.12 o superior.
+## Instalar y ejecutar la interfaz
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-Abre `http://127.0.0.1:5173/`. El servidor de desarrollo queda activo y muestra cambios de código en vivo.
+Vite sirve la app en `http://127.0.0.1:5173/`.
 
-Para activar la pasarela de chat en otra terminal:
+## Ejecutar la API local
+
+1. Copia `backend/.env.example` como `backend/.env`.
+2. Copia `backend/.env.postgres.example` como `backend/.env.postgres`.
+3. Completa los secretos y datos de conexión localmente. No los pegues en el chat ni en Trello.
+4. Arranca la API en una terminal:
 
 ```powershell
-# Solo la primera vez, si backend/.env no existe:
-if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 npm run api
 ```
 
-Configura `GEMINI_API_KEY` y `GEMINI_MODEL` en `backend/.env` si dispones de acceso al proveedor. Para la API de identidad configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y un `JWT_SECRET` aleatorio de al menos 32 caracteres. Nunca subas ese archivo al repositorio. Consulta `GET /api/chat/status` y `GET /api/auth/status` para comprobar la configuración. La API escucha en `127.0.0.1:3009` y Vite redirige `/api` hacia ella.
+5. En otra terminal, arranca Vite con `npm run dev`.
 
-## Verificar
+La API escucha en `127.0.0.1:3009`; el proxy de Vite redirige las rutas `/api`. `npm run api:mysql` es una ruta histórica de recuperación y no debe recibir nuevas escrituras después de una restauración sin reconciliar primero los datos de Supabase.
+
+## Verificar cambios
 
 ```powershell
 npm test
+npx tsc --noEmit
 npm run build
 ```
 
-La última suite ejecutada pasó 53 pruebas y la compilación. El ensayo `npm run verify:recovery` instala 001–010 en MySQL aislado y comprueba el flujo principal, CRM, reportes, cambios de cita, revocación de sesiones, recuperación de contraseña y privacidad; restaura todas las tablas y compara sus filas. `npm run verify:agenda-ui` verifica cambios de cita con propietario y administrador, claro/oscuro y 390/1440 px. Estas pruebas crean registros QA identificables y deben ejecutarse únicamente en desarrollo. No acreditan todas las pantallas ni un despliegue productivo. Evidencia en [agenda y sesiones](docs/AGENDA_Y_SESIONES_2026-12-05.md) y [verificación local histórica](database/VERIFICACION_LOCAL_2026-12-04.md).
+Las pruebas de integración que escriben en PostgreSQL deben usar el runner aislado `scripts/verify-supabase-api.mjs`, con credenciales privadas de QA. No apuntes pruebas destructivas al esquema `mycar` ni uses datos reales como fixtures.
 
-## Fuentes y plan
+## Documentación
 
-- [Línea de base y trazabilidad](docs/FASE_0_AUDITORIA_2026-11-30.md)
-- [Modelo relacional y diccionario](docs/DER_DICCIONARIO.md)
-- [Decisiones funcionales](docs/DECISIONES_FUNCIONALES.md)
-- [Requisitos MyCar](docs/MYCAR_REQUISITOS.md)
-- [Fases y seguimiento](docs/PROMPT_MAESTRO_Y_PLAN_MYCAR.md)
-- [Anteproyecto FWD en PDF](docs/MyCar_Anteproyecto_FWD_2026.pdf)
-- [Créditos visuales](docs/CREDITOS_VISUALES.md)
+- [Estado de fases al 12/12](docs/ESTADO_FASES_2026-12-12.md)
+- [Plan de entrega del lunes](docs/ENTREGA_LUNES_2026-12-14.md)
+- [Cotejo de la guía oficial FWD](docs/COTEJO_GUIA_FWD_2026-12-12.md)
+- [Migración Supabase y recuperación](docs/MIGRACION_SUPABASE_2026-12-09.md)
+- [Requisitos y trazabilidad](docs/MYCAR_REQUISITOS.md), [DER](docs/diagrams/MyCar-ER.drawio), [diccionario PostgreSQL actual](docs/DER_DICCIONARIO_POSTGRESQL_2026-12-12.md) y [detalle histórico MySQL](docs/DER_DICCIONARIO.md)
+- [RAG: alcance y pendientes](docs/RAG_BASE_2026-12-07.md)
+- [Marketplace: alcance y pendientes](docs/MARKETPLACE_2026-12-07.md)
+- [Recuperación de cuenta](docs/RECUPERACION_ACCESO_2026-12-06.md), [privacidad](docs/PRIVACIDAD_2026-12-06.md)
+- Anteproyecto, mockups y libro de marca: `docs/entregables/`.
 
-El [estado de fases vigente](docs/ESTADO_FASES_2026-12-04.md) distingue código, evidencia y pendientes. La vista OBD-II beta no muestra mediciones reales. El [paquete de documentos](docs/MyCar_Entregables_Disenio_2026-12-04.zip) incluye anteproyecto histórico, mockups actuales y libro de marca; no equivale a una entrega productiva completa.
+## Límites conocidos del producto
 
-Recuperación y privacidad: [estado de recuperación](docs/RECUPERACION_ACCESO_2026-12-06.md), [solicitudes persistentes](docs/PRIVACIDAD_2026-12-06.md). `npm run verify:recovery-ui` y `npm run verify:privacy-ui` crean cuentas QA nuevas y verifican ambos temas y tamaños; no acreditan correo externo ni eliminación de datos.
+- La API de placas se probó contra sandbox con datos de demostración; no se acredita recuperación real del nombre del titular ni cobertura equivalente a PlacaCR.
+- El RAG tiene biblioteca y búsqueda léxica; no hay manuales reales aprobados ni generación con citas verificada.
+- La interfaz OBD-II es una visión beta sin lecturas de hardware.
+- n8n y sus tres workflows están publicados en la instancia local dedicada; la operación pública persistente requiere desplegar n8n con HTTPS.
+- El marketplace funciona en local, pero moderación y despliegue público siguen pendientes.
+- Accesibilidad integral, uso en teléfono físico y prueba de penetración no están cerrados.
+
+La matriz de evidencia y las limitaciones se mantienen explícitas en Trello y en los documentos de estado. No se deben presentar interfaces, previews ni datos de QA como operaciones reales.

@@ -4,6 +4,7 @@ import {createDatabase} from '../../backend/auth.mjs';
 import {withDatabaseContext} from '../../backend/postgres.mjs';
 import {bootstrapAdmin} from '../../backend/bootstrap-admin.mjs';
 import {createApp} from '../../backend/server.mjs';
+import {consentFixture} from './consent-fixture.mjs';
 const db=createDatabase();
 const qaQuery=(...args)=>withDatabaseContext({roles:['administrador'],scope:'qa_fixture'},()=>db.execute(...args));assert.ok(db,'Configura MySQL.');let server;
 const run=`reports${Date.now()}`,password=randomBytes(24).toString('hex');
@@ -17,7 +18,7 @@ try{
   };
   const login=async email=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
   const admin=await login(`${run}.admin@example.test`);const owners=[];
-  for(const name of ['ana','bea','limit']){await call('/api/auth/register',{method:'POST',body:{email:`${run}.${name}@example.test`,password,fullName:`QA ${run} ${name}`},expected:201});owners.push(await login(`${run}.${name}@example.test`));}
+  for(const name of ['ana','bea','limit']){await call('/api/auth/register',{method:'POST',body:{email:`${run}.${name}@example.test`,password,fullName:`QA ${run} ${name}`,...consentFixture},expected:201});owners.push(await login(`${run}.${name}@example.test`));}
   const payload={clientKey:randomUUID(),title:`QA ${run} fallo`,category:'seguridad',description:'<script>window.__reportExecuted=true</script> <img src=x onerror="window.__reportExecuted=true"> SQL: \'); DROP TABLE users; -- Solo texto de prueba.'};
   await call('/api/bug-reports',{expected:401});
   await call('/api/bug-reports',{method:'POST',cookie:owners[0],body:payload,csrf:false,expected:403});

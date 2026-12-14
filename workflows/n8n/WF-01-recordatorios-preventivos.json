@@ -1,0 +1,42 @@
+{
+  "id": "mycar-wf01",
+  "name": "MyCar WF-01 · recordatorios preventivos validados",
+  "nodes": [
+    {
+      "parameters": {"rule": {"interval": [{"field": "hours", "hoursInterval": 24}]}},
+      "id": "wf01-schedule",
+      "name": "Cada veinticuatro horas",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {},
+      "id": "wf01-cli",
+      "name": "Ejecución verificable",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.MYCAR_API_BASE_URL + '/api/automation/run'}}",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "x-mycar-automation-key", "value": "={{$env.MYCAR_AUTOMATION_SECRET}}"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"job\":\"WF-01\"}",
+        "options": {"timeout": 20000}
+      },
+      "id": "wf01-request",
+      "name": "Avisar planes vencidos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {"Cada veinticuatro horas": {"main": [[{"node": "Avisar planes vencidos", "type": "main", "index": 0}]]}, "Ejecución verificable": {"main": [[{"node": "Avisar planes vencidos", "type": "main", "index": 0}]]}},
+  "settings": {"executionOrder": "v1", "timezone": "America/Costa_Rica", "saveDataSuccessExecution": "all", "saveDataErrorExecution": "all"},
+  "active": false
+}
