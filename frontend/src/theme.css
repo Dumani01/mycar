@@ -311,17 +311,6 @@ table, .stat-card, .vehicle-footer { font-variant-numeric: tabular-nums; }
 .app-shell, .auth-layout { position: relative; isolation: isolate; background: transparent; }
 .mesh-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .6; overflow: hidden; background: radial-gradient(ellipse at 80% 15%, color-mix(in srgb, var(--ring) 17%, transparent), transparent 62%), radial-gradient(ellipse at 15% 80%, color-mix(in srgb, var(--chart-3) 26%, transparent), transparent 65%), var(--background); }
 .mesh-background canvas { display: block; width: 100%; height: 100%; }
-.error-page { display:grid; justify-items:start; gap:12px; max-width:620px; margin:clamp(40px,12vh,120px) auto; padding:clamp(24px,5vw,56px); border:1px solid var(--border); border-radius:var(--radius); background:color-mix(in srgb,var(--card) 88%,transparent); text-align:left; }
-.error-art { position:relative; isolation:isolate; width:min(100%,760px); height:clamp(150px,27vw,260px); display:grid; place-items:center; overflow:hidden; }
-.error-code { position:absolute; color:var(--foreground); font-size:clamp(7rem,25vw,15rem); font-weight:900; line-height:.75; letter-spacing:-.12em; text-shadow:0 0 30px color-mix(in srgb,var(--ring) 20%,transparent); }
-.error-code-red,.error-code-cyan { z-index:-1; opacity:.7; mix-blend-mode:screen; }
-.error-code-red { color:#ef4444; clip-path:inset(15% 0 68% 0); }
-.error-code-cyan { color:#22d3ee; clip-path:inset(62% 0 12% 0); }
-.error-art i { position:absolute; left:8%; right:8%; height:2px; background:var(--ring); opacity:.7; transform:skewX(-22deg); }
-.error-art i:nth-last-child(3){top:28%;}.error-art i:nth-last-child(2){top:54%;background:var(--foreground);opacity:.35}.error-art i:nth-last-child(1){top:76%;width:48%;right:auto;left:28%;background:var(--destructive)}
-.error-page p { max-width:48ch; }
-.falling-sand-error { overflow:hidden; }
-.falling-sand-canvas { display:block; width:100%; height:clamp(190px,32vw,300px); border:1px solid color-mix(in srgb,var(--ring) 35%,var(--border)); border-radius:14px; background:color-mix(in srgb,var(--background) 82%,var(--ring)); }
 .panel { background: color-mix(in srgb, var(--card) 95%, transparent); }
 @media(max-width:760px) { .mesh-background { opacity: .52; } }
 
