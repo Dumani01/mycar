@@ -23,7 +23,7 @@ Corte: 13 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.1.1 Consulta de placa | Parcial | Endpoint protegido; sandbox con datos DEMO; límite de intentos | Consulta real autorizada, comprobar titular/fuente/cobertura y límites del proveedor |
 | 3.2 RAG y agentes | Parcial | Biblioteca de fuentes, aprobación, recuperación léxica con cobertura y permisos | Manuales reales aprobados, PDF, evaluación y generación/citas; ocho servicios de agentes independientes no completos |
 | 3.3 Chat generativo | Parcial | Gateway y límites temáticos; OpenAI configurado en Preview y llamada mínima local a Responses API con `gpt-6.2-sol` respondió HTTP 200 | Conversación autenticada completa y control de fallos/coste en Preview; entorno Production |
-| 3.4 n8n | Pendiente | Workflows definidos en requisitos | Tres JSON exportados, ejecución y logs/deduplicación verificados |
+| 3.4 n8n | Parcial | WF-02 y WF-03 exportados y ejecutados en n8n local contra API simulada; endpoint protegido, logs y deduplicación implementados | WF-01 con intervalos preventivos validados, ejecución con base real y activación de los tres en producción |
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
 | 4.1 Calidad y accesibilidad | Parcial | 75/75 pruebas, TypeScript/build PASS; regresiones del catálogo QA; 9/9 grupos de API Supabase aislados en ejecución previa | Teclado, contraste, zoom/lector, matriz completa por roles, teléfono físico y seguridad productiva/penetración |
@@ -53,7 +53,7 @@ El ZIP fuente está en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; el
 2. Completar la matriz visual de evidencia por rol, pantalla y móvil; distinguir capturas de recorridos efectivamente probados.
 3. Revisar el PR #3 y decidir si se fusiona; permanece listo, abierto y sin fusionar.
 4. Mantener producción como pendiente hasta configurar y revisar las variables, validar el flujo público y ensayar backup/restauración/rollback.
-5. Presentar n8n, los ocho agentes generativos y la consulta registral real como pendientes salvo que aparezca evidencia nueva.
+5. Presentar n8n como parcial (dos exportaciones con ejecución local aislada), y los ocho agentes generativos y la consulta registral real según su evidencia verificable.
 
 ## Fuentes
 

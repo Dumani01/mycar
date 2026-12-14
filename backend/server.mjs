@@ -19,6 +19,7 @@ import {installPrivacyRoutes} from './privacy.mjs';
 import {installRagRoutes,retrieveApprovedVehicleEvidence} from './rag.mjs';
 import {installMarketplaceRoutes} from './marketplace.mjs';
 import {installHaciendaRoutes} from './hacienda.mjs';
+import {installAutomationRoutes} from './automation.mjs';
 import {topicOf} from '../shared/automotive.ts';
 
 async function finishAiExecution(db,id,userId,status,errorCode=null){
@@ -69,6 +70,7 @@ export function createApp({plateApiKey=process.env.MYCAR_PLATE_API_KEY,apiKey=pr
   if(supplementsEnabled)installSupplementRoutes(app,{db,authenticate:auth.authenticate});
   installCrmRoutes(app,{db,authenticate:auth.authenticate});
   installBugReportRoutes(app,{db,authenticate:auth.authenticate});
+  installAutomationRoutes(app,{db});
   const provider=openaiApiKey?'openai':apiKey&&model?'gemini':'demo';
   app.get('/api/chat/status',(_req,res)=>res.json({configured:provider!=='demo',provider,scope:'automotive',agents:Object.keys(CHAT_AGENTS).length,research:provider==='openai'}));
   app.get('/api/chat/context',auth.authenticateOptional,async(req,res,next)=>{

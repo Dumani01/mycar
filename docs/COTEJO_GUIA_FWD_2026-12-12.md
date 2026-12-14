@@ -26,7 +26,7 @@
 | Separación de rutas, validación, controladores, modelos y servicios | Estructura `backend/`, validaciones y servicios por dominio | **Implementada en la rama.** Revisar el árbol de archivos y contratos de cada módulo durante la defensa. |
 | Al menos 8 agentes de IA funcionales en `services` | `docs/AI_INTEGRATION.md`; agentes por rol usan el gateway del chat | **Parcial.** Hay rutas de asistencia por función/rol, pero no ocho servicios independientes completos. OpenAI requiere clave de servidor en el entorno; investigación y RAG dependen de fuentes y configuración. |
 | Al menos una API externa real, consumida desde backend con errores y timeout | `backend/hacienda.mjs`, `backend/vin.mjs`, `backend/plate-lookup.mjs`; `docs/HACIENDA_API.md`, `docs/VIN_UI_2026-12-06.md`, `docs/CONSULTA_PLACA_2026-12-08.md` | **Integración presente; evidencia de producción parcial.** Hacienda/VIN consultan servicios externos desde el backend. La consulta de placas usa sandbox/demo y no devuelve titularidad real. No usar ese sandbox como evidencia registral. |
-| Tres workflows n8n exportados, descritos y ejecutados | Propuestas de procesos constan en anteproyecto y plan | **Pendiente.** No se encontraron tres exportaciones JSON de n8n ni registros verificables de ejecuciones. |
+| Tres workflows n8n exportados, descritos y ejecutados | Dos exportaciones JSON de n8n (WF-02 y WF-03) con ejecución local aislada y solicitudes HTTP verificadas; `docs/evidence/n8n-workflows-local-2026-12-14.json` | **Parcial.** Falta WF-01, ejecución con datos reales y activación programada en producción. |
 | Login y registro o alta interna por administrador | Pantallas y rutas de autenticación en `frontend/` y `backend/auth.mjs` | **Implementado y cubierto por QA local.** La Preview pública no reemplaza la prueba de los flujos completos con cuentas de cada rol en producción. |
 | Pruebas unitarias de lógica principal | `npm test`, suite Node test | **Verificado en la rama actual:** 75/75 pruebas pasan. La suite no prueba automáticamente todos los proveedores externos, teléfono físico ni hardware. |
 | GitHub con ramas y pull requests | Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada | **Trazabilidad disponible.** El PR sigue abierto y no fusionado al corte; no presentar la rama como versión estable de `main`. |
@@ -47,7 +47,7 @@
 2. Inspeccionar visualmente todas las cardinalidades y la legibilidad del DER en draw.io.
 3. Completar la matriz visual de mockups por rol, pantalla, estado, agente e integración en móvil y escritorio.
 4. Revisar el libro de marca contra todos los elementos exigidos por la guía.
-5. Mantener explícitos como pendientes los tres workflows n8n, ocho servicios de agente independientes, consulta registral real, baja efectiva y operación productiva mientras no haya evidencia nueva.
+5. Mantener explícitos como pendientes WF-01, la operación productiva de n8n, ocho servicios de agente independientes, consulta registral real y baja efectiva mientras no haya evidencia nueva.
 6. Revisar y decidir el PR #3; no confundir una Preview lista con despliegue de producción.
 
 ## Referencias del repositorio

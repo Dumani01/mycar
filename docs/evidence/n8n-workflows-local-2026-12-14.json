@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-14",
+  "runner": "n8n CLI 2.44.6",
+  "environment": "isolated local n8n folder; mock MyCar API; no customer database",
+  "workflows": [
+    {
+      "job": "WF-02",
+      "result": "HTTP request received with valid key and job code"
+    },
+    {
+      "job": "WF-03",
+      "result": "HTTP request received with valid key and job code"
+    }
+  ],
+  "limit": "This proves execution and HTTP contract only. Production scheduler, SQL notifications and WF-01 remain unverified."
+}

@@ -38,7 +38,7 @@ La extracción limpia se instaló con `npm ci`; pasaron `npm test` (74/74), Type
 - El sandbox de placas devuelve datos DEMO; no se validó una consulta real de titularidad.
 - El RAG es léxico y no tiene manuales reales aprobados ni generación con citas verificada.
 - El proveedor del chat está configurado en la Preview y una llamada mínima a Responses API desde local respondió HTTP 200; falta la conversación autenticada completa en la Preview.
-- Los ocho agentes independientes no están completos; n8n no tiene tres workflows ejecutados/exportados.
+- Los ocho agentes independientes no están completos. n8n tiene dos workflows exportados y ejecutados en local contra una API simulada; falta WF-01 y ejecución productiva verificable.
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
 - Purga automática de privacidad apagada hasta definir excepciones/procedimiento.
