@@ -14,7 +14,9 @@ OPENAI_RESEARCH_MODEL=gpt-6.2-astra
 ```
 
 3. Reinicia `npm run api` y abre el chat. `/api/chat/status` debe indicar `provider: "openai"`.
-4. En Vercel, añade las mismas tres variables en **Project Settings → Environment Variables** para Preview y Production, y vuelve a desplegar. La ruta serverless `api/[...path].mjs` sirve las rutas Express `/api/*`.
+4. En Vercel, añade las variables necesarias en **Project Settings → Environment Variables** para cada entorno y vuelve a desplegar. La función `api/index.mjs` recibe las rutas Express `/api/*` mediante el rewrite de `vercel.json`.
+
+**Verificación del 14/12/2026:** la Preview de `feat/supabase-migration` (commit `1b70c0b`) devolvió SQL conectado en `/api/health` y `provider: "openai"` en `/api/chat/status`. Una llamada mínima a Responses API desde el backend local con `gpt-6.2-sol` respondió HTTP 200. Esto no acredita aún una conversación autenticada completa en la Preview ni la configuración de Production.
 
 Los modelos tienen nombres configurables por si la organización no tiene acceso a alguno. La investigación web usa GPT-6.2 Astra y el servicio debe poder completar la función de Vercel configurada (60 segundos).
 

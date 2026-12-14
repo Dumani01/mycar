@@ -20,7 +20,7 @@ La versión 12/12 conserva la portada y fecha del anteproyecto inicial, y deja i
 - Frontend React/Vite/TypeScript; backend Express; identidad propia con bcrypt/JWT, roles y titularidad.
 - Flujo local de vehículo, kilometraje, cita, presupuesto, aprobación, orden, adicionales, cierre e historial.
 - Datos activos migrados a Supabase PostgreSQL: 36 tablas, 310 columnas, 62 FK, 83 CHECK, RLS en 36/36; 1.482 registros comparados campo a campo antes del cambio.
-- En la revisión del 13/12: `npm test` 74/74, TypeScript y build PASS desde extracción limpia del ZIP; el filtro del catálogo excluye filas de servicio con prefijo QA. La prueba real anterior mantuvo 9/9 grupos API QA aislados PASS.
+- En la revisión del 14/12: `npm test` 75/75 y `build:vercel` PASS en la rama. La extracción limpia del corte anterior pasó 74/74; el ZIP regenerado registra el commit actual y requiere repetir esa instalación limpia antes de atribuirle la nueva cifra. La prueba real anterior mantuvo 9/9 grupos API QA aislados PASS.
 - CRM, privacidad/reportes, marketplace y biblioteca RAG tienen incrementos locales documentados.
 
 ## Paquete fuente reproducible
@@ -33,11 +33,11 @@ La extracción limpia se instaló con `npm ci`; pasaron `npm test` (74/74), Type
 
 ## Pendiente o con evidencia limitada
 
-- Sin producción Vercel confirmada. La URL de Preview fue creada automáticamente por el PR.
+- Sin producción Vercel confirmada. La [Preview del commit `1b70c0b`](https://mycar-hxj03xfos-dumani.vercel.app/) respondió con SQL conectado y OpenAI configurado; falta un recorrido autenticado completo.
 - PR #3 permanece abierto, no fusionado.
 - El sandbox de placas devuelve datos DEMO; no se validó una consulta real de titularidad.
 - El RAG es léxico y no tiene manuales reales aprobados ni generación con citas verificada.
-- El proveedor del chat requiere credenciales/configuración y prueba real en el entorno objetivo.
+- El proveedor del chat está configurado en la Preview y una llamada mínima a Responses API desde local respondió HTTP 200; falta la conversación autenticada completa en la Preview.
 - Los ocho agentes independientes no están completos; n8n no tiene tres workflows ejecutados/exportados.
 - La vista OBD-II no tiene lecturas reales; requiere hardware compatible.
 - Accesibilidad integral, pruebas en teléfono físico, pentest, respaldo/rollback y moderación del marketplace siguen abiertos.
