@@ -22,7 +22,7 @@ Corte: 13 de diciembre de 2026. Este documento separa implementación local, pru
 | 3.1 VIN | Hecho en el alcance de vPIC | Consulta externa y persistencia del vehículo | No confundir con consulta registral por placa |
 | 3.1.1 Consulta de placa | Parcial | Endpoint protegido; sandbox con datos DEMO; límite de intentos | Consulta real autorizada, comprobar titular/fuente/cobertura y límites del proveedor |
 | 3.2 RAG y agentes | Parcial | Biblioteca de fuentes, aprobación, recuperación léxica con cobertura y permisos | Manuales reales aprobados, PDF, evaluación y generación/citas; ocho servicios de agentes independientes no completos |
-| 3.3 Chat generativo | Parcial | Gateway y límites temáticos | Credenciales de proveedor configuradas en servidor y respuesta real verificada |
+| 3.3 Chat generativo | Parcial | Gateway y límites temáticos; OpenAI configurado en Preview y llamada mínima local a Responses API con `gpt-6.2-sol` respondió HTTP 200 | Conversación autenticada completa y control de fallos/coste en Preview; entorno Production |
 | 3.4 n8n | Pendiente | Workflows definidos en requisitos | Tres JSON exportados, ejecución y logs/deduplicación verificados |
 | 3.5 OBD-II | Beta visual | Pantalla informativa sin lecturas simuladas | Adaptador compatible y prueba física de lectura/conexión |
 | 3.6 Hacienda | Parcial | Endpoints y QA local para contribuyentes/tipo de cambio | Revisar sesión administrativa y validar en despliegue público |
