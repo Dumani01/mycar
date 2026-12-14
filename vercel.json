@@ -5,7 +5,7 @@
   "functions": {
     "api/[...path].mjs": {
       "maxDuration": 60,
-      "includeFiles": "supabase/certs/prod-ca-2021.crt"
+      "includeFiles": "{supabase/certs/prod-ca-2021.crt,shared/automotive.ts}"
     }
   },
   "headers": [
