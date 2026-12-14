@@ -28,7 +28,7 @@
 | Al menos una API externa real, consumida desde backend con errores y timeout | `backend/hacienda.mjs`, `backend/vin.mjs`, `backend/plate-lookup.mjs`; `docs/HACIENDA_API.md`, `docs/VIN_UI_2026-12-06.md`, `docs/CONSULTA_PLACA_2026-12-08.md` | **Integración presente; evidencia de producción parcial.** Hacienda/VIN consultan servicios externos desde el backend. La consulta de placas usa sandbox/demo y no devuelve titularidad real. No usar ese sandbox como evidencia registral. |
 | Tres workflows n8n exportados, descritos y ejecutados | Propuestas de procesos constan en anteproyecto y plan | **Pendiente.** No se encontraron tres exportaciones JSON de n8n ni registros verificables de ejecuciones. |
 | Login y registro o alta interna por administrador | Pantallas y rutas de autenticación en `frontend/` y `backend/auth.mjs` | **Implementado y cubierto por QA local.** La Preview pública no reemplaza la prueba de los flujos completos con cuentas de cada rol en producción. |
-| Pruebas unitarias de lógica principal | `npm test`, suite Node test | **Verificado en el paquete reproducido:** 73/73 pruebas pasan. La suite no prueba automáticamente todos los proveedores externos, teléfono físico ni hardware. |
+| Pruebas unitarias de lógica principal | `npm test`, suite Node test | **Verificado en la rama actual:** 75/75 pruebas pasan. La suite no prueba automáticamente todos los proveedores externos, teléfono físico ni hardware. |
 | GitHub con ramas y pull requests | Rama `feat/supabase-migration`; PR [#3](https://github.com/Dumani01/mycar/pull/3), descripción detallada | **Trazabilidad disponible.** El PR sigue abierto y no fusionado al corte; no presentar la rama como versión estable de `main`. |
 | Privacidad, términos y proceso de eliminación | `docs/PRIVACIDAD_2026-12-06.md`; consentimiento versionado y solicitudes de privacidad en código | **Parcial.** Hay recepción y revisión de solicitudes; la ejecución final de rectificación/baja, excepciones de retención y purga automática siguen abiertas. La purga permanece apagada. |
 
@@ -38,7 +38,7 @@
 | --- | --- |
 | ZIP fuente con plantillas de configuración y exclusión de secretos | Incluido en `docs/entregables/MyCar_Codigo_Fuente_2026-12-14.zip`; cuenta con `PACKAGE_INFO.txt`, `MANIFEST.sha256` y checksum SHA-256 externo. |
 | Instalación limpia, pruebas y build | Reproducidos desde extracción temporal limpia: `npm ci`, `npm test` (73/73), `npx tsc --noEmit` y `npm run build`. |
-| Vercel | La Preview del commit `6a7cb04` sirve `/api/chat/status` en Chrome. Se guardaron 15 variables privadas para la rama; el despliegue siguiente debe confirmar `/api/health` (conexión SQL) y el proveedor OpenAI. PR abierto. No hay evidencia de publicación productiva, restauración de backup o rollback ensayado. |
+| Vercel | La [Preview del commit `1b70c0b`](https://mycar-hxj03xfos-dumani.vercel.app/) respondió `/api/health` con base conectada y `/api/chat/status` con OpenAI configurado. Hay 15 variables Secret solo en esa rama. Falta respuesta autenticada, recorrido por roles, producción, backup y rollback. PR abierto. |
 | Demostración | Preparar una cuenta de prueba por rol y usar datos de prueba. Evitar mostrar secretos, titulares consultados, credenciales o datos personales. Confirmar previamente la conectividad del entorno que se vaya a presentar. |
 
 ## Orden de cierre recomendado
