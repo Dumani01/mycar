@@ -1,4 +1,4 @@
 import {createApp} from '../backend/server.mjs';
 
-// A single Express function keeps the existing /api/* contract on Vercel.
+// Route all /api/* requests to the same Express app on Vercel.
 export default createApp();
