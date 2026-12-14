@@ -16,5 +16,16 @@
       "result": "HTTP request received with valid key and job code"
     }
   ],
-  "limit": "This proves execution and HTTP contract only. Production scheduler, SQL notifications and validated preventive source data remain unverified."
+  "scheduler": {
+    "status": "healthy",
+    "publishedWorkflows": 3,
+    "healthEndpoint": "http://127.0.0.1:5678/healthz",
+    "scope": "local dedicated instance"
+  },
+  "realBackendExecutions": [
+    {"job": "WF-01", "status": "success", "scanned": 0, "created": 0, "duplicates": 0},
+    {"job": "WF-02", "status": "success", "scanned": 0, "created": 0, "duplicates": 0},
+    {"job": "WF-03", "status": "success", "scanned": 0, "created": 0, "duplicates": 0}
+  ],
+  "limit": "No user notifications were generated because the database has no validated preventive plans or new post-activation events. Production deployment still requires a persistent HTTPS n8n host."
 }
