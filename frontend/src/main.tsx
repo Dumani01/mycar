@@ -86,7 +86,7 @@ function App() {
       if(!active||!user)return;
       setAccount(user);
       setRole(user.roles.includes('administrador')?'administrador':user.roles.includes('mecanico')?'mecanico':'propietario');
-      setPage(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');
+      if(window.location.pathname==='/')setPage(user.roles.includes('administrador')?'catalogo':user.roles.includes('propietario')?'vehiculos':'ordenes');
     }).catch(()=>{}).finally(()=>{if(active)setAccountLoaded(true);});
     return()=>{active=false;};
   },[]);
