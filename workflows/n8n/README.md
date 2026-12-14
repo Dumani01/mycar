@@ -1,5 +1,7 @@
 # n8n para MyCar
 
+Guía de despliegue persistente: [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Estado al 14/12/2026
 
 - WF-01, WF-02 y WF-03 son exportaciones importables de n8n 2.44.6, con disparador periódico y disparador CLI.
